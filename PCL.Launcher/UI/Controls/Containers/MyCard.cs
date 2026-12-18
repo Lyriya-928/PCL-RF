@@ -21,8 +21,8 @@ namespace PCL.UI.Controls;
 /// </summary>
 public class MyCard : Grid
 {
-    private const double DropShadowIdleOpacity = 0.07d;
-    private const double DropShadowHoverOpacity = 0.4d;
+    private const double DefaultShadowIdleOpacity = 0.07d;
+    private const double DefaultShadowHoverOpacity = 0.18d;
 
     private const int TitleColorTime = 90;
     private const int ShadowColorTime = 90;
@@ -37,7 +37,7 @@ public class MyCard : Grid
     public static readonly StyledProperty<CornerRadius> CornerRadiusProperty =
         AvaloniaProperty.Register<MyCard, CornerRadius>(
             nameof(CornerRadius),
-            new CornerRadius(5d));
+            new CornerRadius(16d));
 
     public static readonly StyledProperty<bool> IsSwappedProperty =
         AvaloniaProperty.Register<MyCard, bool>(nameof(IsSwapped));
@@ -73,18 +73,20 @@ public class MyCard : Grid
         ThemeRefreshWatcher.Watch(this, _OnColorThemeChanged);
         MainChrome = new CardShadow
         {
-            CornerRadius = new CornerRadius(5d),
-            ShadowBlur = 3d,
-            Opacity = DropShadowIdleOpacity,
+            CornerRadius = new CornerRadius(16d),
+            ShadowBlur = 4d,
+            Opacity = DefaultShadowIdleOpacity,
             IsHitTestVisible = false
         };
         ContainerTheme.BindDynamic(MainChrome, CardShadow.ColorProperty, "ColorObject1");
+        ContainerTheme.BindDynamic(MainChrome, Border.CornerRadiusProperty, "MaterialCornerCard");
         Children.Insert(0, MainChrome);
         _mainBorder = new BlurBorder
         {
-            CornerRadius = new CornerRadius(5d),
+            CornerRadius = new CornerRadius(16d),
             IsHitTestVisible = true
         };
+        ContainerTheme.BindDynamic(_mainBorder, Border.CornerRadiusProperty, "MaterialCornerCard");
         Children.Insert(1, _mainBorder);
         _mainGrid = new Grid();
         Children.Add(_mainGrid);
@@ -163,13 +165,17 @@ public class MyCard : Grid
 
         if (_mainTextBlock is null)
         {
+            var headerMargin = this.TryFindResource("MaterialCardHeaderMargin", out var marginValue)
+                               && marginValue is Thickness configuredMargin
+                ? configuredMargin
+                : new Thickness(15d, 12d, 0d, 0d);
             _mainTextBlock = new TextBlock
             {
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Top,
-                Margin = new Thickness(15d, 12d, 0d, 0d),
-                FontWeight = FontWeight.Bold,
-                FontSize = 13d,
+                Margin = headerMargin,
+                FontWeight = FontWeight.SemiBold,
+                FontSize = ResolveDouble("MaterialFontSizeBody", 13d),
                 IsHitTestVisible = false,
                 Foreground = _ResolveTextBrush(),
                 Text = Title
@@ -783,8 +789,19 @@ public class MyCard : Grid
 
     private void _ApplyThemeBrushes(bool animate = false)
     {
+        ApplyTypographyTokens();
         AnimateTitleColors(animate);
         AnimateBackground(animate);
+        AnimateShadow(IsPointerOver && HasMouseAnimation);
+    }
+
+    private void ApplyTypographyTokens()
+    {
+        if (_mainTextBlock is null) return;
+        _mainTextBlock.Margin = ResolveThickness(
+            "MaterialCardHeaderMargin",
+            new Thickness(15d, 12d, 0d, 0d));
+        _mainTextBlock.FontSize = ResolveDouble("MaterialFontSizeBody", 13d);
     }
 
     /// <summary>标题与折叠箭头的颜色：悬停时为强调色，其余情况跟随主题文本色。 悬停与主题切换调用同一段逻辑，后发起的过渡会接管正在进行的过渡。</summary>
@@ -793,7 +810,7 @@ public class MyCard : Grid
         var hover = IsPointerOver && HasMouseAnimation;
         var brush = ContainerTheme.Brush(
             this,
-            hover ? "ColorBrush2" : "ColorBrush1",
+            hover ? "MaterialBrushPrimary" : "MaterialBrushOnSurface",
             hover ? Brushes.DodgerBlue : Brushes.Black);
 
         AnimateBrush(
@@ -863,7 +880,8 @@ public class MyCard : Grid
 
     private IBrush _ResolveTextBrush()
     {
-        if (this.TryFindResource("ColorBrush1", out var resource) && resource is IBrush brush)
+        if (this.TryFindResource("MaterialBrushOnSurface", out var resource)
+            && resource is IBrush brush)
             return brush;
 
         return Brushes.Black;
@@ -871,7 +889,7 @@ public class MyCard : Grid
 
     private IBrush _ResolveCardBrush()
     {
-        if (this.TryFindResource("ColorBrushTransparentBackground", out var resource)
+        if (this.TryFindResource("MaterialBrushSurfaceContainer", out var resource)
             && resource is IBrush brush)
             return brush;
 
@@ -881,7 +899,9 @@ public class MyCard : Grid
     private void AnimateShadow(bool hover)
     {
         var colorKey = hover ? "ColorObject4" : "ColorObject1";
-        var targetOpacity = hover ? DropShadowHoverOpacity : DropShadowIdleOpacity;
+        var targetOpacity = hover
+            ? ResolveDouble("MaterialShadowCardHoverOpacity", DefaultShadowHoverOpacity)
+            : ResolveDouble("MaterialShadowCardIdleOpacity", DefaultShadowIdleOpacity);
 
         if (!ContainerAnimation.CanAnimate(this) || !this.TryFindResource(colorKey, out _))
         {
@@ -918,6 +938,20 @@ public class MyCard : Grid
     private string ArrowColorKey => $"MyCard Arrow Color {uuid}";
 
     private string BackgroundColorKey => $"MyCard Background Color {uuid}";
+
+    private double ResolveDouble(string key, double fallback)
+    {
+        return TryFindResource(key, out var value) && value is double result
+            ? result
+            : fallback;
+    }
+
+    private Thickness ResolveThickness(string key, Thickness fallback)
+    {
+        return TryFindResource(key, out var value) && value is Thickness result
+            ? result
+            : fallback;
+    }
 
     #endregion
 }

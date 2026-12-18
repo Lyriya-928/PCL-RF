@@ -264,11 +264,11 @@ public partial class MyIconButton : Border
                     ? new NColor(255d, 255d, 255d, IsPointerOver ? 230d : 160d)
                     : new NColor(0d, 0d, 0d, IsPointerOver ? 230d : 160d)),
                 Themes.Red => IsPointerOver
-                    ? ("ColorBrushRedLight", null)
-                    : ("ColorBrushRedLight", AlphaThemeColor("ColorBrushRedLight", 160d)),
+                    ? ("MaterialBrushError", null)
+                    : ("MaterialBrushError", AlphaThemeColor("MaterialBrushError", 160d)),
                 _ => IsPointerOver
-                    ? ("ColorBrush2", null)
-                    : ("ColorBrush4", null)
+                    ? ("MaterialBrushPrimary", null)
+                    : ("MaterialBrushOnSurfaceVariant", null)
             };
 
             ButtonAnimation.ApplyColor(

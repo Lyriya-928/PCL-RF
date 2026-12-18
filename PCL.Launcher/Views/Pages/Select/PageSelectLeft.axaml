@@ -47,10 +47,10 @@
                     Margin="16"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Top"
-                    CornerRadius="6"
-                    Background="{DynamicResource ColorBrushWhite}"
+                    CornerRadius="{DynamicResource MaterialCornerControl}"
+                    Background="{DynamicResource MaterialBrushSurfaceContainerHigh}"
                     BoxShadow="0 4 16 0 #40000000">
-                <Border CornerRadius="6"
+                <Border CornerRadius="{DynamicResource MaterialCornerControl}"
                         ClipToBounds="True">
                     <ui:MyListItem x:Name="DragGhostItem"
                                    Type="RadioBox"

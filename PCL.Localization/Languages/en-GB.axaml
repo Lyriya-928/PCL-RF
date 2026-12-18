@@ -2912,7 +2912,7 @@
     <sys:String x:Key="Setup.Left.Item.Launch">Launch</sys:String>
     <sys:String x:Key="Setup.Left.Item.Log">Logs</sys:String>
     <sys:String x:Key="Setup.Left.Item.Misc">Miscellaneous</sys:String>
-    <sys:String x:Key="Setup.Left.Item.Ui">Personalisation</sys:String>
+    <sys:String x:Key="Setup.Left.Item.Ui">Appearance &amp; personalisation</sys:String>
     <sys:String x:Key="Setup.Left.Item.Update">Updates</sys:String>
 
     <!-- Setup.Log -->
@@ -3329,6 +3329,48 @@
     <sys:String x:Key="Setup.Ui.Theme.Palette">Theme palette</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Custom.Title">Custom colours</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Custom.InvalidColor">Invalid colour format</sys:String>
+
+    <!-- Sidebar -->
+
+    <sys:String x:Key="Sidebar.Account.Guest">Not signed in</sys:String>
+    <sys:String x:Key="Sidebar.Account.SignIn">Sign in to sync your player profile</sys:String>
+    <sys:String x:Key="Sidebar.Account.Manage">Manage account and game version</sys:String>
+    <sys:String x:Key="Sidebar.Items.Version">Game versions</sys:String>
+    <sys:String x:Key="Sidebar.Items.GameLink">PCL-CE multiplayer</sys:String>
+    <sys:String x:Key="Sidebar.Items.Download">Game downloads</sys:String>
+    <sys:String x:Key="Sidebar.Items.Instances">Game instances</sys:String>
+    <sys:String x:Key="Sidebar.Items.InstanceSettings">Instance settings</sys:String>
+    <sys:String x:Key="Sidebar.Items.Settings">Global settings</sys:String>
+    <sys:String x:Key="Sidebar.Items.Collapse">Collapse sidebar</sys:String>
+    <sys:String x:Key="Sidebar.Items.Expand">Expand sidebar</sys:String>
+
+    <!-- Setup.Ui.Appearance -->
+
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.Title">Layout &amp; sidebar</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.Mode">Navigation layout</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.Top">Classic top navigation</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.Sidebar">Modern sidebar</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded">Expand sidebar by default</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded.Hint">Your last expanded or collapsed state is remembered</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarWidth">Sidebar width</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.Reset">Restore default layout</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.Reset.Success">Default layout restored</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.Title">Interface effects</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.CornerRadius">Corner radius</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.SurfaceOpacity">Surface opacity</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.ShadowStrength">Shadow strength</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.Density">Interface density</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.Density.Compact">Compact</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.Density.Comfortable">Comfortable</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.Density.Spacious">Spacious</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.FontScale">Font size</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.Animations">Enable interface animations</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.AnimationSpeed">Animation speed</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.AcrylicHint">Window opacity and acrylic effects are configured under Basic settings below. They fall back automatically where unsupported.</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.MintGreen">Mint green</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Lavender">Lavender</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Amber">Amber</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Rose">Rose</sys:String>
 
     <!-- Setup.Update -->
 

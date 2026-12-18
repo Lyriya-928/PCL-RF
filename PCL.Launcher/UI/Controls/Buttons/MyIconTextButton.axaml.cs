@@ -203,18 +203,18 @@ public partial class MyIconTextButton : Border
             return;
 
         var foreground = !IsEnabled
-            ? "ColorBrushGray5"
+            ? "MaterialBrushOnSurfaceDisabled"
             : IsPointerOver || ColorType == ColorState.Highlight
-                ? "ColorBrush3"
-                : "ColorBrush1";
+                ? "MaterialBrushPrimary"
+                : "MaterialBrushOnSurface";
 
         var background = !IsEnabled
-            ? "ColorBrushTransparent"
+            ? "MaterialBrushSurfaceContainer"
             : _isMouseDown
-                ? "ColorBrush6"
+                ? "MaterialBrushSurfaceContainerHighest"
                 : IsPointerOver
-                    ? "ColorBrushBg1"
-                    : "ColorBrushSemiTransparent";
+                    ? "MaterialBrushSurfaceContainerHigh"
+                    : "MaterialBrushSurfaceContainerLow";
 
         var time = _isMouseDown ? 70 : IsPointerOver ? 100 : 150;
 

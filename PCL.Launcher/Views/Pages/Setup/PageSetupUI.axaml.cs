@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using PCL.Core.App;
 using PCL.Core.App.Configuration;
@@ -19,6 +20,7 @@ using PCL.Core.Utils.Validate;
 using PCL.Navigation;
 using PCL.UI.Controls;
 using PCL.UI.Controls.Common;
+using PCL.UI.Theming;
 using PCL.Views.Pages.Launch;
 using PCL.Views.Shell;
 
@@ -35,7 +37,11 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         (nameof(ColorTheme.SkyBlue), "Setup.Ui.Theme.Color.SkyBlue"),
         (nameof(ColorTheme.CatBlue), "Setup.Ui.Theme.Color.CatBlue"),
         (nameof(ColorTheme.DeathBlue), "Setup.Ui.Theme.Color.CrashBlue"),
-        (nameof(ColorTheme.HmclBlue), "Setup.Ui.Theme.Color.Hmcl")
+        (nameof(ColorTheme.HmclBlue), "Setup.Ui.Theme.Color.Hmcl"),
+        (nameof(ColorTheme.MintGreen), "Setup.Ui.Theme.Color.MintGreen"),
+        (nameof(ColorTheme.Lavender), "Setup.Ui.Theme.Color.Lavender"),
+        (nameof(ColorTheme.Amber), "Setup.Ui.Theme.Color.Amber"),
+        (nameof(ColorTheme.Rose), "Setup.Ui.Theme.Color.Rose")
     ];
 
     private readonly BackgroundFfmpegSettings _FfmpegSettings;
@@ -76,6 +82,18 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
             new Func<object, object>(PageSetupUIViewModel.FormatPixelHint);
         SliderMusicVolume.getHintText =
             new Func<object, object>(PageSetupUIViewModel.FormatMusicVolumeHint);
+        SliderAppearanceSidebarWidth.getHintText =
+            new Func<object, object>(PageSetupUIViewModel.FormatSidebarWidthHint);
+        SliderAppearanceCornerRadius.getHintText =
+            new Func<object, object>(PageSetupUIViewModel.FormatPixelHint);
+        SliderAppearanceSurfaceOpacity.getHintText =
+            new Func<object, object>(PageSetupUIViewModel.FormatPercentHint);
+        SliderAppearanceShadowStrength.getHintText =
+            new Func<object, object>(PageSetupUIViewModel.FormatPercentHint);
+        SliderAppearanceFontScale.getHintText =
+            new Func<object, object>(PageSetupUIViewModel.FormatPercentHint);
+        SliderAppearanceAnimationSpeed.getHintText =
+            new Func<object, object>(PageSetupUIViewModel.FormatPercentHint);
 
         SelectorColorMode.SelectionChanged += (_, index, raiseByMouse) =>
         {
@@ -199,6 +217,13 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
             WriteIfReady(() => Config.Preference.MotdFont = ComboUiMotdFont.SelectedFontTag);
 
         BtnLauncherDonate.Click += (_, _) => Basics.OpenPath("https://afdian.com/a/LTCat");
+        BtnResetAppearanceLayout.Click += (_, _) => WriteIfReady(() =>
+        {
+            AppearanceCoordinator.ResetLayoutDefaults();
+            ViewModel.Reload(_themeColorOptions);
+            HintService.Show(
+                Hints.Success(Lang.Text("Setup.Ui.Appearance.Layout.Reset.Success"), false));
+        });
         BtnLogoChange.Click += (_, _) => OnChangeLogo();
         BtnLogoDelete.Click += (_, _) => OnDeleteLogo();
         BtnBackgroundOpen.Click += (_, _) => OpenBackgroundFolder();
@@ -237,6 +262,8 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         {
             ThemeService.ColorModeChanged -= OnThemeColorModeChanged;
             ThemeService.ColorModeChanged += OnThemeColorModeChanged;
+            AppearanceCoordinator.Changed -= OnAppearanceSettingsChanged;
+            AppearanceCoordinator.Changed += OnAppearanceSettingsChanged;
             if (_loaded) return;
             _loaded = true;
             Reload();
@@ -246,6 +273,7 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         Unloaded += (_, _) =>
         {
             ThemeService.ColorModeChanged -= OnThemeColorModeChanged;
+            AppearanceCoordinator.Changed -= OnAppearanceSettingsChanged;
             UnsubscribeBackgroundState();
         };
     }
@@ -274,6 +302,14 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
     private void OnThemeColorModeChanged(bool isDarkMode, ColorTheme theme)
     {
         ViewModel.RefreshVisibleMode();
+    }
+
+    private void OnAppearanceSettingsChanged()
+    {
+        if (Dispatcher.UIThread.CheckAccess())
+            ViewModel.SyncLayoutSettings();
+        else
+            Dispatcher.UIThread.Post(() => ViewModel.SyncLayoutSettings());
     }
 
     private void SubscribeBackgroundState()
@@ -388,10 +424,12 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
     private void BuildThemeColorItems()
     {
         var supportsCustomThemes = ThemeService.SupportsCustomThemes;
+        var available = ThemeColorKeys
+            .Where(pair => Basics.IsAprilFool || pair.Tag != nameof(ColorTheme.HmclBlue))
+            .ToArray();
         _themeColorOptions.Clear();
-        var count = Basics.IsAprilFool ? ThemeColorKeys.Length : ThemeColorKeys.Length - 1;
-        for (var i = 0; i < count; i++)
-            _themeColorOptions.Add(Enum.Parse<ColorTheme>(ThemeColorKeys[i].Tag));
+        foreach (var option in available)
+            _themeColorOptions.Add(Enum.Parse<ColorTheme>(option.Tag));
         if (supportsCustomThemes)
             _themeColorOptions.Add(ColorTheme.Custom);
 
@@ -402,12 +440,10 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
                  })
         {
             combo.Items.Clear();
-            for (var i = 0; i < count; i++)
+            foreach (var option in available)
             {
                 var item = new MyComboBoxItem();
-                item.SetLocalizedValue(
-                    ContentControl.ContentProperty,
-                    ThemeColorKeys[i].Key);
+                item.SetLocalizedValue(ContentControl.ContentProperty, option.Key);
                 combo.Items.Add(item);
             }
 

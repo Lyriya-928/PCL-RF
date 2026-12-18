@@ -49,12 +49,14 @@ public abstract class MyMsgDialogBase : UserControl
         HorizontalContentAlignment = HorizontalAlignment.Stretch;
         VerticalContentAlignment = VerticalAlignment.Stretch;
 
-        var titleBrushKey = dialog.IsWarn ? "ColorBrushRedLight" : "ColorBrush2";
+        var titleBrushKey = dialog.IsWarn ? "MaterialBrushError" : "MaterialBrushPrimary";
 
         LabTitle = new TextBlock
         {
             Text = dialog.Title,
-            FontSize = DialogTheme.TitleFontSize,
+            FontSize = DialogTheme.GetDouble(
+                "MaterialFontSizeDialogTitle",
+                DialogTheme.TitleFontSize),
             Margin = new Thickness(7d, -1d, 70d, 9d),
             TextWrapping = TextWrapping.NoWrap,
             TextTrimming = TextTrimming.None,
@@ -127,13 +129,17 @@ public abstract class MyMsgDialogBase : UserControl
 
         var card = new Border
         {
-            CornerRadius = new CornerRadius(DialogTheme.CardCornerRadius),
+            CornerRadius = DialogTheme.GetCornerRadius(
+                "MaterialCornerDialog",
+                DialogTheme.CardCornerRadius),
             BorderThickness = new Thickness(0d),
-            BoxShadow = BoxShadows.Parse("0 2 20 0 #CC3C3C3C"),
+            BoxShadow = DialogTheme.GetBoxShadow(
+                "MaterialDialogShadow",
+                BoxShadows.Parse("0 2 20 0 #CC3C3C3C")),
             HorizontalAlignment = HorizontalAlignment.Stretch,
             Child = main
         };
-        DialogTheme.BindBrush(card, Border.BackgroundProperty, "ColorBrushBackground");
+        DialogTheme.BindBrush(card, Border.BackgroundProperty, "MaterialBrushSurfaceContainerHigh");
 
         var root = new Grid
         {

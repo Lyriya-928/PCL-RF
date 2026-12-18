@@ -15,11 +15,13 @@ public sealed class MyMsgText : MyMsgDialogBase
         {
             Text = dialog.TextContent,
             TextWrapping = TextWrapping.Wrap,
-            FontSize = DialogTheme.BodyFontSize,
+            FontSize = DialogTheme.GetDouble(
+                "MaterialFontSizeDialogBody",
+                DialogTheme.BodyFontSize),
             Padding = new Thickness(1d),
             VerticalAlignment = VerticalAlignment.Top
         };
-        DialogTheme.BindBrush(caption, TextBlock.ForegroundProperty, "ColorBrush1");
+        DialogTheme.BindBrush(caption, TextBlock.ForegroundProperty, "MaterialBrushOnSurface");
         SetBody(caption);
     }
 }

@@ -54,9 +54,9 @@
                             MinHeight="230"
                             Margin="0,10,0,0"
                             Padding="25"
-                            CornerRadius="5"
+                            CornerRadius="{DynamicResource MaterialCornerCard}"
                             ClipToBounds="True"
-                            Background="{DynamicResource ColorBrush7}">
+                            Background="{DynamicResource MaterialBrushSecondaryContainer}">
                         <Grid>
                             <Canvas Width="205"
                                     Height="145"

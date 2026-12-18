@@ -2912,7 +2912,7 @@
     <sys:String x:Key="Setup.Left.Item.Launch">啟動</sys:String>
     <sys:String x:Key="Setup.Left.Item.Log">檢視日誌</sys:String>
     <sys:String x:Key="Setup.Left.Item.Misc">雜項</sys:String>
-    <sys:String x:Key="Setup.Left.Item.Ui">個人化</sys:String>
+    <sys:String x:Key="Setup.Left.Item.Ui">外觀與個人化</sys:String>
     <sys:String x:Key="Setup.Left.Item.Update">軟體更新</sys:String>
 
     <!-- Setup.Log -->
@@ -3329,6 +3329,48 @@
     <sys:String x:Key="Setup.Ui.Theme.Palette">主題色階</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Custom.Title">自訂配色</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Custom.InvalidColor">顏色格式無效</sys:String>
+
+    <!-- Sidebar -->
+
+    <sys:String x:Key="Sidebar.Account.Guest">尚未登入</sys:String>
+    <sys:String x:Key="Sidebar.Account.SignIn">登入以同步玩家檔案</sys:String>
+    <sys:String x:Key="Sidebar.Account.Manage">管理帳號與遊戲版本</sys:String>
+    <sys:String x:Key="Sidebar.Items.Version">遊戲版本</sys:String>
+    <sys:String x:Key="Sidebar.Items.GameLink">PCL-CE 聯機</sys:String>
+    <sys:String x:Key="Sidebar.Items.Download">遊戲下載</sys:String>
+    <sys:String x:Key="Sidebar.Items.Instances">遊戲實例</sys:String>
+    <sys:String x:Key="Sidebar.Items.InstanceSettings">實例設定</sys:String>
+    <sys:String x:Key="Sidebar.Items.Settings">全域設定</sys:String>
+    <sys:String x:Key="Sidebar.Items.Collapse">收合側邊欄</sys:String>
+    <sys:String x:Key="Sidebar.Items.Expand">展開側邊欄</sys:String>
+
+    <!-- Setup.Ui.Appearance -->
+
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.Title">版面與側邊欄</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.Mode">導覽版面</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.Top">原版頂部導覽</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.Sidebar">新版側邊欄</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded">預設展開側邊欄</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded.Hint">收合或展開後會記住你的選擇</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarWidth">側邊欄寬度</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.Reset">恢復預設版面</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.Reset.Success">已恢復預設版面</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.Title">介面效果</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.CornerRadius">圓角程度</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.SurfaceOpacity">介面透明度</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.ShadowStrength">陰影強度</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.Density">介面密度</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.Density.Compact">緊湊</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.Density.Comfortable">舒適</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.Density.Spacious">寬鬆</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.FontScale">字體大小</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.Animations">啟用介面動畫</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.AnimationSpeed">動畫速度</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.AcrylicHint">視窗透明度與壓克力效果可在下方「基礎」設定調整；平台不支援時會自動退回。</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.MintGreen">薄荷綠</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Lavender">薰衣草</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Amber">琥珀</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Rose">玫瑰</sys:String>
 
     <!-- Setup.Update -->
 

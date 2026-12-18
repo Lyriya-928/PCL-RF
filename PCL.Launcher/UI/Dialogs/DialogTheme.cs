@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Media;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 
 namespace PCL.UI.Dialogs;
@@ -22,5 +23,32 @@ internal static class DialogTheme
     public static void BindBrush(AvaloniaObject target, AvaloniaProperty property, string key)
     {
         _ = target.Bind(property, new DynamicResourceExtension(key));
+    }
+
+    public static double GetDouble(string key, double fallback)
+    {
+        return Application.Current is { } application
+               && application.TryFindResource(key, out var value)
+               && value is double number
+            ? number
+            : fallback;
+    }
+
+    public static CornerRadius GetCornerRadius(string key, double fallback)
+    {
+        return Application.Current is { } application
+               && application.TryFindResource(key, out var value)
+               && value is CornerRadius radius
+            ? radius
+            : new CornerRadius(fallback);
+    }
+
+    public static BoxShadows GetBoxShadow(string key, BoxShadows fallback)
+    {
+        return Application.Current is { } application
+               && application.TryFindResource(key, out var value)
+               && value is BoxShadows shadows
+            ? shadows
+            : fallback;
     }
 }

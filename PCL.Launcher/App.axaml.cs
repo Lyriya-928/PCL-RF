@@ -33,6 +33,7 @@ public class App : Application
     public override void OnFrameworkInitializationCompleted()
     {
         ThemeCoordinator.Install();
+        AppearanceCoordinator.Install();
         Tooltip.Enable();
         ClipboardInterceptor.Enable();
         PlatformStartup.Shell.OnFrameworkInitialized(this);

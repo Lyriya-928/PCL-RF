@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Documents;
 using Avalonia.Input;
 using Avalonia.Layout;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Metadata;
 using Avalonia.Threading;
@@ -45,7 +46,7 @@ public class MyHint : Border
     {
         using var controlScope = AnimationService.SuspendControl();
 
-        CornerRadius = new CornerRadius(2d);
+        Bind(Border.CornerRadiusProperty, new DynamicResourceExtension("MaterialCornerControl"));
         BorderThickness = new Thickness(3d, 0d, 0d, 0d);
         HorizontalAlignment = HorizontalAlignment.Stretch;
 

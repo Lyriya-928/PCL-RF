@@ -5,27 +5,27 @@
         <ControlTheme x:Key="{x:Type ui:MyTextBox}"
                       TargetType="ui:MyTextBox">
             <Setter Property="Foreground"
-                    Value="{DynamicResource ColorBrush1}" />
+                    Value="{DynamicResource MaterialBrushOnSurface}" />
             <Setter Property="Background"
-                    Value="{DynamicResource ColorBrushHalfWhite}" />
+                    Value="{DynamicResource MaterialBrushSurfaceContainerLow}" />
             <Setter Property="BorderBrush"
-                    Value="{DynamicResource ColorBrushBg0}" />
+                    Value="{DynamicResource MaterialBrushOutline}" />
             <Setter Property="BorderThickness"
                     Value="1" />
             <Setter Property="CornerRadius"
-                    Value="3" />
+                    Value="{DynamicResource MaterialCornerControl}" />
             <Setter Property="CaretBrush"
-                    Value="{DynamicResource ColorBrush1}" />
+                    Value="{DynamicResource MaterialBrushOnSurface}" />
             <Setter Property="SelectionBrush"
                     Value="{DynamicResource ColorBrushSelection}" />
             <Setter Property="SelectionForegroundBrush"
                     Value="{DynamicResource ColorBrush1}" />
             <Setter Property="PlaceholderForeground"
-                    Value="{DynamicResource ColorBrushGray4}" />
+                    Value="{DynamicResource MaterialBrushOnSurfaceVariant}" />
             <Setter Property="MinHeight"
-                    Value="28" />
+                    Value="{DynamicResource MaterialControlHeight}" />
             <Setter Property="FontSize"
-                    Value="13" />
+                    Value="{DynamicResource MaterialFontSizeBody}" />
             <Setter Property="FontFamily"
                     Value="{DynamicResource LaunchFontFamily}" />
             <Setter Property="VerticalContentAlignment"
@@ -135,6 +135,6 @@
 
     <Style Selector="ui|MyTextBox.invalid">
         <Setter Property="BorderBrush"
-                Value="{DynamicResource ColorBrushError}" />
+                Value="{DynamicResource MaterialBrushError}" />
     </Style>
 </Styles>

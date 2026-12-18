@@ -9,16 +9,17 @@
             <Setter Property="Background"
                     Value="Transparent" />
             <Setter Property="Height"
-                    Value="26" />
+                    Value="{DynamicResource MaterialMenuItemHeight}" />
             <Setter Property="MinHeight"
-                    Value="26" />
+                    Value="{DynamicResource MaterialMenuItemHeight}" />
             <Setter Property="Padding"
                     Value="8,0,40,0" />
             <Setter Property="Template">
                 <ControlTemplate>
                     <Border x:Name="PART_MenuItemBorder"
-                            Height="26"
+                            Height="{TemplateBinding Height}"
                             Padding="{TemplateBinding Padding}"
+                            CornerRadius="{DynamicResource MaterialCornerSmall}"
                             Background="{TemplateBinding Background}">
                         <Grid ColumnDefinitions="Auto,*">
                             <ContentControl Grid.Column="0"
@@ -38,7 +39,7 @@
             </Setter>
             <Style Selector="^:pointerover /template/ Border#PART_MenuItemBorder">
                 <Setter Property="Background"
-                        Value="{DynamicResource ColorBrush6}" />
+                        Value="{DynamicResource MaterialBrushHover}" />
             </Style>
             <Style Selector="^:disabled">
                 <Setter Property="Opacity"
@@ -54,20 +55,20 @@
 
     <Style Selector="Calendar">
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrush8}" />
+                Value="{DynamicResource MaterialBrushSurfaceContainer}" />
     </Style>
 
     <Style Selector="ContextMenu">
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrushWhite}" />
+                Value="{DynamicResource MaterialBrushSurfaceContainerHigh}" />
         <Setter Property="BorderBrush"
-                Value="{DynamicResource ColorBrush1}" />
+                Value="{DynamicResource MaterialBrushOutlineVariant}" />
         <Setter Property="BorderThickness"
                 Value="1" />
         <Setter Property="CornerRadius"
-                Value="3" />
+                Value="{DynamicResource MaterialCornerControl}" />
         <Setter Property="Padding"
-                Value="0" />
+                Value="4" />
         <Setter Property="Margin"
                 Value="0,0,4,4" />
     </Style>
@@ -95,13 +96,13 @@
 
     <Style Selector="MenuItem">
         <Setter Property="Height"
-                Value="26" />
+                Value="{DynamicResource MaterialMenuItemHeight}" />
         <Setter Property="MinHeight"
-                Value="26" />
+                Value="{DynamicResource MaterialMenuItemHeight}" />
         <Setter Property="Padding"
                 Value="8,0,40,0" />
         <Setter Property="FontSize"
-                Value="13" />
+                Value="{DynamicResource MaterialFontSizeBody}" />
     </Style>
 
     <Style Selector="ToggleButton">

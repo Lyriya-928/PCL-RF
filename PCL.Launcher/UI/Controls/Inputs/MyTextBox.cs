@@ -90,7 +90,7 @@ public class MyTextBox : TextBox
             MinHeight = 28d;
             CornerRadius = new CornerRadius(3d);
             VerticalContentAlignment = VerticalAlignment.Center;
-            ContainerTheme.BindDynamic(this, SelectionBrushProperty, "ColorBrushSelection");
+            ContainerTheme.BindDynamic(this, SelectionBrushProperty, "MaterialBrushSelection");
         }
 
         TextChanged += OnTextChanged;
@@ -548,7 +548,7 @@ public class MyTextBox : TextBox
                     BackgroundColorKey,
                     animate);
 
-            ContainerTheme.BindDynamic(this, SelectionBrushProperty, "ColorBrushSelection");
+            ContainerTheme.BindDynamic(this, SelectionBrushProperty, "MaterialBrushSelection");
         }
         catch (Exception ex)
         {

@@ -3,7 +3,7 @@
         xmlns:ui="using:PCL.UI.Controls">
     <Style Selector="ui|MyButton">
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrushSemiTransparent}" />
+                Value="Transparent" />
         <Setter Property="BorderThickness"
                 Value="0" />
         <Setter Property="Focusable"
@@ -13,24 +13,24 @@
     </Style>
     <Style Selector="ui|MyButton Border#PanFore">
         <Setter Property="CornerRadius"
-                Value="3" />
+                Value="{DynamicResource MaterialCornerPill}" />
         <Setter Property="BorderThickness"
-                Value="1" />
+                Value="0" />
         <Setter Property="BorderBrush"
-                Value="{DynamicResource ColorBrush1}" />
+                Value="{DynamicResource MaterialBrushOnSurface}" />
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrushHalfWhite}" />
+                Value="{DynamicResource MaterialBrushSurfaceContainerHigh}" />
     </Style>
     <Style Selector="ui|MyButton.color-highlight Border#PanFore">
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrushHalfWhite}" />
+                Value="{DynamicResource MaterialBrushPrimary}" />
         <Setter Property="BorderBrush"
-                Value="{DynamicResource ColorBrush2}" />
+                Value="{DynamicResource MaterialBrushOnPrimary}" />
     </Style>
     <Style Selector="ui|MyButton.color-red Border#PanFore">
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrushHalfWhite}" />
+                Value="{DynamicResource MaterialBrushErrorContainer}" />
         <Setter Property="BorderBrush"
-                Value="{DynamicResource ColorBrushRedDark}" />
+                Value="{DynamicResource MaterialBrushOnErrorContainer}" />
     </Style>
 </Styles>

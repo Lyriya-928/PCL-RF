@@ -34,6 +34,9 @@ public partial class ProfileService
     public static bool IsLoaded => _profiles.IsLoaded;
     public static bool IsCreatingProfile { get; set; }
 
+    /// <summary>当前档案或档案列表发生变化后触发；监听方需自行切回 UI 线程。</summary>
+    public static event Action? CurrentChanged;
+
     [LifecycleStart]
     private static Task _Start()
     {
@@ -66,6 +69,19 @@ public partial class ProfileService
     }
 
     public static void Load()
+    {
+        var wasLoaded = IsLoaded;
+        try
+        {
+            LoadCore();
+        }
+        finally
+        {
+            if (!wasLoaded && IsLoaded) CurrentChanged?.Invoke();
+        }
+    }
+
+    private static void LoadCore()
     {
         if (_profiles.IsLoaded) return;
 
@@ -121,6 +137,7 @@ public partial class ProfileService
         if (string.IsNullOrWhiteSpace(profile.ProfileId)) profile.ProfileId = Guid.NewGuid().ToString("N");
         _profiles.Add(profile, select);
         Save();
+        CurrentChanged?.Invoke();
     }
 
     public static void Update(McProfile origin, McProfile current)
@@ -128,6 +145,7 @@ public partial class ProfileService
         _EnsureLoaded();
         _profiles.Update(origin, current);
         Save();
+        CurrentChanged?.Invoke();
     }
 
     public static void Remove(McProfile profile)
@@ -135,6 +153,7 @@ public partial class ProfileService
         _EnsureLoaded();
         _profiles.Delete(profile);
         Save();
+        CurrentChanged?.Invoke();
     }
 
     public static void Select(McProfile? profile)
@@ -142,6 +161,7 @@ public partial class ProfileService
         _EnsureLoaded();
         _profiles.Select(profile);
         Save();
+        CurrentChanged?.Invoke();
     }
 
     public static void SelectAt(int index)
@@ -149,6 +169,7 @@ public partial class ProfileService
         _EnsureLoaded();
         _profiles.SelectAt(index);
         Save();
+        CurrentChanged?.Invoke();
     }
 
     public static void Clear()
@@ -156,6 +177,7 @@ public partial class ProfileService
         _EnsureLoaded();
         _profiles.Clear();
         Save();
+        CurrentChanged?.Invoke();
     }
 
     public static async Task<McProfile> AuthenticateAsync(ProfileType profileType, AuthenticationRequest request,

@@ -86,7 +86,7 @@
                                                 Height="27"
                                                 HorizontalAlignment="Left"
                                                 VerticalAlignment="Center"
-                                                CornerRadius="13.5"
+                                                CornerRadius="{DynamicResource MaterialCornerPill}"
                                                 Background="{DynamicResource ColorBrush3}"
                                                 IsHitTestVisible="False"
                                                 ZIndex="0" />

@@ -12,7 +12,7 @@ namespace PCL.UI.Controls;
 
 /// <summary>
 ///     PCL 标准按钮：外层 <see cref="Border" /> 负责命中测试与焦点，内层 <c>PanFore</c> 承载边框、底色与缩放。
-///     颜色取自核心 <c>ColorBrush*</c> 动态资源；动画关闭时直接落到终值。
+///     颜色取自 <c>MaterialBrush*</c> 动态资源；动画关闭时直接落到终值。
 /// </summary>
 public partial class MyButton : Border
 {
@@ -176,19 +176,18 @@ public partial class MyButton : Border
     private (string Background, string Border) GetColorKeys()
     {
         if (!IsEnabled)
-            return ("ColorBrushHalfWhite", "ColorBrushGray4");
+            return ("MaterialBrushSurfaceContainer", "MaterialBrushOnSurfaceDisabled");
 
         if (_colorType == ColorState.Red)
-            return (IsPointerOver ? "ColorBrushRedBack" : "ColorBrushHalfWhite",
-                IsPointerOver ? "ColorBrushRedLight" : "ColorBrushRedDark");
+            return ("MaterialBrushErrorContainer", "MaterialBrushOnErrorContainer");
 
         if (_colorType == ColorState.Highlight)
-            return (IsPointerOver ? "ColorBrush7" : "ColorBrushHalfWhite",
-                IsPointerOver ? "ColorBrush3" : "ColorBrush2");
+            return (IsPointerOver ? "MaterialBrushPrimaryHover" : "MaterialBrushPrimary",
+                "MaterialBrushOnPrimary");
 
         return IsPointerOver
-            ? ("ColorBrush7", "ColorBrush3")
-            : ("ColorBrushHalfWhite", "ColorBrush1");
+            ? ("MaterialBrushSurfaceContainerHighest", "MaterialBrushOnSurface")
+            : ("MaterialBrushSurfaceContainerHigh", "MaterialBrushOnSurface");
     }
 
     /// <summary>按当前悬停/按下/禁用状态刷新配色；<paramref name="animate" /> 为 false 时直接赋终值。</summary>

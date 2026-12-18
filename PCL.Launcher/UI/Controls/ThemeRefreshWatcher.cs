@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.VisualTree;
 using PCL.Core.App;
 using PCL.Core.UI.Theme;
+using PCL.UI.Theming;
 
 namespace PCL.UI.Controls;
 
@@ -21,6 +22,7 @@ internal static class ThemeRefreshWatcher
         {
             if (isWatching) return;
             ThemeService.ColorThemeChanged += OnThemeChanged;
+            AppearanceCoordinator.Changed += refresh;
             isWatching = true;
         }
 
@@ -28,6 +30,7 @@ internal static class ThemeRefreshWatcher
         {
             if (!isWatching) return;
             ThemeService.ColorThemeChanged -= OnThemeChanged;
+            AppearanceCoordinator.Changed -= refresh;
             isWatching = false;
         }
 

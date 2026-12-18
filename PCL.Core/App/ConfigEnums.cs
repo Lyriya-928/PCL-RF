@@ -38,7 +38,37 @@ public enum ColorTheme
     CatBlue = 1,
     DeathBlue = 2,
     HmclBlue = 3,
-    Custom = 4
+    Custom = 4,
+
+    /// <summary>低饱和度的薄荷绿 Material You 预设。</summary>
+    MintGreen = 5,
+
+    /// <summary>柔和蓝紫色的 Material You 预设。</summary>
+    Lavender = 6,
+
+    /// <summary>暖色琥珀 Material You 预设。</summary>
+    Amber = 7,
+
+    /// <summary>低饱和度玫瑰 Material You 预设。</summary>
+    Rose = 8
+}
+
+/// <summary>主界面导航布局。</summary>
+public enum AppLayoutMode
+{
+    /// <summary>保留原版的顶部导航布局。</summary>
+    TopNavigation = 0,
+
+    /// <summary>FlClash 风格的左侧导航布局。</summary>
+    Sidebar = 1
+}
+
+/// <summary>界面密度与间距档位。</summary>
+public enum InterfaceDensity
+{
+    Compact = 0,
+    Comfortable = 1,
+    Spacious = 2
 }
 
 /// <summary>

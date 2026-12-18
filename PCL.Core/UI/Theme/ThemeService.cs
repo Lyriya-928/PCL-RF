@@ -255,6 +255,10 @@ public sealed partial class ThemeService
             ColorTheme.CatBlue => (255, 0, -0.2, 0),
             ColorTheme.DeathBlue => (268, -0.05, -0.1, 0),
             ColorTheme.HmclBlue => (275, -0.03, -0.35, 0),
+            ColorTheme.MintGreen => (158, 0.01, -0.12, 0),
+            ColorTheme.Lavender => (292, 0.02, -0.14, 0),
+            ColorTheme.Amber => (68, 0.04, -0.05, 0),
+            ColorTheme.Rose => (12, 0, -0.1, 0),
             ColorTheme.Custom => _CustomThemeArgs(GetCustomColor(isDarkMode)),
 #if DEBUG
             _ => ((int)theme, 0, 0, 0)

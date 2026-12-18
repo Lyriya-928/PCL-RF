@@ -132,6 +132,23 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
         ViewModel.RefreshButtonState();
     }
 
+    /// <summary>打开已有的档案选择列表，保留当前档案，便于侧边栏头像直接进入账户切换。</summary>
+    public void ShowAccountManager()
+    {
+        if (ViewModel.IsShowingLaunching
+            || GameLaunch.mcLaunchLoader.State == LoadState.Loading)
+            return;
+        RefreshButtonsUI();
+        if (_loginPageCurrent == LaunchPageKind.Profile
+            && ProfileService.Current is not null)
+        {
+            PageChange(LaunchPageKind.ProfileSkin, true);
+            return;
+        }
+
+        PageChange(LaunchPageKind.Profile, true);
+    }
+
     public void LaunchButtonClick()
     {
         ViewModel.LaunchCommand.Execute(null);

@@ -36,10 +36,14 @@ public sealed class MyMsgInput : MyMsgDialogBase
             {
                 Text = dialog.TextContent,
                 TextWrapping = TextWrapping.Wrap,
-                FontSize = DialogTheme.BodyFontSize,
-                LineHeight = DialogTheme.BodyLineHeight
+                FontSize = DialogTheme.GetDouble(
+                    "MaterialFontSizeDialogBody",
+                    DialogTheme.BodyFontSize),
+                LineHeight = DialogTheme.GetDouble(
+                    "MaterialFontSizeDialogLineHeight",
+                    DialogTheme.BodyLineHeight)
             };
-            DialogTheme.BindBrush(caption, TextBlock.ForegroundProperty, "ColorBrush1");
+            DialogTheme.BindBrush(caption, TextBlock.ForegroundProperty, "MaterialBrushOnSurface");
             SetBody(caption);
         }
 

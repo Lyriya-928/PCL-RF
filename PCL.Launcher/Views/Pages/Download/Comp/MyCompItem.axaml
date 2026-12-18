@@ -30,10 +30,10 @@
     <Border x:Name="RectBack"
             Grid.ColumnSpan="99"
             Grid.RowSpan="99"
-            CornerRadius="3"
+            CornerRadius="{DynamicResource MaterialCornerControl}"
             BorderThickness="1"
-            Background="{DynamicResource ColorBrush7}"
-            BorderBrush="{DynamicResource ColorBrush6}"
+            Background="{DynamicResource MaterialBrushSecondaryContainer}"
+            BorderBrush="{DynamicResource MaterialBrushOutlineVariant}"
             IsHitTestVisible="False"
             Opacity="0"
             RenderTransformOrigin="0.5,0.5">
@@ -57,7 +57,7 @@
                                RadiusY="6" />
         </Border.Clip>
         <ui:MyImage x:Name="PathLogo"
-                    CornerRadius="6"
+                    CornerRadius="{DynamicResource MaterialCornerSmall}"
                     FallbackSource="avares://PCL.Launcher/Assets/Images/Icons/NoIcon.png"
                     Stretch="Uniform"
                     IsHitTestVisible="False" />

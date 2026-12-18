@@ -28,6 +28,10 @@ public partial class PageSetupUIViewModel : ViewModelBase
 
     private IReadOnlyList<ColorTheme> _themeColorOptions = [];
 
+    [ObservableProperty] public partial bool AnimationsEnabled { get; set; } = true;
+
+    [ObservableProperty] public partial int AnimationSpeed { get; set; } = 100;
+
     [ObservableProperty]
     public partial int BackgroundBlur { get; set; } =
         Config.Preference.Background.WallpaperBlurRadius;
@@ -51,6 +55,8 @@ public partial class PageSetupUIViewModel : ViewModelBase
     [ObservableProperty]
     public partial int BlurRadius { get; set; } = Config.Preference.Blur.Radius;
 
+    [ObservableProperty] public partial int CornerRadius { get; set; } = 16;
+
     [ObservableProperty] public partial string CustomNetText { get; set; } = string.Empty;
 
     [ObservableProperty] public partial int CustomPresetSelectedIndex { get; set; } = -1;
@@ -63,12 +69,18 @@ public partial class PageSetupUIViewModel : ViewModelBase
 
     [ObservableProperty] public partial ThemePalette DarkPalette { get; set; } = ThemePalette.Empty;
 
+    [ObservableProperty] public partial int DensitySelectedIndex { get; set; } = 1;
+
     [ObservableProperty] public partial bool FeatureHideVisible { get; set; } = true;
+
+    [ObservableProperty] public partial int FontScale { get; set; } = 100;
 
     [ObservableProperty] public partial bool LauncherHideVisible { get; set; }
 
     [ObservableProperty]
     public partial int LauncherOpacity { get; set; } = Config.Preference.Theme.WindowOpacity;
+
+    [ObservableProperty] public partial int LayoutSelectedIndex { get; set; }
 
     [ObservableProperty] public partial int LightColorSelectedIndex { get; set; } = -1;
 
@@ -95,6 +107,14 @@ public partial class PageSetupUIViewModel : ViewModelBase
     [ObservableProperty] public partial bool ShowDarkMode { get; set; }
 
     [ObservableProperty] public partial bool ShowLightMode { get; set; } = true;
+
+    [ObservableProperty] public partial int ShadowStrength { get; set; } = 100;
+
+    [ObservableProperty] public partial bool SidebarExpanded { get; set; } = true;
+
+    [ObservableProperty] public partial int SidebarWidth { get; set; } = 248;
+
+    [ObservableProperty] public partial int SurfaceOpacity { get; set; } = 92;
 
     public string BackgroundTitle =>
         _hasBackground
@@ -226,6 +246,101 @@ public partial class PageSetupUIViewModel : ViewModelBase
         if (!_reloading) Config.Preference.Music.Volume = value;
     }
 
+    partial void OnAnimationsEnabledChanged(bool value)
+    {
+        if (!_reloading) Config.Preference.Appearance.AnimationsEnabled = value;
+    }
+
+    partial void OnAnimationSpeedChanged(int value)
+    {
+        if (_reloading) return;
+        var clamped = Math.Clamp(value, 50, 150);
+        Config.Preference.Appearance.AnimationSpeed = clamped;
+        if (clamped != value) AnimationSpeed = clamped;
+    }
+
+    partial void OnCornerRadiusChanged(int value)
+    {
+        if (_reloading) return;
+        var clamped = Math.Clamp(value, 0, 28);
+        Config.Preference.Appearance.CornerRadius = clamped;
+        if (clamped != value) CornerRadius = clamped;
+    }
+
+    partial void OnDensitySelectedIndexChanged(int value)
+    {
+        if (_reloading) return;
+        Config.Preference.Appearance.Density = Math.Clamp(value, 0, 2) switch
+        {
+            0 => InterfaceDensity.Compact,
+            2 => InterfaceDensity.Spacious,
+            _ => InterfaceDensity.Comfortable
+        };
+    }
+
+    partial void OnFontScaleChanged(int value)
+    {
+        if (_reloading) return;
+        var clamped = Math.Clamp(value, 80, 140);
+        Config.Preference.Appearance.FontScale = clamped;
+        if (clamped != value) FontScale = clamped;
+    }
+
+    partial void OnLayoutSelectedIndexChanged(int value)
+    {
+        if (!_reloading)
+            Config.Preference.Appearance.LayoutMode = value == 1
+                ? AppLayoutMode.Sidebar
+                : AppLayoutMode.TopNavigation;
+    }
+
+    partial void OnShadowStrengthChanged(int value)
+    {
+        if (_reloading) return;
+        var clamped = Math.Clamp(value, 0, 200);
+        Config.Preference.Appearance.ShadowStrength = clamped;
+        if (clamped != value) ShadowStrength = clamped;
+    }
+
+    partial void OnSidebarExpandedChanged(bool value)
+    {
+        if (!_reloading) Config.Preference.Appearance.SidebarExpanded = value;
+    }
+
+    partial void OnSidebarWidthChanged(int value)
+    {
+        if (_reloading) return;
+        var clamped = Math.Clamp(value, 208, 360);
+        Config.Preference.Appearance.SidebarWidth = clamped;
+        if (clamped != value) SidebarWidth = clamped;
+    }
+
+    partial void OnSurfaceOpacityChanged(int value)
+    {
+        if (_reloading) return;
+        var clamped = Math.Clamp(value, 50, 100);
+        Config.Preference.Appearance.SurfaceOpacity = clamped;
+        if (clamped != value) SurfaceOpacity = clamped;
+    }
+
+    /// <summary>同步可能由侧边栏按钮或全局重置改变的布局设置，不回写配置。</summary>
+    public void SyncLayoutSettings()
+    {
+        var wasReloading = _reloading;
+        _reloading = true;
+        try
+        {
+            var appearance = Config.Preference.Appearance;
+            LayoutSelectedIndex = appearance.LayoutMode == AppLayoutMode.Sidebar ? 1 : 0;
+            SidebarExpanded = appearance.SidebarExpanded;
+            SidebarWidth = Math.Clamp(appearance.SidebarWidth, 208, 360);
+        }
+        finally
+        {
+            _reloading = wasReloading;
+        }
+    }
+
     public void Reload(IReadOnlyList<ColorTheme>? themeColorOptions = null)
     {
         _reloading = true;
@@ -233,6 +348,23 @@ public partial class PageSetupUIViewModel : ViewModelBase
         {
             if (themeColorOptions is not null)
                 _themeColorOptions = themeColorOptions;
+
+            var appearance = Config.Preference.Appearance;
+            LayoutSelectedIndex = appearance.LayoutMode == AppLayoutMode.Sidebar ? 1 : 0;
+            SidebarExpanded = appearance.SidebarExpanded;
+            SidebarWidth = Math.Clamp(appearance.SidebarWidth, 208, 360);
+            CornerRadius = Math.Clamp(appearance.CornerRadius, 0, 28);
+            SurfaceOpacity = Math.Clamp(appearance.SurfaceOpacity, 50, 100);
+            ShadowStrength = Math.Clamp(appearance.ShadowStrength, 0, 200);
+            AnimationsEnabled = appearance.AnimationsEnabled;
+            AnimationSpeed = Math.Clamp(appearance.AnimationSpeed, 50, 150);
+            DensitySelectedIndex = appearance.Density switch
+            {
+                InterfaceDensity.Compact => 0,
+                InterfaceDensity.Spacious => 2,
+                _ => 1
+            };
+            FontScale = Math.Clamp(appearance.FontScale, 80, 140);
 
             var theme = Config.Preference.Theme;
             LauncherOpacity = theme.WindowOpacity;
@@ -443,5 +575,15 @@ public partial class PageSetupUIViewModel : ViewModelBase
     public static object FormatPixelHint(object value)
     {
         return Lang.Text("Setup.Ui.Slider.Pixel", Lang.Number(Convert.ToDouble(value), "N0"));
+    }
+
+    public static object FormatPercentHint(object value)
+    {
+        return Lang.Number(Math.Round(Convert.ToDouble(value)), "N0") + "%";
+    }
+
+    public static object FormatSidebarWidthHint(object value)
+    {
+        return Lang.Number(Math.Round(Convert.ToDouble(value)), "N0") + " px";
     }
 }

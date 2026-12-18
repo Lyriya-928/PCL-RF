@@ -3,7 +3,7 @@
         xmlns:ui="using:PCL.UI.Controls">
     <Style Selector="Border.WindowSurface">
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrushTransparentBackground}" />
+                Value="{DynamicResource MaterialBrushSurface}" />
     </Style>
 
     <Style Selector="Border.WindowSurface.Opaque">
@@ -15,9 +15,9 @@
         <Setter Property="FontFamily"
                 Value="{DynamicResource LaunchFontFamily}" />
         <Setter Property="FontSize"
-                Value="13" />
+                Value="{DynamicResource MaterialFontSizeBody}" />
         <Setter Property="Foreground"
-                Value="{DynamicResource ColorBrush1}" />
+                Value="{DynamicResource MaterialBrushOnSurface}" />
         <Setter Property="TextTrimming"
                 Value="CharacterEllipsis" />
     </Style>
@@ -72,79 +72,87 @@
 
     <Style Selector="TextBlock.PageTitle">
         <Setter Property="FontSize"
-                Value="20" />
+                Value="{DynamicResource MaterialFontSizeDisplay}" />
         <Setter Property="FontWeight"
                 Value="SemiBold" />
         <Setter Property="Margin"
-                Value="0,0,0,14" />
+                Value="{DynamicResource MaterialPageTitleMargin}" />
     </Style>
     <Style Selector="TextBlock.SectionTitle">
         <Setter Property="FontSize"
-                Value="12" />
+                Value="{DynamicResource MaterialFontSizeLabel}" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource MaterialBrushOnSurfaceVariant}" />
         <Setter Property="Opacity"
-                Value="0.6" />
+                Value="1" />
         <Setter Property="Margin"
-                Value="13,18,5,4" />
+                Value="{DynamicResource MaterialSectionTitleMargin}" />
     </Style>
     <Style Selector="TextBlock.RowTitle">
         <Setter Property="FontSize"
-                Value="14" />
+                Value="{DynamicResource MaterialFontSizeRow}" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource MaterialBrushOnSurface}" />
         <Setter Property="TextTrimming"
                 Value="CharacterEllipsis" />
     </Style>
     <Style Selector="TextBlock.RowInfo">
         <Setter Property="FontSize"
-                Value="12" />
+                Value="{DynamicResource MaterialFontSizeLabel}" />
         <Setter Property="Foreground"
-                Value="{DynamicResource ColorBrushGray3}" />
+                Value="{DynamicResource MaterialBrushOnSurfaceVariant}" />
     </Style>
     <Style Selector="TextBlock.Hint">
         <Setter Property="FontSize"
-                Value="12" />
+                Value="{DynamicResource MaterialFontSizeLabel}" />
         <Setter Property="Foreground"
-                Value="{DynamicResource ColorBrushGray3}" />
+                Value="{DynamicResource MaterialBrushOnSurfaceVariant}" />
         <Setter Property="TextWrapping"
                 Value="Wrap" />
     </Style>
 
     <Style Selector="Border.Card">
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrushTransparentBackground}" />
+                Value="{DynamicResource MaterialBrushSurfaceContainer}" />
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource MaterialBrushOutlineVariant}" />
         <Setter Property="BorderThickness"
-                Value="0" />
+                Value="1" />
         <Setter Property="CornerRadius"
-                Value="5" />
+                Value="{DynamicResource MaterialCornerCard}" />
         <Setter Property="BoxShadow"
-                Value="0 0 3 0 #12000000" />
+                Value="{DynamicResource MaterialCardShadow}" />
     </Style>
     <Style Selector="Border.PageListItem">
         <Setter Property="Background"
                 Value="Transparent" />
         <Setter Property="CornerRadius"
-                Value="6" />
+                Value="{DynamicResource MaterialCornerControl}" />
         <Setter Property="Padding"
-                Value="8,6" />
+                Value="12,8" />
         <Setter Property="Margin"
-                Value="4,1" />
+                Value="4,2" />
     </Style>
     <Style Selector="Border.PageListItem:pointerover">
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrushBg1}" />
+                Value="{DynamicResource MaterialBrushSurfaceContainerHigh}" />
     </Style>
     <Style Selector="Border.PageListItem.Checked">
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrush7}" />
+                Value="{DynamicResource MaterialBrushSecondaryContainer}" />
     </Style>
 
     <Style Selector="Button">
         <Setter Property="Padding"
-                Value="14,6" />
+                Value="16,8" />
         <Setter Property="CornerRadius"
-                Value="4" />
+                Value="{DynamicResource MaterialCornerControl}" />
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrush3}" />
+                Value="{DynamicResource MaterialBrushPrimary}" />
         <Setter Property="Foreground"
-                Value="{DynamicResource ColorBrushWhite}" />
+                Value="{DynamicResource MaterialBrushOnPrimary}" />
+        <Setter Property="FontSize"
+                Value="{DynamicResource MaterialFontSizeBody}" />
         <Setter Property="BorderThickness"
                 Value="0" />
         <Setter Property="HorizontalContentAlignment"
@@ -154,7 +162,7 @@
     </Style>
     <Style Selector="Button:pointerover">
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrush4}" />
+                Value="{DynamicResource MaterialBrushPrimaryHover}" />
     </Style>
     <Style Selector="Button.PageIconButton">
         <Setter Property="Padding"
@@ -166,15 +174,15 @@
         <Setter Property="Background"
                 Value="Transparent" />
         <Setter Property="Foreground"
-                Value="{DynamicResource ColorBrushGray3}" />
+                Value="{DynamicResource MaterialBrushOnSurfaceVariant}" />
         <Setter Property="FontSize"
-                Value="15" />
+                Value="{DynamicResource MaterialFontSizeHeading}" />
     </Style>
     <Style Selector="Button.PageIconButton:pointerover">
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrushBg1}" />
+                Value="{DynamicResource MaterialBrushSurfaceContainerHigh}" />
         <Setter Property="Foreground"
-                Value="{DynamicResource ColorBrush1}" />
+                Value="{DynamicResource MaterialBrushOnSurface}" />
     </Style>
     <Style Selector="Button.PageLinkButton">
         <Setter Property="Padding"
@@ -182,13 +190,13 @@
         <Setter Property="Background"
                 Value="Transparent" />
         <Setter Property="Foreground"
-                Value="{DynamicResource ColorBrush3}" />
+                Value="{DynamicResource MaterialBrushPrimary}" />
     </Style>
     <Style Selector="Button.PageLinkButton:pointerover">
         <Setter Property="Background"
-                Value="{DynamicResource ColorBrush7}" />
+                Value="{DynamicResource MaterialBrushSecondaryContainer}" />
         <Setter Property="Foreground"
-                Value="{DynamicResource ColorBrush3}" />
+                Value="{DynamicResource MaterialBrushOnSecondaryContainer}" />
     </Style>
 
     <Style Selector="RadioButton">
@@ -201,7 +209,7 @@
     </Style>
     <Style Selector="MenuItem">
         <Setter Property="FontSize"
-                Value="13" />
+                Value="{DynamicResource MaterialFontSizeBody}" />
     </Style>
 
     <Style Selector="Border.FocusRing">
@@ -210,7 +218,7 @@
         <Setter Property="Margin"
                 Value="-2" />
         <Setter Property="BorderBrush"
-                Value="{DynamicResource ColorBrush2}" />
+                Value="{DynamicResource MaterialBrushPrimary}" />
         <Setter Property="BorderThickness"
                 Value="2" />
         <Setter Property="CornerRadius"

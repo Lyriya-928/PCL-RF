@@ -7,7 +7,7 @@
       x:DataType="vm:MyLocalModItemViewModel"
       x:CompileBindings="True"
       Height="44"
-      Background="{DynamicResource ColorBrushSemiTransparent}"
+      Background="{DynamicResource MaterialBrushSurfaceContainerLow}"
       RenderTransformOrigin="0.5,0.5"
       RowDefinitions="*,20,18,*"
       ColumnDefinitions="6,34,7,Auto,*,4">
@@ -15,10 +15,10 @@
     <Border x:Name="RectBack"
             Grid.RowSpan="99"
             Grid.ColumnSpan="99"
-            Background="{DynamicResource ColorBrush7}"
-            BorderBrush="{DynamicResource ColorBrush6}"
+            Background="{DynamicResource MaterialBrushSecondaryContainer}"
+            BorderBrush="{DynamicResource MaterialBrushOutlineVariant}"
             BorderThickness="1"
-            CornerRadius="3"
+            CornerRadius="{DynamicResource MaterialCornerControl}"
             IsHitTestVisible="False"
             Opacity="0"
             RenderTransformOrigin="0.5,0.5">
@@ -35,7 +35,7 @@
             Margin="-3,0,0,0"
             HorizontalAlignment="Left"
             VerticalAlignment="Center"
-            Background="{DynamicResource ColorBrush3}"
+            Background="{DynamicResource MaterialBrushPrimary}"
             CornerRadius="2" />
 
     <ui:MyImage x:Name="PathLogo"
@@ -47,7 +47,7 @@
                 DecodeWidth="68"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Center"
-                CornerRadius="6"
+                CornerRadius="{DynamicResource MaterialCornerSmall}"
                 IsHitTestVisible="False"
                 Stretch="UniformToFill" />
 

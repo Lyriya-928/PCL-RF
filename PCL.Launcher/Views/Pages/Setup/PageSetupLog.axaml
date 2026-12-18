@@ -17,9 +17,9 @@
                 <StackPanel Margin="25,40,23,20">
                     <Border MinHeight="150"
                             Padding="22"
-                            CornerRadius="5"
+                            CornerRadius="{DynamicResource MaterialCornerControl}"
                             ClipToBounds="True"
-                            Background="{DynamicResource ColorBrush7}">
+                            Background="{DynamicResource MaterialBrushSecondaryContainer}">
                         <Grid RowDefinitions="Auto,Auto">
                             <Canvas Grid.Row="0"
                                     Width="180"

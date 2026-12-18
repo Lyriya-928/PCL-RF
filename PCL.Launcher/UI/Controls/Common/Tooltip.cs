@@ -6,12 +6,14 @@ using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using PCL.Core.App;
 using PCL.Core.Logging;
 using PCL.Core.UI.Theme;
+using PCL.UI.Theming;
 
 namespace PCL.UI.Controls;
 
@@ -115,6 +117,7 @@ public sealed class Tooltip
         if (Application.Current is { } application)
             application.ActualThemeVariantChanged += _OnThemeVariantChanged;
         ThemeService.ColorThemeChanged += _OnColorThemeChanged;
+        AppearanceCoordinator.Changed += _ApplyThemeBrushes;
 
         LogWrapper.Debug(Module, "[Tooltip] 全局提示服务已启用，接管 ToolTip.Tip");
     }
@@ -137,6 +140,7 @@ public sealed class Tooltip
         if (Application.Current is { } application)
             application.ActualThemeVariantChanged -= _OnThemeVariantChanged;
         ThemeService.ColorThemeChanged -= _OnColorThemeChanged;
+        AppearanceCoordinator.Changed -= _ApplyThemeBrushes;
 
         _Hush();
         LogWrapper.Debug(Module, "[Tooltip] 全局提示服务已停用");
@@ -287,7 +291,7 @@ public sealed class Tooltip
         _shell = new Border
         {
             BorderThickness = new Thickness(0d),
-            CornerRadius = new CornerRadius(8d),
+            CornerRadius = new CornerRadius(12d),
             MaxWidth = 700d,
             UseLayoutRounding = true,
             RenderTransform = _scaler,
@@ -295,6 +299,7 @@ public sealed class Tooltip
             BoxShadow = BoxShadows.Parse("0 0 18 0 #26000000"),
             IsHitTestVisible = false
         };
+        _shell.Bind(Border.CornerRadiusProperty, new DynamicResourceExtension("MaterialCornerControl"));
 
         var wrap = new Grid
         {
@@ -317,9 +322,9 @@ public sealed class Tooltip
     {
         if (_shell is null) return;
 
-        if (_TryFindBrush("ColorBrushWhite", out var background))
+        if (_TryFindBrush("MaterialBrushSurfaceContainerHigh", out var background))
             _shell.Background = background;
-        else if (_TryFindBrush("ColorBrushToolTip", out var fallback))
+        else if (_TryFindBrush("MaterialBrushSurfaceContainer", out var fallback))
             _shell.Background = fallback;
         _shell.BorderBrush = null;
     }
@@ -357,7 +362,7 @@ public sealed class Tooltip
                 LineHeight = TipLineHeight,
                 MaxWidth = MaxContentWidth
             };
-            if (_TryFindBrush("ColorBrush1", out var foreground))
+            if (_TryFindBrush("MaterialBrushOnSurface", out var foreground))
                 block.Foreground = foreground;
             _shell.Child = block;
             return;

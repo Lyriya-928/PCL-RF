@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Rendering.Composition;
 using Avalonia.Threading;
@@ -35,6 +36,8 @@ public partial class TitleBar : UserControl
 
     private bool _isSecondary;
 
+    private bool _isSidebarMode;
+
     private double _leadingInset;
 
     private bool _updating;
@@ -43,6 +46,7 @@ public partial class TitleBar : UserControl
     public TitleBar()
     {
         InitializeComponent();
+        PanTitle.Bind(Panel.BackgroundProperty, new DynamicResourceExtension("MaterialBrushSurface"));
         _defaultHeight = PanTitle.Height;
         _tabSelectionIndicator = new RadioButtonSelectionIndicator(
             PanTitleTabs,
@@ -149,6 +153,43 @@ public partial class TitleBar : UserControl
 
         ApplyLeftAlign(Config.Preference.TopBarLeftAlign, type);
         TitleThemeGradient.Background = ThemeTitleBarBrushBuilder.Build();
+        if (_isSidebarMode)
+            LabTitleInner.Foreground = ResolveTitleForeground();
+    }
+
+    /// <summary>
+    ///     切换主界面外壳。侧边栏模式隐藏顶部主入口与彩色品牌条，仅保留系统窗口控制区，
+    ///     二级页面的返回与标题仍沿用原有逻辑。
+    /// </summary>
+    public void SetSidebarMode(bool enabled)
+    {
+        if (_isSidebarMode == enabled)
+        {
+            if (enabled) LabTitleInner.Foreground = ResolveTitleForeground();
+            return;
+        }
+
+        _isSidebarMode = enabled;
+        PanTitleLeft.IsVisible = !enabled;
+        PanTitleSelect.IsVisible = !enabled;
+        TitleBackground.IsVisible = !enabled;
+        TitleThemeGradient.IsVisible = !enabled;
+
+        var captionTheme = enabled ? MyIconButton.Themes.Color : MyIconButton.Themes.White;
+        BtnTitleHelp.Theme = captionTheme;
+        BtnTitleMin.Theme = captionTheme;
+        BtnTitleClose.Theme = captionTheme;
+        BtnTitleInner.Theme = captionTheme;
+        LabTitleInner.Foreground = enabled ? ResolveTitleForeground() : Brushes.White;
+
+        if (!_isExtended) PanTitle.Height = enabled ? 36d : _defaultHeight;
+    }
+
+    private IBrush ResolveTitleForeground()
+    {
+        return TryFindResource("MaterialBrushOnSurface", out var value) && value is IBrush brush
+            ? brush
+            : Brushes.Black;
     }
 
     public void UpdateState(PageNavigationState state)
@@ -197,7 +238,7 @@ public partial class TitleBar : UserControl
     public void SetSystemTitleBarLayout(double? height, double leadingInset)
     {
         _isExtended = height is not null;
-        PanTitle.Height = height ?? _defaultHeight;
+        PanTitle.Height = height ?? (_isSidebarMode ? 36d : _defaultHeight);
         _leadingInset = leadingInset;
         var margin = new Thickness(leadingInset, 0d, 0d, 0d);
         PanTitleLeft.Margin = margin;

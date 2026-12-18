@@ -13,6 +13,7 @@
     <Application.Styles>
         <FluentTheme />
         <StyleInclude Source="avares://PCL.Launcher/UI/Styles/PageStyles.axaml" />
+        <StyleInclude Source="avares://PCL.Launcher/UI/Styles/Shell.axaml" />
         <StyleInclude Source="avares://PCL.Launcher/UI/Styles/Global.axaml" />
         <StyleInclude Source="avares://PCL.Launcher/UI/Styles/Controls/Inputs.axaml" />
         <StyleInclude Source="avares://PCL.Launcher/UI/Styles/Controls/Feedback.axaml" />

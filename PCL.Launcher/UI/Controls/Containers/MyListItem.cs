@@ -54,7 +54,7 @@ public partial class MyListItem : Grid, IMyRadio
         _columnLogo = PanBackElement.ColumnDefinitions[2];
         _columnPaddingRight = PanBackElement.ColumnDefinitions[5];
 
-        ContainerTheme.BindDynamic(this, ForegroundProperty, "ColorBrush1");
+        ContainerTheme.BindDynamic(this, ForegroundProperty, "MaterialBrushOnSurface");
         LabTitleElement.Bind(TextBlock.ForegroundProperty, new Binding(nameof(Foreground)) { Source = this });
         LabTitleElement.Bind(TextBlock.FontSizeProperty, new Binding(nameof(FontSize)) { Source = this });
         // 副文本与 WPF 一致：沿用全局 TextBlock 样式的 ColorBrush1，仅靠 0.6 透明度弱化
@@ -410,6 +410,7 @@ public partial class MyListItem : Grid, IMyRadio
 
     private void OnActualThemeVariantChanged(object? sender, EventArgs e)
     {
+        UpdateBackChrome();
         ApplyCheckedForeground();
         if (RectBackElement.Opacity <= 0d)
             BindRectBackIdle();
@@ -524,7 +525,9 @@ public partial class MyListItem : Grid, IMyRadio
                 new ColorAnimation(
                     back,
                     Border.BackgroundProperty,
-                    stateNew == "MouseDown" ? "ColorBrush6" : "ColorBrushBg1",
+                    stateNew == "MouseDown"
+                        ? "MaterialBrushSurfaceContainerHighest"
+                        : "MaterialBrushHover",
                     time));
 
             if (IsScaleAnimationEnabled)
@@ -554,7 +557,11 @@ public partial class MyListItem : Grid, IMyRadio
         {
             animations.Add(new OpacityAnimation(back, -back.Opacity, time));
             animations.Add(
-                new ColorAnimation(back, Border.BackgroundProperty, "ColorBrush7", time));
+                new ColorAnimation(
+                    back,
+                    Border.BackgroundProperty,
+                    "MaterialBrushSurfaceContainerHigh",
+                    time));
 
             if (IsScaleAnimationEnabled)
             {
@@ -599,10 +606,13 @@ public partial class MyListItem : Grid, IMyRadio
         switch (stateNew)
         {
             case "MouseDown":
-                ContainerTheme.BindDynamic(back, Border.BackgroundProperty, "ColorBrush6");
+                ContainerTheme.BindDynamic(
+                    back,
+                    Border.BackgroundProperty,
+                    "MaterialBrushSurfaceContainerHighest");
                 break;
             case "MouseOver":
-                ContainerTheme.BindDynamic(back, Border.BackgroundProperty, "ColorBrushBg1");
+                ContainerTheme.BindDynamic(back, Border.BackgroundProperty, "MaterialBrushHover");
                 break;
             default:
                 BindRectBackIdle();
@@ -694,7 +704,11 @@ public partial class MyListItem : Grid, IMyRadio
 
     private void UpdateBackChrome()
     {
-        var radius = IsScaleAnimationEnabled || EffectiveHeight > 40d ? 6d : 0d;
+        var radius = IsScaleAnimationEnabled || EffectiveHeight > 40d
+            ? TryFindResource("MaterialCornerControl", out var value) && value is CornerRadius corner
+                ? corner.TopLeft
+                : 8d
+            : 0d;
         RectBackElement.CornerRadius = new CornerRadius(radius);
         RectBackElement.RenderTransformOrigin = RelativePoint.Center;
         PanBackElement.RenderTransformOrigin = RelativePoint.Center;
@@ -715,8 +729,14 @@ public partial class MyListItem : Grid, IMyRadio
 
     private void BindRectBackIdle()
     {
-        ContainerTheme.BindDynamic(RectBackElement, Border.BackgroundProperty, "ColorBrush7");
-        ContainerTheme.BindDynamic(RectBackElement, Border.BorderBrushProperty, "ColorBrush6");
+        ContainerTheme.BindDynamic(
+            RectBackElement,
+            Border.BackgroundProperty,
+            "MaterialBrushSurfaceContainerHigh");
+        ContainerTheme.BindDynamic(
+            RectBackElement,
+            Border.BorderBrushProperty,
+            "MaterialBrushOutlineVariant");
     }
 
     #endregion
@@ -1100,7 +1120,7 @@ public partial class MyListItem : Grid, IMyRadio
                 check.Opacity = 0d;
             }
 
-            animations.Add(new ColorAnimation(this, ForegroundProperty, "ColorBrush1", 120));
+            animations.Add(new ColorAnimation(this, ForegroundProperty, "MaterialBrushOnSurface", 120));
             animations.Add(new ActionAnimation(ApplyCheckedForeground, after: true));
             AnimationService.Run(animations, animationKey);
             return;
@@ -1155,7 +1175,8 @@ public partial class MyListItem : Grid, IMyRadio
         check.CornerRadius = new CornerRadius(height * 0.5d);
     }
 
-    private string CheckedForegroundKey => IsCompact ? "ColorBrush3" : "ColorBrush2";
+    private string CheckedForegroundKey =>
+        IsCompact ? "MaterialBrushPrimary" : "MaterialBrushOnSecondaryContainer";
 
     private void ApplyCheckedForeground()
     {
@@ -1164,7 +1185,7 @@ public partial class MyListItem : Grid, IMyRadio
             ForegroundProperty,
             Checked && Type is CheckType.RadioBox or CheckType.CheckBox
                 ? CheckedForegroundKey
-                : "ColorBrush1");
+                : "MaterialBrushOnSurface");
     }
 
     private void ExecuteCheckCommand()

@@ -9,7 +9,7 @@
         <Setter Property="Background"
                 Value="Transparent" />
         <Setter Property="CornerRadius"
-                Value="13.5" />
+                Value="{DynamicResource MaterialCornerPill}" />
         <Setter Property="MinHeight"
                 Value="27" />
         <Setter Property="MaxHeight"
@@ -21,10 +21,10 @@
     </Style>
     <Style Selector="ui|MyIconTextButton TextBlock#LabText">
         <Setter Property="Foreground"
-                Value="{DynamicResource ColorBrush1}" />
+                Value="{DynamicResource MaterialBrushOnSurface}" />
     </Style>
     <Style Selector="ui|MyIconTextButton Path#ShapeLogo">
         <Setter Property="Fill"
-                Value="{DynamicResource ColorBrush1}" />
+                Value="{DynamicResource MaterialBrushOnSurface}" />
     </Style>
 </Styles>

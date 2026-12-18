@@ -12,7 +12,7 @@
         <TextBlock x:Name="LabTextElement"
                    Margin="26,0,0,0"
                    UseLayoutRounding="True"
-                   FontSize="13"
+                   FontSize="{DynamicResource MaterialFontSizeBody}"
                    HorizontalAlignment="Left"
                    VerticalAlignment="Center"
                    IsHitTestVisible="False" />
@@ -21,7 +21,7 @@
                 Height="18"
                 Margin="1,0,0,0"
                 BorderThickness="1.1"
-                CornerRadius="3"
+                CornerRadius="{DynamicResource MaterialCornerSmall}"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Center"
                 IsHitTestVisible="False" />

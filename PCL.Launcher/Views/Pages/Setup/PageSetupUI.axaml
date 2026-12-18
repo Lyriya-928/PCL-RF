@@ -44,6 +44,205 @@
                        VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="25,10"
                     Grid.IsSharedSizeScope="True">
+            <ui:MyCard x:Name="CardAppearanceLayout"
+                       Margin="0,15,0,0"
+                       Title="{loc:Loc Setup.Ui.Appearance.Layout.Title}">
+                <StackPanel Margin="25,42,25,20"
+                            Spacing="12">
+                    <Grid ColumnSpacing="25">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"
+                                              SharedSizeGroup="AppearanceLabel" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center"
+                                   Text="{loc:Loc Setup.Ui.Appearance.Layout.Mode}" />
+                        <coreui:SegmentedControl x:Name="SelectorLayoutMode"
+                                                 Grid.Column="1"
+                                                 SelectedIndex="{Binding LayoutSelectedIndex, Mode=TwoWay}">
+                            <coreui:SegmentedControl.Items>
+                                <coreui:SegmentedItem>
+                                    <StackPanel HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Orientation="Horizontal"
+                                                Spacing="6">
+                                        <svg:SvgIcon Width="14"
+                                                     Height="14"
+                                                     Icon="lucide/layout-dashboard" />
+                                        <TextBlock VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   Text="{loc:Loc Setup.Ui.Appearance.Layout.Top}" />
+                                    </StackPanel>
+                                </coreui:SegmentedItem>
+                                <coreui:SegmentedItem>
+                                    <StackPanel HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Orientation="Horizontal"
+                                                Spacing="6">
+                                        <svg:SvgIcon Width="14"
+                                                     Height="14"
+                                                     Icon="lucide/layout-list" />
+                                        <TextBlock VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   Text="{loc:Loc Setup.Ui.Appearance.Layout.Sidebar}" />
+                                    </StackPanel>
+                                </coreui:SegmentedItem>
+                            </coreui:SegmentedControl.Items>
+                        </coreui:SegmentedControl>
+                    </Grid>
+
+                    <ui:MyCheckBox x:Name="CheckSidebarExpanded"
+                                   Height="22"
+                                   Margin="-1,0,0,0"
+                                   Text="{loc:Loc Setup.Ui.Appearance.Layout.SidebarExpanded}"
+                                   ToolTip.Tip="{loc:Loc Setup.Ui.Appearance.Layout.SidebarExpanded.Hint}"
+                                   Checked="{Binding SidebarExpanded, Mode=TwoWay}" />
+
+                    <Grid ColumnSpacing="25">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"
+                                              SharedSizeGroup="AppearanceLabel" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center"
+                                   Text="{loc:Loc Setup.Ui.Appearance.Layout.SidebarWidth}" />
+                        <ui:MySlider x:Name="SliderAppearanceSidebarWidth"
+                                     Grid.Column="1"
+                                     MaxValue="360"
+                                     ValueByKey="4"
+                                     Value="{Binding SidebarWidth, Mode=TwoWay}" />
+                    </Grid>
+
+                    <ui:MyButton x:Name="BtnResetAppearanceLayout"
+                                 Height="34"
+                                 MinWidth="150"
+                                 Padding="16,0"
+                                 HorizontalAlignment="Left"
+                                 Text="{loc:Loc Setup.Ui.Appearance.Layout.Reset}" />
+                </StackPanel>
+            </ui:MyCard>
+
+            <ui:MyCard x:Name="CardAppearanceEffects"
+                       Margin="0,15,0,0"
+                       Title="{loc:Loc Setup.Ui.Appearance.Effects.Title}">
+                <StackPanel Margin="25,42,25,20"
+                            Spacing="10">
+                    <Grid ColumnSpacing="25">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"
+                                              SharedSizeGroup="AppearanceLabel" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center"
+                                   Text="{loc:Loc Setup.Ui.Appearance.Effects.CornerRadius}" />
+                        <ui:MySlider x:Name="SliderAppearanceCornerRadius"
+                                     Grid.Column="1"
+                                     MaxValue="28"
+                                     Value="{Binding CornerRadius, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="25">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"
+                                              SharedSizeGroup="AppearanceLabel" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center"
+                                   Text="{loc:Loc Setup.Ui.Appearance.Effects.SurfaceOpacity}" />
+                        <ui:MySlider x:Name="SliderAppearanceSurfaceOpacity"
+                                     Grid.Column="1"
+                                     MaxValue="100"
+                                     ValueByKey="2"
+                                     Value="{Binding SurfaceOpacity, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="25">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"
+                                              SharedSizeGroup="AppearanceLabel" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center"
+                                   Text="{loc:Loc Setup.Ui.Appearance.Effects.ShadowStrength}" />
+                        <ui:MySlider x:Name="SliderAppearanceShadowStrength"
+                                     Grid.Column="1"
+                                     MaxValue="200"
+                                     ValueByKey="5"
+                                     Value="{Binding ShadowStrength, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="25">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"
+                                              SharedSizeGroup="AppearanceLabel" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center"
+                                   Text="{loc:Loc Setup.Ui.Appearance.Effects.Density}" />
+                        <coreui:SegmentedControl x:Name="SelectorAppearanceDensity"
+                                                 Grid.Column="1"
+                                                 SelectedIndex="{Binding DensitySelectedIndex, Mode=TwoWay}">
+                            <coreui:SegmentedControl.Items>
+                                <coreui:SegmentedItem>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Text="{loc:Loc Setup.Ui.Appearance.Effects.Density.Compact}" />
+                                </coreui:SegmentedItem>
+                                <coreui:SegmentedItem>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Text="{loc:Loc Setup.Ui.Appearance.Effects.Density.Comfortable}" />
+                                </coreui:SegmentedItem>
+                                <coreui:SegmentedItem>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Text="{loc:Loc Setup.Ui.Appearance.Effects.Density.Spacious}" />
+                                </coreui:SegmentedItem>
+                            </coreui:SegmentedControl.Items>
+                        </coreui:SegmentedControl>
+                    </Grid>
+
+                    <Grid ColumnSpacing="25">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"
+                                              SharedSizeGroup="AppearanceLabel" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center"
+                                   Text="{loc:Loc Setup.Ui.Appearance.Effects.FontScale}" />
+                        <ui:MySlider x:Name="SliderAppearanceFontScale"
+                                     Grid.Column="1"
+                                     MaxValue="140"
+                                     ValueByKey="5"
+                                     Value="{Binding FontScale, Mode=TwoWay}" />
+                    </Grid>
+
+                    <ui:MyCheckBox x:Name="CheckAppearanceAnimations"
+                                   Height="22"
+                                   Margin="-1,4,0,0"
+                                   Text="{loc:Loc Setup.Ui.Appearance.Effects.Animations}"
+                                   Checked="{Binding AnimationsEnabled, Mode=TwoWay}" />
+
+                    <Grid ColumnSpacing="25">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"
+                                              SharedSizeGroup="AppearanceLabel" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center"
+                                   Text="{loc:Loc Setup.Ui.Appearance.Effects.AnimationSpeed}" />
+                        <ui:MySlider x:Name="SliderAppearanceAnimationSpeed"
+                                     Grid.Column="1"
+                                     MaxValue="150"
+                                     ValueByKey="5"
+                                     IsEnabled="{Binding AnimationsEnabled}"
+                                     Value="{Binding AnimationSpeed, Mode=TwoWay}" />
+                    </Grid>
+
+                    <TextBlock Classes="Hint"
+                               Margin="0,2,0,0"
+                               TextWrapping="Wrap"
+                               Text="{loc:Loc Setup.Ui.Appearance.Effects.AcrylicHint}" />
+                </StackPanel>
+            </ui:MyCard>
+
             <ui:MyCard x:Name="CardTheme"
                        Margin="0,15"
                        Title="{loc:Loc Setup.Ui.Theme.Title}">
@@ -124,8 +323,8 @@
 
                         <Border Margin="0,12,0,0"
                                 Padding="12"
-                                Background="{DynamicResource ColorBrush8}"
-                                CornerRadius="5"
+                                Background="{DynamicResource MaterialBrushSurfaceContainerHigh}"
+                                CornerRadius="{DynamicResource MaterialCornerControl}"
                                 IsVisible="{Binding LightCustomVisible}">
                             <StackPanel Spacing="10">
                                 <TextBlock FontSize="12"
@@ -150,7 +349,7 @@
                                     <Border Height="20"
                                             Margin="0,0,2,0"
                                             Background="{Binding}"
-                                            CornerRadius="2" />
+                                            CornerRadius="{DynamicResource MaterialCornerSmall}" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
@@ -177,8 +376,8 @@
 
                         <Border Margin="0,12,0,0"
                                 Padding="12"
-                                Background="{DynamicResource ColorBrush8}"
-                                CornerRadius="5"
+                                Background="{DynamicResource MaterialBrushSurfaceContainerHigh}"
+                                CornerRadius="{DynamicResource MaterialCornerControl}"
                                 IsVisible="{Binding DarkCustomVisible}">
                             <StackPanel Spacing="10">
                                 <TextBlock FontSize="12"
@@ -203,7 +402,7 @@
                                     <Border Height="20"
                                             Margin="0,0,2,0"
                                             Background="{Binding}"
-                                            CornerRadius="2" />
+                                            CornerRadius="{DynamicResource MaterialCornerSmall}" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
@@ -237,7 +436,7 @@
 
                     <Border x:Name="PanLauncherHide"
                             Margin="0,5,0,12"
-                            CornerRadius="4"
+                            CornerRadius="{DynamicResource MaterialCornerControl}"
                             IsVisible="{Binding LauncherHideVisible}"
                             Background="{DynamicResource ColorBrushToolTip}">
                         <StackPanel Margin="20"

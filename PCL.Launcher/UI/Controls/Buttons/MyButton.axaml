@@ -15,7 +15,7 @@
                        VerticalAlignment="Center"
                        TextAlignment="Center"
                        TextWrapping="Wrap"
-                       FontSize="13"
+                       FontSize="{DynamicResource MaterialFontSizeBody}"
                        IsHitTestVisible="False"
                        TextTrimming="None" />
         </Border>

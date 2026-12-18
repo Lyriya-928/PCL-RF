@@ -42,9 +42,8 @@ public sealed class AnimationService : GeneralService
 
     public static double Speed
     {
-        get =>
-            _speedOverride
-            ?? (ConfigService.IsInitialized ? MapSpeedValue(Config.Debug.AnimationSpeed) : 1d);
+        get => _speedOverride
+               ?? (ConfigService.IsInitialized ? GetConfiguredSpeed() : 1d);
         set => _speedOverride = value;
     }
 
@@ -74,6 +73,19 @@ public sealed class AnimationService : GeneralService
         return value >= 30
             ? 200d
             : Math.Clamp(value * 0.1d + 0.1d, 0.1d, 3d);
+    }
+
+    /// <summary>
+    ///     把调试动画速度与外观设置中的开关、倍率组合起来。
+    ///     外观开关关闭时返回 0，使所有既有动画直接落到终值；默认值保持与原行为一致。
+    /// </summary>
+    private static double GetConfiguredSpeed()
+    {
+        var baseSpeed = MapSpeedValue(Config.Debug.AnimationSpeed);
+        if (baseSpeed <= 0d) return 0d;
+        var appearance = Config.Preference.Appearance;
+        if (!appearance.AnimationsEnabled) return 0d;
+        return baseSpeed * (Math.Clamp(appearance.AnimationSpeed, 25, 200) / 100d);
     }
 
     public static void ResetSpeed()

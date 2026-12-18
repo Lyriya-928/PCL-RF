@@ -6,6 +6,8 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Threading;
+using PCL.Core.App;
+using PCL.Core.App.Configuration;
 using PCL.Core.App.IoC;
 using PCL.Core.App.Localization;
 using PCL.Core.Logging;
@@ -14,6 +16,7 @@ using PCL.Core.UI.Background;
 using PCL.Navigation;
 using PCL.UI;
 using PCL.UI.SystemIntegration;
+using PCL.UI.Theming;
 using PCL.Views.Shell;
 
 namespace PCL.Views;
@@ -28,6 +31,10 @@ public partial class MainWindow : Window
 
     private readonly BackgroundLayer _background;
     private readonly ExtraButtonsPanel _extraButtons;
+    private readonly ConfigObserver _layoutExpandedObserver;
+    private readonly ConfigObserver _layoutModeObserver;
+    private readonly ConfigObserver _layoutWidthObserver;
+    private readonly SidebarNavigation _sidebar;
     private readonly TitleBar _titleBar;
     private bool _leftWidthUpdateQueued;
     private bool _useSystemWindowChrome;
@@ -36,6 +43,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        AppearanceCoordinator.ApplyAppearance();
         ApplyWindowIcon();
         TransparencyLevelHint = [WindowTransparencyLevel.Transparent];
         Opacity = 0d;
@@ -46,6 +54,7 @@ public partial class MainWindow : Window
         ApplyDebugWindowSize();
 
         _titleBar = TitleBar;
+        _sidebar = SidebarNav;
         _extraButtons = PanExtraButtons;
         _background = new BackgroundLayer(PanForm, ImgBackImage);
         BackgroundHost.Attach(_background);
@@ -89,6 +98,14 @@ public partial class MainWindow : Window
         _titleBar.HelpRequested += OpenHelp;
         _titleBar.MinimizeRequested += () => WindowState = WindowState.Minimized;
         _titleBar.CloseRequested += Close;
+        _sidebar.ToggleRequested += OnSidebarToggleRequested;
+        _layoutModeObserver = new ConfigObserver(ConfigEvent.Update, _ => ApplyLayoutFromConfig());
+        _layoutWidthObserver = new ConfigObserver(ConfigEvent.Update, _ => ApplyLayoutFromConfig());
+        _layoutExpandedObserver = new ConfigObserver(ConfigEvent.Update, _ => ApplyLayoutFromConfig());
+        Config.Preference.Appearance.LayoutModeConfig.Observe(_layoutModeObserver);
+        Config.Preference.Appearance.SidebarWidthConfig.Observe(_layoutWidthObserver);
+        Config.Preference.Appearance.SidebarExpandedConfig.Observe(_layoutExpandedObserver);
+        ApplyLayoutFromConfig();
 
 
         Closed += (_, _) => OnClosed();
@@ -121,7 +138,43 @@ public partial class MainWindow : Window
     private void OnNavigated(PageNavigationState state)
     {
         _titleBar.UpdateState(state);
+        _sidebar.UpdateState(state);
         _extraButtons.RefreshAllStates();
+    }
+
+    private void OnSidebarToggleRequested()
+    {
+        if (!ConfigService.IsInitialized) return;
+        Config.Preference.Appearance.SidebarExpanded =
+            !Config.Preference.Appearance.SidebarExpanded;
+    }
+
+    /// <summary>按持久化配置即时切换顶部导航 / 侧边栏外壳，并让窗口最小宽度随侧边栏实际宽度变化。</summary>
+    private void ApplyLayoutFromConfig()
+    {
+        if (!Dispatcher.UIThread.CheckAccess())
+        {
+            Dispatcher.UIThread.Post(ApplyLayoutFromConfig);
+            return;
+        }
+
+        if (!ConfigService.IsInitialized) return;
+        var sidebarMode = Config.Preference.Appearance.LayoutMode == AppLayoutMode.Sidebar;
+        _sidebar.IsVisible = sidebarMode;
+        _sidebar.RefreshFromConfig();
+        _titleBar.SetSidebarMode(sidebarMode);
+
+        if (sidebarMode)
+        {
+            MinWidth = 810d + _sidebar.CurrentWidth;
+            MinHeight = 520d;
+            if (Width < MinWidth) Width = MinWidth;
+        }
+        else
+        {
+            MinWidth = 810d;
+            MinHeight = 470d;
+        }
     }
 
     private void OnPageHostSwapped()
@@ -230,8 +283,8 @@ public partial class MainWindow : Window
             PanBack.Clip = new RectangleGeometry
             {
                 Rect = new Rect(e.NewSize),
-                RadiusX = 6d,
-                RadiusY = 6d
+                RadiusX = 12d,
+                RadiusY = 12d
             };
         };
     }
@@ -326,6 +379,10 @@ public partial class MainWindow : Window
             PageRouter.PageHostSwapped -= OnPageHostSwapped;
             PageRouter.PageChanged -= OnPageChanged;
             LocalizationService.LanguageChanged -= OnLanguageChangedForLeftWidth;
+            _sidebar.ToggleRequested -= OnSidebarToggleRequested;
+            Config.Preference.Appearance.LayoutModeConfig.Unobserve(_layoutModeObserver);
+            Config.Preference.Appearance.SidebarWidthConfig.Unobserve(_layoutWidthObserver);
+            Config.Preference.Appearance.SidebarExpandedConfig.Unobserve(_layoutExpandedObserver);
             BackgroundHost.Detach(_background);
             await _background.RemoveAsync();
         }

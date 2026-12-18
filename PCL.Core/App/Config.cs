@@ -316,6 +316,52 @@ public static partial class Config
         }
 
         /// <summary>
+        ///     Material You 外观与双布局配置。配置键全部为新增项，未设置时保持原有界面行为。
+        /// </summary>
+        [ConfigGroup("Appearance")] partial class AppearanceConfigGroup
+        {
+            /// <summary>主界面导航布局，默认保留原版顶部导航。</summary>
+            [ConfigItem<AppLayoutMode>("UiLayoutMode", AppLayoutMode.TopNavigation, ConfigSource.Local)]
+            public partial AppLayoutMode LayoutMode { get; set; }
+
+            /// <summary>侧边栏展开状态；切换时写回，用作侧边栏状态记忆。</summary>
+            [ConfigItem<bool>("UiSidebarExpanded", true, ConfigSource.Local)]
+            public partial bool SidebarExpanded { get; set; }
+
+            /// <summary>侧边栏展开时的宽度（DIP）。</summary>
+            [ConfigItem<int>("UiSidebarWidth", 248, ConfigSource.Local)]
+            public partial int SidebarWidth { get; set; }
+
+            /// <summary>Material 3 容器与控件的基础圆角（DIP）。</summary>
+            [ConfigItem<int>("UiCornerRadius", 16, ConfigSource.Local)]
+            public partial int CornerRadius { get; set; }
+
+            /// <summary>Material 表面容器的不透明度（百分比）。</summary>
+            [ConfigItem<int>("UiSurfaceOpacity", 92, ConfigSource.Local)]
+            public partial int SurfaceOpacity { get; set; }
+
+            /// <summary>轻量阴影的强度（百分比，0 为关闭）。</summary>
+            [ConfigItem<int>("UiShadowStrength", 100, ConfigSource.Local)]
+            public partial int ShadowStrength { get; set; }
+
+            /// <summary>全局界面动画开关。</summary>
+            [ConfigItem<bool>("UiAnimationsEnabled", true, ConfigSource.Local)]
+            public partial bool AnimationsEnabled { get; set; }
+
+            /// <summary>界面动画速度（百分比）。</summary>
+            [ConfigItem<int>("UiAnimationSpeed", 100, ConfigSource.Local)]
+            public partial int AnimationSpeed { get; set; }
+
+            /// <summary>界面密度与间距档位。</summary>
+            [ConfigItem<InterfaceDensity>("UiDensity", InterfaceDensity.Comfortable, ConfigSource.Local)]
+            public partial InterfaceDensity Density { get; set; }
+
+            /// <summary>界面字体缩放（百分比）。</summary>
+            [ConfigItem<int>("UiFontScale", 100, ConfigSource.Local)]
+            public partial int FontScale { get; set; }
+        }
+
+        /// <summary>
         /// 背景内容。
         /// </summary>
         [ConfigGroup("Background")] partial class BackgroundConfigGroup

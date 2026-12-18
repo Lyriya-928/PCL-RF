@@ -1,0 +1,243 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svg="using:PCL.UI.Controls.SvgIcon"
+             xmlns:loc="using:PCL.Core.UI"
+             x:Class="PCL.Views.Shell.SidebarNavigation"
+             Width="248"
+             Background="Transparent"
+             Focusable="False">
+    <Border x:Name="SidebarSurface"
+            Background="{DynamicResource MaterialBrushSurfaceContainer}"
+            BorderBrush="{DynamicResource MaterialBrushOutlineVariant}"
+            BorderThickness="0,0,1,0"
+            ClipToBounds="True">
+        <Grid x:Name="SidebarContent"
+              Margin="8,10,8,8"
+              RowDefinitions="Auto,Auto,*,Auto">
+            <Button x:Name="BtnAccount"
+                    Grid.Row="0"
+                    Classes="sidebar-account"
+                    Click="Account_OnClick"
+                    ToolTip.Tip="{loc:Loc Sidebar.Account.Manage}"
+                    AutomationProperties.Name="{loc:Loc Sidebar.Account.Manage}">
+                <Grid ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="10">
+                    <Border x:Name="AvatarFrame"
+                            Width="40"
+                            Height="40"
+                            CornerRadius="{DynamicResource MaterialCornerPill}"
+                            Background="{DynamicResource MaterialBrushPrimaryContainer}"
+                            ClipToBounds="True">
+                        <Grid>
+                            <svg:SvgIcon x:Name="AvatarFallback"
+                                         Width="20"
+                                         Height="20"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center"
+                                         Icon="lucide/user-round"
+                                         IconBrush="{DynamicResource MaterialBrushOnPrimaryContainer}"
+                                         StrokeThickness="1.9" />
+                            <Image x:Name="AvatarImage"
+                                   Stretch="UniformToFill"
+                                   IsVisible="False" />
+                        </Grid>
+                    </Border>
+                    <StackPanel x:Name="AccountText"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Spacing="1">
+                        <TextBlock x:Name="LabPlayerName"
+                                   FontSize="{DynamicResource MaterialFontSizeRow}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource MaterialBrushOnSurface}"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="{loc:Loc Sidebar.Account.Guest}" />
+                        <TextBlock x:Name="LabPlayerInfo"
+                                   FontSize="{DynamicResource MaterialFontSizeLabel}"
+                                   Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="{loc:Loc Sidebar.Account.SignIn}" />
+                    </StackPanel>
+                    <svg:SvgIcon x:Name="AccountChevron"
+                                 Grid.Column="2"
+                                 Width="14"
+                                 Height="14"
+                                 VerticalAlignment="Center"
+                                 Icon="lucide/arrow-up-down"
+                                 IconBrush="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                 StrokeThickness="1.8" />
+                </Grid>
+            </Button>
+
+            <Border Grid.Row="0"
+                    Height="1"
+                    Margin="8,60,8,0"
+                    VerticalAlignment="Top"
+                    Background="{DynamicResource MaterialBrushOutlineVariant}" />
+
+            <StackPanel x:Name="PanPrimaryItems"
+                        Grid.Row="1"
+                        Margin="0,16,0,0"
+                        Spacing="2">
+                <Button x:Name="BtnVersion"
+                        Classes="sidebar-item"
+                        Click="Nav_OnClick"
+                        Tag="Version"
+                        ToolTip.Tip="{loc:Loc Sidebar.Items.Version}"
+                        AutomationProperties.Name="{loc:Loc Sidebar.Items.Version}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <svg:SvgIcon Width="20"
+                                     Height="20"
+                                     VerticalAlignment="Center"
+                                     Icon="lucide/rocket" />
+                        <TextBlock x:Name="LabVersion"
+                                   Grid.Column="1"
+                                   Classes="sidebar-label"
+                                   VerticalAlignment="Center"
+                                   FontSize="{DynamicResource MaterialFontSizeRow}"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="{loc:Loc Sidebar.Items.Version}" />
+                    </Grid>
+                </Button>
+
+                <Button x:Name="BtnGameLink"
+                        Classes="sidebar-item"
+                        Click="Nav_OnClick"
+                        Tag="GameLink"
+                        ToolTip.Tip="{loc:Loc Sidebar.Items.GameLink}"
+                        AutomationProperties.Name="{loc:Loc Sidebar.Items.GameLink}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <svg:SvgIcon Width="20"
+                                     Height="20"
+                                     VerticalAlignment="Center"
+                                     Icon="lucide/network" />
+                        <TextBlock x:Name="LabGameLink"
+                                   Grid.Column="1"
+                                   Classes="sidebar-label"
+                                   VerticalAlignment="Center"
+                                   FontSize="{DynamicResource MaterialFontSizeRow}"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="{loc:Loc Sidebar.Items.GameLink}" />
+                    </Grid>
+                </Button>
+
+                <Button x:Name="BtnDownload"
+                        Classes="sidebar-item"
+                        Click="Nav_OnClick"
+                        Tag="Download"
+                        ToolTip.Tip="{loc:Loc Sidebar.Items.Download}"
+                        AutomationProperties.Name="{loc:Loc Sidebar.Items.Download}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <svg:SvgIcon Width="20"
+                                     Height="20"
+                                     VerticalAlignment="Center"
+                                     Icon="lucide/download" />
+                        <TextBlock x:Name="LabDownload"
+                                   Grid.Column="1"
+                                   Classes="sidebar-label"
+                                   VerticalAlignment="Center"
+                                   FontSize="{DynamicResource MaterialFontSizeRow}"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="{loc:Loc Sidebar.Items.Download}" />
+                    </Grid>
+                </Button>
+
+                <Button x:Name="BtnInstances"
+                        Classes="sidebar-item"
+                        Click="Nav_OnClick"
+                        Tag="Instances"
+                        ToolTip.Tip="{loc:Loc Sidebar.Items.Instances}"
+                        AutomationProperties.Name="{loc:Loc Sidebar.Items.Instances}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <svg:SvgIcon Width="20"
+                                     Height="20"
+                                     VerticalAlignment="Center"
+                                     Icon="lucide/boxes" />
+                        <TextBlock x:Name="LabInstances"
+                                   Grid.Column="1"
+                                   Classes="sidebar-label"
+                                   VerticalAlignment="Center"
+                                   FontSize="{DynamicResource MaterialFontSizeRow}"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="{loc:Loc Sidebar.Items.Instances}" />
+                    </Grid>
+                </Button>
+
+                <Button x:Name="BtnInstanceSettings"
+                        Classes="sidebar-item"
+                        Click="Nav_OnClick"
+                        Tag="InstanceSettings"
+                        ToolTip.Tip="{loc:Loc Sidebar.Items.InstanceSettings}"
+                        AutomationProperties.Name="{loc:Loc Sidebar.Items.InstanceSettings}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <svg:SvgIcon Width="20"
+                                     Height="20"
+                                     VerticalAlignment="Center"
+                                     Icon="lucide/settings-2" />
+                        <TextBlock x:Name="LabInstanceSettings"
+                                   Grid.Column="1"
+                                   Classes="sidebar-label"
+                                   VerticalAlignment="Center"
+                                   FontSize="{DynamicResource MaterialFontSizeRow}"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="{loc:Loc Sidebar.Items.InstanceSettings}" />
+                    </Grid>
+                </Button>
+            </StackPanel>
+
+            <StackPanel Grid.Row="3"
+                        Spacing="2">
+                <Border Height="1"
+                        Margin="4,0,4,8"
+                        Background="{DynamicResource MaterialBrushOutlineVariant}" />
+                <Button x:Name="BtnSettings"
+                        Classes="sidebar-item"
+                        Click="Nav_OnClick"
+                        Tag="Settings"
+                        ToolTip.Tip="{loc:Loc Sidebar.Items.Settings}"
+                        AutomationProperties.Name="{loc:Loc Sidebar.Items.Settings}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <svg:SvgIcon Width="20"
+                                     Height="20"
+                                     VerticalAlignment="Center"
+                                     Icon="lucide/settings" />
+                        <TextBlock x:Name="LabSettings"
+                                   Grid.Column="1"
+                                   Classes="sidebar-label"
+                                   VerticalAlignment="Center"
+                                   FontSize="{DynamicResource MaterialFontSizeRow}"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="{loc:Loc Sidebar.Items.Settings}" />
+                    </Grid>
+                </Button>
+                <Button x:Name="BtnCollapse"
+                        Classes="sidebar-item"
+                        Click="Collapse_OnClick"
+                        ToolTip.Tip="{loc:Loc Sidebar.Items.Collapse}"
+                        AutomationProperties.Name="{loc:Loc Sidebar.Items.Collapse}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <svg:SvgIcon x:Name="CollapseIcon"
+                                     Width="20"
+                                     Height="20"
+                                     VerticalAlignment="Center"
+                                     Icon="lucide/chevrons-left" />
+                        <TextBlock x:Name="LabCollapse"
+                                   Grid.Column="1"
+                                   Classes="sidebar-label"
+                                   VerticalAlignment="Center"
+                                   FontSize="{DynamicResource MaterialFontSizeLabel}"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="{loc:Loc Sidebar.Items.Collapse}" />
+                    </Grid>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

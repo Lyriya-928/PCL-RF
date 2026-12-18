@@ -4,6 +4,7 @@ using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -71,7 +72,7 @@ public class MyToast : Border
     {
         Hint = hint;
         HorizontalAlignment = HorizontalAlignment.Right;
-        CornerRadius = new CornerRadius(8d);
+        Bind(Border.CornerRadiusProperty, new DynamicResourceExtension("MaterialCornerControl"));
         BorderThickness = new Thickness(0d);
         BoxShadow = new BoxShadows(
             new BoxShadow
@@ -521,8 +522,8 @@ public class MyToast : Border
             _ => 210d
         };
         var accent = new SolidColorBrush(NColor.FromHsl2(baseHue, 75d, 60d));
-        var background = FeedbackTheme.GetBrush(this, "ColorBrushBackground", Brushes.White);
-        var text = FeedbackTheme.GetBrush(this, "ColorBrushGray1", Brushes.Black);
+        var background = FeedbackTheme.GetBrush(this, "MaterialBrushSurfaceContainerHigh", Brushes.White);
+        var text = FeedbackTheme.GetBrush(this, "MaterialBrushOnSurface", Brushes.Black);
 
         Background = background;
         BorderBrush = background;
@@ -536,10 +537,14 @@ public class MyToast : Border
 
     private void _OnRootGridSizeChanged(object? sender, SizeChangedEventArgs e)
     {
+        var radius = _rootGrid.TryFindResource("MaterialCornerControl", out var value)
+                     && value is CornerRadius corner
+            ? corner.TopLeft
+            : 8d;
         _rootGrid.Clip = new RectangleGeometry(
             new Rect(0d, 0d, e.NewSize.Width, e.NewSize.Height),
-            8d,
-            8d);
+            radius,
+            radius);
     }
 
     #endregion

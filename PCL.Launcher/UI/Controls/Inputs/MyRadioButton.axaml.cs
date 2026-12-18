@@ -536,7 +536,7 @@ public partial class MyRadioButton : UserControl
 
             var accent = InputTheme.ColorOf(
                 this,
-                "ColorObject3",
+                "MaterialColorPrimary",
                 InputTheme.ColorOf(InputTheme.Accent(this), Colors.DodgerBlue));
             var semiTransparent = InputTheme.ColorOf(
                 this,
@@ -544,7 +544,7 @@ public partial class MyRadioButton : UserControl
                 Colors.Transparent);
             var pressTint = InputTheme.ColorOf(
                 this,
-                "ColorObject8",
+                "MaterialColorPrimaryContainer",
                 InputTheme.ColorOf(InputTheme.ItemChecked(this), Colors.AliceBlue));
 
             Color background;
@@ -593,7 +593,7 @@ public partial class MyRadioButton : UserControl
                 {
                     background = InputTheme.ColorOf(
                         this,
-                        "ColorBrush6",
+                        "MaterialBrushSecondaryContainer",
                         InputTheme.ColorOf(InputTheme.AccentLight(this), Colors.AliceBlue));
                     time = AnimationTimeOfMouseIn;
                 }
