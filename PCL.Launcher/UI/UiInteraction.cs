@@ -618,16 +618,20 @@ public sealed class LaunchUiBridge : ILaunchUi
 
     public void SetMainWindowState(LaunchWindowState state)
     {
-        if (state == LaunchWindowState.Exit)
+        // 启动结束处理运行在加载器工作线程上，窗口可见性与关闭操作必须回到 Avalonia UI 线程。
+        UiInteraction.RunOnUi(() =>
         {
-            UiInteraction.Shutdown();
-            return;
-        }
+            if (state == LaunchWindowState.Exit)
+            {
+                UiInteraction.Shutdown();
+                return;
+            }
 
-        var window = UiInteraction.MainWindow;
-        if (window is null) return;
-        if (state == LaunchWindowState.Hide) window.Hide();
-        else window.WindowState = WindowState.Minimized;
+            var window = UiInteraction.MainWindow;
+            if (window is null) return;
+            if (state == LaunchWindowState.Hide) window.Hide();
+            else window.WindowState = WindowState.Minimized;
+        });
     }
 
     public (double Width, double Height) GetMainPanSize()
