@@ -1,11 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-        <AssemblyTitle>PCL CE</AssemblyTitle>
+        <AssemblyTitle>PCL RF</AssemblyTitle>
         <AssemblyName>PCL.Launcher</AssemblyName>
-        <Description>PCL CE 的界面层</Description>
-        <Company>PCL Community</Company>
-        <Product>PCL CE</Product>
+        <Description>PCL RF — 源自 PCL CE 的第三方分支</Description>
+        <Company>PCL RF</Company>
+        <Product>PCL RF</Product>
         <RootNamespace>PCL</RootNamespace>
         <OutputType>WinExe</OutputType>
         <TargetFramework>net10.0</TargetFramework>

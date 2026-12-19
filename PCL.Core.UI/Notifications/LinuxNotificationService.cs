@@ -8,7 +8,7 @@ public sealed class LinuxNotificationService(
     IExternalCommandRunner commandRunner)
     : NotificationServiceBase(commandRunner)
 {
-    private const string AppName = "PCL Community Edition";
+    private const string AppName = "PCL RF";
     private const int ExpireTimeMs = 5000;
 
     public override bool IsAvailable => HasSessionBus || Application.Current is not null;

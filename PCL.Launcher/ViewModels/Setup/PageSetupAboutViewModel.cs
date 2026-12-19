@@ -16,7 +16,7 @@ namespace PCL;
 public partial class PageSetupAboutViewModel : ViewModelBase
 {
     private const string ContributorsApi =
-        "https://api.github.com/repos/PCL-Community/PCL2-CE/contributors";
+        "https://api.github.com/repos/Lyriya-928/PCL-RF/contributors";
 
     private int _clickCount;
 
@@ -24,7 +24,8 @@ public partial class PageSetupAboutViewModel : ViewModelBase
 
     [ObservableProperty] public partial bool ShowMcmod { get; set; } = true;
 
-    public string AboutInfo => FormatVersionInfo();
+    public string AboutInfo =>
+        $"{Lang.Text("Setup.About.DerivedFrom")} · {FormatVersionInfo()}";
 
     public ObservableCollection<GitHubContributor> Contributors { get; } = [];
 

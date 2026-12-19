@@ -2523,6 +2523,7 @@
     <sys:String x:Key="Setup.About.Licenses.Title">許可與版權宣告</sys:String>
     <sys:String x:Key="Setup.About.Licenses.ViewLicense">檢視許可檔案</sys:String>
     <sys:String x:Key="Setup.About.Licenses.ViewWebsite">檢視來源網站</sys:String>
+    <sys:String x:Key="Setup.About.DerivedFrom">源自 PCL CE</sys:String>
     <sys:String x:Key="Setup.About.OriginalAuthor.Info">Plain Craft Launcher 的原作者！</sys:String>
     <sys:String x:Key="Setup.About.OriginalAuthor.Name">龙腾猫跃（龍騰貓躍）</sys:String>
     <sys:String x:Key="Setup.About.SourceCode">檢視原始碼</sys:String>
@@ -3418,8 +3419,8 @@
 
     <!-- Setup.Update.Auto -->
 
-    <sys:String x:Key="Setup.Update.Auto.Disabled">不自動檢查更新（不推薦）</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.Disabled.ToolTip">關閉自動更新檢查。這可能導致你無法及時獲得更新。</sys:String>
+    <sys:String x:Key="Setup.Update.Auto.Disabled">不自動檢查更新（預設）</sys:String>
+    <sys:String x:Key="Setup.Update.Auto.Disabled.ToolTip">關閉自動更新檢查；需要時仍可手動檢查更新。</sys:String>
     <sys:String x:Key="Setup.Update.Auto.DownloadAndInstall">自動下載並安裝更新</sys:String>
     <sys:String x:Key="Setup.Update.Auto.DownloadAndInstall.ToolTip">啟動器將會自動檢查並下載可用更新，並在關閉啟動器後自動安裝更新。</sys:String>
     <sys:String x:Key="Setup.Update.Auto.DownloadAndNotify">自動下載並提示更新</sys:String>

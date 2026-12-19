@@ -2573,6 +2573,7 @@
     <sys:String x:Key="Setup.About.Licenses.Title">Licenses and copyrights</sys:String>
     <sys:String x:Key="Setup.About.Licenses.ViewLicense">License document</sys:String>
     <sys:String x:Key="Setup.About.Licenses.ViewWebsite">Source website</sys:String>
+    <sys:String x:Key="Setup.About.DerivedFrom">Based on PCL CE</sys:String>
     <sys:String x:Key="Setup.About.OriginalAuthor.Info">The original author of Plain Craft Launcher!</sys:String>
     <sys:String x:Key="Setup.About.OriginalAuthor.Name">LTCat (龙腾猫跃)</sys:String>
     <sys:String x:Key="Setup.About.SourceCode">Source code</sys:String>
@@ -3478,8 +3479,8 @@
 
     <!-- Setup.Update.Auto -->
 
-    <sys:String x:Key="Setup.Update.Auto.Disabled">Do not automatically check for updates (not recommended)</sys:String>
-    <sys:String x:Key="Setup.Update.Auto.Disabled.ToolTip">Disable automatic update checking. This may prevent you from receiving updates in a timely manner.</sys:String>
+    <sys:String x:Key="Setup.Update.Auto.Disabled">Do not automatically check for updates (default)</sys:String>
+    <sys:String x:Key="Setup.Update.Auto.Disabled.ToolTip">Disable automatic update checking; you can still check for updates manually.</sys:String>
     <sys:String x:Key="Setup.Update.Auto.DownloadAndInstall">Automatically download and install updates</sys:String>
     <sys:String x:Key="Setup.Update.Auto.DownloadAndInstall.ToolTip">The launcher will automatically check for and download available updates, and install them after closing.</sys:String>
     <sys:String x:Key="Setup.Update.Auto.DownloadAndNotify">Automatically download and prompt for update</sys:String>

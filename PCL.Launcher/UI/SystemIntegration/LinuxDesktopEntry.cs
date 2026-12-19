@@ -34,8 +34,8 @@ public static class LinuxDesktopEntry
 
             var desktopPath = Path.Combine(applications, $"{AppId}.desktop");
             var content = LinuxDesktopEntryFile.Build(
-                "PCL Community Edition",
-                "Plain Craft Launcher Community Edition",
+                "PCL RF",
+                "PCL RF — 源自 PCL CE 的第三方分支",
                 executable,
                 workingDirectory: AppContext.BaseDirectory,
                 icon: iconPath,
