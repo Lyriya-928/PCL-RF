@@ -301,8 +301,10 @@ public static class AppearanceCoordinator
             SetBrush(application, "ColorBrushTransparentBackground", WithAlpha(surface, 0xEF));
             SetBrush(application, "ColorBrushBg0", surfaceContainerLow);
             SetBrush(application, "ColorBrushBg1", surfaceContainer);
-            BackgroundHost.Current?.RefreshColor();
         }
+        // 上面的语义令牌会触发 PanForm 上的动态资源重新求值，覆盖背景层写入的彩色渐变。
+        // 所有主题在刷新令牌后都按当前主题重新应用画布，避免切换侧栏、拖动宽度或调字号后炫光消失。
+        BackgroundHost.Current?.RefreshColor();
 
         application.Resources["MaterialCornerCard"] = cardRadius;
         application.Resources["MaterialCornerControl"] = controlRadius;
