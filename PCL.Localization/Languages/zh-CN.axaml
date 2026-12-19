@@ -1677,6 +1677,26 @@
     <sys:String x:Key="Launch.Home.Instance.InstallingCannotSetup">当前实例正在安装，暂无法进行实例设置！</sys:String>
     <sys:String x:Key="Launch.Home.Instance.Loading">正在加载中，请稍候</sys:String>
     <sys:String x:Key="Launch.Home.Instance.NotFound">未找到可用的游戏实例</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Named">{0}，{1}</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Night">夜深了，来一局轻松的冒险收尾吧。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Morning">新的一天，从喜欢的方块世界开始。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Afternoon">忙里偷闲，回世界里看看吧。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Evening">忙完一天了，回到熟悉的世界放松一下。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Recent.Title">从最近的项目开始</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Recent.Empty">还没有可启动的实例，先去创建一个吧。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Recent.Info">{0} · 已启动 {1} 次</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Play">启动这个实例</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Worlds.Title">最近的世界</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Worlds.Empty">当前实例还没有可读取的存档，先进去创造一个新的世界吧。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Calendar.Title">日历</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Calendar.NoRecord">今天还没有游玩记录</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Calendar.Total">累计启动 {0} 次</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Favorites.Title">收藏的实例</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Favorites.Empty">还没有收藏实例，在实例卡片上点星标即可固定到这里。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Current.Title">当前实例</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Current.Empty">还没有选择实例</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Current.Empty.Hint">从右侧的最近项目里选一个开始吧。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Current.LaunchCount">已启动 {0} 次</sys:String>
     <sys:String x:Key="Launch.Home.InstanceSettings">实例设置</sys:String>
     <sys:String x:Key="Launch.Home.SelectInstance">实例选择</sys:String>
     <sys:String x:Key="Launch.Home.VersionList.Loading">正在加载版本列表，请稍候</sys:String>
@@ -3396,7 +3416,7 @@
     <sys:String x:Key="Sidebar.Account.SignIn">登录以同步玩家档案</sys:String>
     <sys:String x:Key="Sidebar.Account.Manage">管理账户与游戏版本</sys:String>
     <sys:String x:Key="Sidebar.Items.Version">游戏版本</sys:String>
-    <sys:String x:Key="Sidebar.Items.GameLink">PCL-CE 联机</sys:String>
+    <sys:String x:Key="Sidebar.Items.GameLink">陶瓦联机</sys:String>
     <sys:String x:Key="Sidebar.Items.Download">游戏下载</sys:String>
     <sys:String x:Key="Sidebar.Items.Instances">游戏实例</sys:String>
     <sys:String x:Key="Sidebar.Items.InstanceSettings">实例设置</sys:String>
@@ -3410,9 +3430,9 @@
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Mode">导航布局</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Top">原版顶部导航</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Sidebar">新版侧边栏</sys:String>
-    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded">默认展开侧边栏</sys:String>
-    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded.Hint">收起或展开后将记住你的选择</sys:String>
-    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarWidth">侧边栏宽度</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded">展开侧边栏（带文字）</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded.Hint">展开时显示文字并可使用 180–260px 宽度；收起时为 32–64px 图标栏。两种模式各自记忆宽度，图标与文字不随窗口缩放</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarWidth">展开侧边栏宽度</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Reset">恢复默认布局</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Reset.Success">已恢复默认布局</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.Title">界面效果</sys:String>
@@ -3423,14 +3443,17 @@
     <sys:String x:Key="Setup.Ui.Appearance.Effects.Density.Compact">紧凑</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.Density.Comfortable">舒适</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.Density.Spacious">宽松</sys:String>
-    <sys:String x:Key="Setup.Ui.Appearance.Effects.FontScale">字体大小</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.FontScale">字体缩放</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.Animations">启用界面动画</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.AnimationSpeed">动画速度</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.AcrylicHint">窗口透明度与亚克力效果在下方「基础」设置中调整；平台不支持时会自动回退。</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.MintGreen">薄荷绿</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.MintGreen">苔原绿</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.Lavender">薰衣草</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.Amber">琥珀</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.Rose">玫瑰</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Amber">暖砂色</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Rose">樱雾粉</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.GlacierBlue">冰川蓝</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.SilverGray">银灰</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">雾蓝灰（默认）</sys:String>
 
     <!-- Setup.Update -->
 
@@ -3881,4 +3904,45 @@
     <sys:String x:Key="Setup.Ui.Background.PauseVideo.ToolTip">若启用此项设置，游戏时将无法刷新背景</sys:String>
     <sys:String x:Key="Setup.Ui.Background.HardwareAcceleration">视频背景使用硬件加速解码</sys:String>
     <sys:String x:Key="Setup.Ui.Background.HardwareAcceleration.ToolTip">优先使用 FFmpeg 硬件解码以降低 CPU 占用；硬件不可用时自动回退到软件解码。硬件解码可能增加显存占用。</sys:String>
+
+    <!-- Launch dashboard, account & skin center, sidebar resize -->
+    <sys:String x:Key="Sidebar.Resize.Tip">拖动调整当前模式宽度，双击恢复当前模式的默认宽度</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">默认雾蓝灰：浅色 #DDDDDD / #ECECED，深色 #1D2026 / #272C33（侧边栏 / 画布）</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Beautify.Title">主页美化（Beta）</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Beautify.Enable">启用启动页仪表盘</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Beautify.Description">开启后，空白主页会显示最近实例、最近世界、收藏和日历仪表盘；关闭时启动页保持极简。默认关闭，自定义主页不受影响。</sys:String>
+    <sys:String x:Key="Account.Center.Title">皮肤选择器</sys:String>
+    <sys:String x:Key="Account.Center.Subtitle">预览并管理你的 Minecraft 皮肤、披风与账户</sys:String>
+    <sys:String x:Key="Account.Center.CreateSkin">导入皮肤</sys:String>
+    <sys:String x:Key="Account.Center.NoAccount">尚未登录</sys:String>
+    <sys:String x:Key="Account.Center.DragToRotate">按住拖动旋转 · 双击复位</sys:String>
+    <sys:String x:Key="Account.Center.ApplySkin">应用此皮肤</sys:String>
+    <sys:String x:Key="Account.Center.ChangeSkin">更换皮肤…</sys:String>
+    <sys:String x:Key="Account.Center.ChangeCape">更换披风</sys:String>
+    <sys:String x:Key="Account.Center.SaveSkin">保存当前</sys:String>
+    <sys:String x:Key="Account.Center.RefreshSkin">刷新</sys:String>
+    <sys:String x:Key="Account.Center.Tab.Saved">已保存皮肤</sys:String>
+    <sys:String x:Key="Account.Center.Tab.Official">官方皮肤</sys:String>
+    <sys:String x:Key="Account.Center.Library.Hint">点击卡片即可预览，拖动左侧角色可以旋转。导入的 PNG 会保存在本地皮肤库；应用到正版账户会通过官方皮肤上传完成。</sys:String>
+    <sys:String x:Key="Account.Center.PlayingAs">当前游玩账号：</sys:String>
+    <sys:String x:Key="Account.Center.Close">关闭</sys:String>
+    <sys:String x:Key="Account.Center.AllAccounts">全部账户</sys:String>
+    <sys:String x:Key="Account.Center.Count">{0} 个账户</sys:String>
+    <sys:String x:Key="Account.Center.NoAccount.Hint">选择或添加一个账户</sys:String>
+    <sys:String x:Key="Account.Center.AddMicrosoft">添加 Microsoft 账户</sys:String>
+    <sys:String x:Key="Account.Center.AddAuth">添加第三方账号</sys:String>
+    <sys:String x:Key="Account.Center.AddOffline">添加离线账户</sys:String>
+    <sys:String x:Key="Account.Center.EditAccount">编辑此账户</sys:String>
+    <sys:String x:Key="Account.Center.RemoveAccount">删除此账户</sys:String>
+    <sys:String x:Key="Account.Center.CurrentSkin">当前皮肤</sys:String>
+    <sys:String x:Key="Account.Center.ApplyNeedsMicrosoft">只有 Microsoft 正版账户可以上传并应用皮肤。</sys:String>
+    <sys:String x:Key="Account.Center.Library.Add">添加皮肤</sys:String>
+    <sys:String x:Key="Account.Center.Library.AddHint">点击导入 PNG</sys:String>
+    <sys:String x:Key="Account.Center.Library.Filter">皮肤图片 (*.png)|*.png</sys:String>
+    <sys:String x:Key="Account.Center.Library.SelectTitle">导入本地皮肤</sys:String>
+    <sys:String x:Key="Account.Center.Library.Imported">已添加到本地皮肤库</sys:String>
+    <sys:String x:Key="Launch.Home.Frequent.Title">常用实例</sys:String>
+    <sys:String x:Key="Launch.Home.Frequent.ViewAll">查看全部</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Frequent.Enable">显示常用实例</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Frequent.Description">可选：在启动区下方显示按真实启动次数排序的其它实例。默认隐藏；关闭后整个区域不占空间，启动区保持垂直居中。</sys:String>
 </ResourceDictionary>

@@ -108,7 +108,9 @@
                                    Text="{loc:Loc Setup.Ui.Appearance.Layout.SidebarWidth}" />
                         <ui:MySlider x:Name="SliderAppearanceSidebarWidth"
                                      Grid.Column="1"
-                                     MaxValue="360"
+                                     MinValue="180"
+                                     MaxValue="260"
+                                     IsEnabled="{Binding SidebarExpanded}"
                                      ValueByKey="4"
                                      Value="{Binding SidebarWidth, Mode=TwoWay}" />
                     </Grid>
@@ -207,11 +209,36 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock VerticalAlignment="Center"
                                    Text="{loc:Loc Setup.Ui.Appearance.Effects.FontScale}" />
-                        <ui:MySlider x:Name="SliderAppearanceFontScale"
-                                     Grid.Column="1"
-                                     MaxValue="140"
-                                     ValueByKey="5"
-                                     Value="{Binding FontScale, Mode=TwoWay}" />
+                        <coreui:SegmentedControl x:Name="SelectorAppearanceFontScale"
+                                                 Grid.Column="1"
+                                                 SelectedIndex="{Binding FontScaleSelectedIndex, Mode=TwoWay}">
+                            <coreui:SegmentedControl.Items>
+                                <coreui:SegmentedItem>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Text="80%" />
+                                </coreui:SegmentedItem>
+                                <coreui:SegmentedItem>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Text="90%" />
+                                </coreui:SegmentedItem>
+                                <coreui:SegmentedItem>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Text="100%" />
+                                </coreui:SegmentedItem>
+                                <coreui:SegmentedItem>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Text="110%" />
+                                </coreui:SegmentedItem>
+                                <coreui:SegmentedItem>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Text="120%" />
+                                </coreui:SegmentedItem>
+                                <coreui:SegmentedItem>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Text="130%" />
+                                </coreui:SegmentedItem>
+                            </coreui:SegmentedControl.Items>
+                        </coreui:SegmentedControl>
                     </Grid>
 
                     <ui:MyCheckBox x:Name="CheckAppearanceAnimations"
@@ -301,6 +328,11 @@
                             </coreui:SegmentedControl.Items>
                         </coreui:SegmentedControl>
                     </Grid>
+
+                    <TextBlock Margin="0,12,0,0"
+                               Classes="Hint"
+                               TextWrapping="Wrap"
+                               Text="{loc:Loc Setup.Ui.Theme.DefaultPalette}" />
 
                     <StackPanel Margin="0,14,0,0"
                                 IsVisible="{Binding ShowLightMode}">
@@ -981,6 +1013,30 @@
                             <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.McOfficialFeed}" />
                         </ui:MyComboBox>
                     </Grid>
+                </StackPanel>
+            </ui:MyCard>
+
+            <ui:MyCard x:Name="CardHomepageBeautify"
+                       Margin="0,0,0,15"
+                       Title="{loc:Loc Setup.Ui.Homepage.Beautify.Title}">
+                <StackPanel Margin="25,40,25,18"
+                            Spacing="8">
+                    <ui:MyCheckBox x:Name="CheckHomepageBeautify"
+                                   Height="24"
+                                   Margin="-1,0,0,0"
+                                   Text="{loc:Loc Setup.Ui.Homepage.Beautify.Enable}" />
+                    <TextBlock Margin="0,2,0,0"
+                               Classes="Hint"
+                               TextWrapping="Wrap"
+                               Text="{loc:Loc Setup.Ui.Homepage.Beautify.Description}" />
+                    <ui:MyCheckBox x:Name="CheckShowFrequentInstances"
+                                   Height="24"
+                                   Margin="-1,8,0,0"
+                                   Text="{loc:Loc Setup.Ui.Homepage.Frequent.Enable}" />
+                    <TextBlock Margin="0,2,0,0"
+                               Classes="Hint"
+                               TextWrapping="Wrap"
+                               Text="{loc:Loc Setup.Ui.Homepage.Frequent.Description}" />
                 </StackPanel>
             </ui:MyCard>
 

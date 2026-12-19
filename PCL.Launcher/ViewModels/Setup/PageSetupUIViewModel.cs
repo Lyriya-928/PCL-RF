@@ -24,7 +24,9 @@ public partial class PageSetupUIViewModel : ViewModelBase
 
     private int _musicCount;
 
-    private bool _reloading;
+    // 页面首次绑定控件时可能自动选中下拉框/分段项，必须先等待 Reload 回填真实配置，
+    // 否则会把第一项误写回配置（例如把迁移后的黑白主题改回冰川蓝）。
+    private bool _reloading = true;
 
     private IReadOnlyList<ColorTheme> _themeColorOptions = [];
 
@@ -75,6 +77,8 @@ public partial class PageSetupUIViewModel : ViewModelBase
 
     [ObservableProperty] public partial int FontScale { get; set; } = 100;
 
+    [ObservableProperty] public partial int FontScaleSelectedIndex { get; set; } = 2;
+
     [ObservableProperty] public partial bool LauncherHideVisible { get; set; }
 
     [ObservableProperty]
@@ -112,9 +116,9 @@ public partial class PageSetupUIViewModel : ViewModelBase
 
     [ObservableProperty] public partial bool SidebarExpanded { get; set; } = true;
 
-    [ObservableProperty] public partial int SidebarWidth { get; set; } = 248;
+    [ObservableProperty] public partial int SidebarWidth { get; set; } = 200;
 
-    [ObservableProperty] public partial int SurfaceOpacity { get; set; } = 92;
+    [ObservableProperty] public partial int SurfaceOpacity { get; set; } = 100;
 
     public string BackgroundTitle =>
         _hasBackground
@@ -281,9 +285,27 @@ public partial class PageSetupUIViewModel : ViewModelBase
     partial void OnFontScaleChanged(int value)
     {
         if (_reloading) return;
-        var clamped = Math.Clamp(value, 80, 140);
+        var clamped = Math.Clamp(value, 80, 130);
         Config.Preference.Appearance.FontScale = clamped;
         if (clamped != value) FontScale = clamped;
+        var presetIndex = FontScaleToPresetIndex(clamped);
+        if (FontScaleSelectedIndex == presetIndex) return;
+        _reloading = true;
+        try
+        {
+            FontScaleSelectedIndex = presetIndex;
+        }
+        finally
+        {
+            _reloading = false;
+        }
+    }
+
+    partial void OnFontScaleSelectedIndexChanged(int value)
+    {
+        if (_reloading || (uint)value >= 6U) return;
+        var target = 80 + value * 10;
+        if (FontScale != target) FontScale = target;
     }
 
     partial void OnLayoutSelectedIndexChanged(int value)
@@ -304,15 +326,75 @@ public partial class PageSetupUIViewModel : ViewModelBase
 
     partial void OnSidebarExpandedChanged(bool value)
     {
-        if (!_reloading) Config.Preference.Appearance.SidebarExpanded = value;
+        if (_reloading) return;
+        var appearance = Config.Preference.Appearance;
+        if (value)
+        {
+            // 展开时恢复展开模式自己保存的 180–260px 宽度，不读取或覆盖收起模式宽度。
+            var width = (int)Math.Clamp(
+                appearance.SidebarExpandedWidth,
+                SidebarLayoutMetrics.ExpandedMinWidth,
+                SidebarLayoutMetrics.ExpandedMaxWidth);
+            appearance.SidebarExpandedWidth = width;
+            appearance.SidebarWidth = width;
+            appearance.SidebarExpanded = true;
+            SetSidebarLayoutMirror(width, true);
+            return;
+        }
+
+        if (SidebarWidth is >= (int)SidebarLayoutMetrics.ExpandedMinWidth
+            and <= (int)SidebarLayoutMetrics.ExpandedMaxWidth)
+            appearance.SidebarExpandedWidth = SidebarWidth;
+        var expandedWidth = (int)Math.Clamp(
+            appearance.SidebarExpandedWidth,
+            SidebarLayoutMetrics.ExpandedMinWidth,
+            SidebarLayoutMetrics.ExpandedMaxWidth);
+        appearance.SidebarExpandedWidth = expandedWidth;
+        var collapsedWidth = (int)Math.Clamp(
+            appearance.SidebarCollapsedWidth,
+            SidebarLayoutMetrics.CollapsedMinWidth,
+            SidebarLayoutMetrics.CollapsedMaxWidth);
+        appearance.SidebarCollapsedWidth = collapsedWidth;
+        appearance.SidebarExpanded = false;
+        appearance.SidebarWidth = collapsedWidth;
+        // 滑杆用于调节展开宽度，收起禁用时仍显示展开宽度，不再被收起栏的 32–64px 拉出范围。
+        SetSidebarLayoutMirror(expandedWidth, false);
     }
 
     partial void OnSidebarWidthChanged(int value)
     {
         if (_reloading) return;
-        var clamped = Math.Clamp(value, 208, 360);
-        Config.Preference.Appearance.SidebarWidth = clamped;
-        if (clamped != value) SidebarWidth = clamped;
+        var clamped = (int)Math.Clamp(
+            value,
+            SidebarLayoutMetrics.ExpandedMinWidth,
+            SidebarLayoutMetrics.ExpandedMaxWidth);
+        if (clamped != value)
+        {
+            SidebarWidth = clamped;
+            return;
+        }
+
+        if (!SidebarExpanded) return;
+        var appearance = Config.Preference.Appearance;
+        appearance.SidebarWidth = clamped;
+        appearance.SidebarExpandedWidth = clamped;
+        appearance.SidebarExpanded = true;
+    }
+
+    /// <summary>只更新设置页控件镜像，不再反向写入配置，避免宽度与展开状态互相递归。</summary>
+    private void SetSidebarLayoutMirror(int width, bool expanded)
+    {
+        var wasReloading = _reloading;
+        _reloading = true;
+        try
+        {
+            SidebarWidth = width;
+            SidebarExpanded = expanded;
+        }
+        finally
+        {
+            _reloading = wasReloading;
+        }
     }
 
     partial void OnSurfaceOpacityChanged(int value)
@@ -332,8 +414,12 @@ public partial class PageSetupUIViewModel : ViewModelBase
         {
             var appearance = Config.Preference.Appearance;
             LayoutSelectedIndex = appearance.LayoutMode == AppLayoutMode.Sidebar ? 1 : 0;
-            SidebarExpanded = appearance.SidebarExpanded;
-            SidebarWidth = Math.Clamp(appearance.SidebarWidth, 208, 360);
+            var expanded = appearance.SidebarExpanded;
+            SidebarExpanded = expanded;
+            SidebarWidth = (int)Math.Clamp(
+                appearance.SidebarExpandedWidth,
+                SidebarLayoutMetrics.ExpandedMinWidth,
+                SidebarLayoutMetrics.ExpandedMaxWidth);
         }
         finally
         {
@@ -351,8 +437,12 @@ public partial class PageSetupUIViewModel : ViewModelBase
 
             var appearance = Config.Preference.Appearance;
             LayoutSelectedIndex = appearance.LayoutMode == AppLayoutMode.Sidebar ? 1 : 0;
-            SidebarExpanded = appearance.SidebarExpanded;
-            SidebarWidth = Math.Clamp(appearance.SidebarWidth, 208, 360);
+            var expanded = appearance.SidebarExpanded;
+            SidebarWidth = (int)Math.Clamp(
+                appearance.SidebarExpandedWidth,
+                SidebarLayoutMetrics.ExpandedMinWidth,
+                SidebarLayoutMetrics.ExpandedMaxWidth);
+            SidebarExpanded = expanded;
             CornerRadius = Math.Clamp(appearance.CornerRadius, 0, 28);
             SurfaceOpacity = Math.Clamp(appearance.SurfaceOpacity, 50, 100);
             ShadowStrength = Math.Clamp(appearance.ShadowStrength, 0, 200);
@@ -364,7 +454,8 @@ public partial class PageSetupUIViewModel : ViewModelBase
                 InterfaceDensity.Spacious => 2,
                 _ => 1
             };
-            FontScale = Math.Clamp(appearance.FontScale, 80, 140);
+            FontScale = Math.Clamp(appearance.FontScale, 80, 130);
+            FontScaleSelectedIndex = FontScaleToPresetIndex(FontScale);
 
             var theme = Config.Preference.Theme;
             LauncherOpacity = theme.WindowOpacity;
@@ -405,7 +496,12 @@ public partial class PageSetupUIViewModel : ViewModelBase
     {
         if ((uint)index < (uint)_themeColorOptions.Count)
             return _themeColorOptions[index];
-        return ColorTheme.CatBlue;
+        return ColorTheme.Windows;
+    }
+
+    private static int FontScaleToPresetIndex(int value)
+    {
+        return Math.Clamp((int)Math.Round((value - 80) / 10d, MidpointRounding.AwayFromZero), 0, 5);
     }
 
     private int FindThemeIndex(ColorTheme theme)
@@ -414,7 +510,7 @@ public partial class PageSetupUIViewModel : ViewModelBase
             if (_themeColorOptions[i] == theme)
                 return i;
         for (var i = 0; i < _themeColorOptions.Count; i++)
-            if (_themeColorOptions[i] == ColorTheme.CatBlue)
+            if (_themeColorOptions[i] == ColorTheme.Windows)
                 return i;
         return 0;
     }

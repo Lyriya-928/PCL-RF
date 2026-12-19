@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Rendering.Composition;
 using Avalonia.Threading;
@@ -46,7 +45,6 @@ public partial class TitleBar : UserControl
     public TitleBar()
     {
         InitializeComponent();
-        PanTitle.Bind(Panel.BackgroundProperty, new DynamicResourceExtension("MaterialBrushSurface"));
         _defaultHeight = PanTitle.Height;
         _tabSelectionIndicator = new RadioButtonSelectionIndicator(
             PanTitleTabs,
@@ -187,9 +185,10 @@ public partial class TitleBar : UserControl
 
     private IBrush ResolveTitleForeground()
     {
-        return TryFindResource("MaterialBrushOnSurface", out var value) && value is IBrush brush
-            ? brush
-            : Brushes.Black;
+        if (!this.TryFindResource("MaterialBrushOnSurface", out var value))
+            return Brushes.Black;
+
+        return value is IBrush brush ? brush : Brushes.Black;
     }
 
     public void UpdateState(PageNavigationState state)

@@ -3,16 +3,29 @@
              xmlns:svg="using:PCL.UI.Controls.SvgIcon"
              xmlns:loc="using:PCL.Core.UI"
              x:Class="PCL.Views.Shell.SidebarNavigation"
-             Width="248"
+             Width="200"
+             MinWidth="32"
+             MaxWidth="260"
              Background="Transparent"
              Focusable="False">
+    <UserControl.Styles>
+        <Style Selector="Border#SidebarResizeIndicator">
+            <Setter Property="Background" Value="{DynamicResource MaterialBrushOutline}" />
+            <Setter Property="Opacity" Value="0.48" />
+        </Style>
+        <Style Selector="Border#SidebarResizeGrip:pointerover Border#SidebarResizeIndicator">
+            <Setter Property="Background" Value="{DynamicResource MaterialBrushPrimary}" />
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+    </UserControl.Styles>
+    <Grid>
     <Border x:Name="SidebarSurface"
-            Background="{DynamicResource MaterialBrushSurfaceContainer}"
+            Background="{DynamicResource MaterialBrushSidebar}"
             BorderBrush="{DynamicResource MaterialBrushOutlineVariant}"
             BorderThickness="0,0,1,0"
             ClipToBounds="True">
         <Grid x:Name="SidebarContent"
-              Margin="8,10,8,8"
+              Margin="4,6,4,4"
               RowDefinitions="Auto,Auto,*,Auto">
             <Button x:Name="BtnAccount"
                     Grid.Row="0"
@@ -20,28 +33,60 @@
                     Click="Account_OnClick"
                     ToolTip.Tip="{loc:Loc Sidebar.Account.Manage}"
                     AutomationProperties.Name="{loc:Loc Sidebar.Account.Manage}">
+                <Button.Transitions>
+                    <Transitions>
+                        <DoubleTransition Property="Height"
+                                          Duration="0:0:0.16" />
+                    </Transitions>
+                </Button.Transitions>
                 <Grid ColumnDefinitions="Auto,*,Auto"
                       ColumnSpacing="10">
-                    <Border x:Name="AvatarFrame"
-                            Width="40"
-                            Height="40"
-                            CornerRadius="{DynamicResource MaterialCornerPill}"
-                            Background="{DynamicResource MaterialBrushPrimaryContainer}"
-                            ClipToBounds="True">
-                        <Grid>
-                            <svg:SvgIcon x:Name="AvatarFallback"
-                                         Width="20"
-                                         Height="20"
-                                         HorizontalAlignment="Center"
-                                         VerticalAlignment="Center"
-                                         Icon="lucide/user-round"
-                                         IconBrush="{DynamicResource MaterialBrushOnPrimaryContainer}"
-                                         StrokeThickness="1.9" />
-                            <Image x:Name="AvatarImage"
-                                   Stretch="UniformToFill"
-                                   IsVisible="False" />
-                        </Grid>
-                    </Border>
+                    <Grid x:Name="AvatarView"
+                          Width="38"
+                          Height="38"
+                          HorizontalAlignment="Left"
+                          VerticalAlignment="Center">
+                        <Grid.RenderTransform>
+                            <TranslateTransform>
+                                <TranslateTransform.Transitions>
+                                    <Transitions>
+                                        <DoubleTransition Property="X"
+                                                          Duration="0:0:0.16" />
+                                    </Transitions>
+                                </TranslateTransform.Transitions>
+                            </TranslateTransform>
+                        </Grid.RenderTransform>
+                        <Grid.Transitions>
+                            <Transitions>
+                                <DoubleTransition Property="Width"
+                                                  Duration="0:0:0.16" />
+                                <DoubleTransition Property="Height"
+                                                  Duration="0:0:0.16" />
+                            </Transitions>
+                        </Grid.Transitions>
+                        <svg:SvgIcon x:Name="AvatarFallback"
+                                     Width="20"
+                                     Height="20"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     Icon="lucide/user-round"
+                                     IconBrush="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                     StrokeThickness="1.9">
+                            <svg:SvgIcon.Transitions>
+                                <Transitions>
+                                    <DoubleTransition Property="Width"
+                                                      Duration="0:0:0.16" />
+                                    <DoubleTransition Property="Height"
+                                                      Duration="0:0:0.16" />
+                                </Transitions>
+                            </svg:SvgIcon.Transitions>
+                        </svg:SvgIcon>
+                        <Image x:Name="AvatarImage"
+                               HorizontalAlignment="Stretch"
+                               VerticalAlignment="Stretch"
+                               Stretch="Uniform"
+                               IsVisible="False" />
+                    </Grid>
                     <StackPanel x:Name="AccountText"
                                 Grid.Column="1"
                                 VerticalAlignment="Center"
@@ -69,30 +114,34 @@
                 </Grid>
             </Button>
 
-            <Border Grid.Row="0"
+            <Border x:Name="AccountDivider"
+                    Grid.Row="0"
                     Height="1"
-                    Margin="8,60,8,0"
+                    Margin="6,44,6,0"
                     VerticalAlignment="Top"
                     Background="{DynamicResource MaterialBrushOutlineVariant}" />
 
             <StackPanel x:Name="PanPrimaryItems"
                         Grid.Row="1"
-                        Margin="0,16,0,0"
+                        Margin="0,10,0,0"
                         Spacing="2">
                 <Button x:Name="BtnVersion"
                         Classes="sidebar-item"
+                        Theme="{StaticResource SidebarItemTheme}"
                         Click="Nav_OnClick"
                         Tag="Version"
                         ToolTip.Tip="{loc:Loc Sidebar.Items.Version}"
                         AutomationProperties.Name="{loc:Loc Sidebar.Items.Version}">
-                    <Grid ColumnDefinitions="Auto,*"
-                          ColumnSpacing="12">
-                        <svg:SvgIcon Width="20"
+                    <Grid ColumnDefinitions="48,*">
+                        <svg:SvgIcon x:Name="VersionIcon"
+                                     Width="20"
                                      Height="20"
+                                     HorizontalAlignment="Center"
                                      VerticalAlignment="Center"
                                      Icon="lucide/rocket" />
                         <TextBlock x:Name="LabVersion"
                                    Grid.Column="1"
+                                   Margin="4,0,0,0"
                                    Classes="sidebar-label"
                                    VerticalAlignment="Center"
                                    FontSize="{DynamicResource MaterialFontSizeRow}"
@@ -103,18 +152,21 @@
 
                 <Button x:Name="BtnGameLink"
                         Classes="sidebar-item"
+                        Theme="{StaticResource SidebarItemTheme}"
                         Click="Nav_OnClick"
                         Tag="GameLink"
                         ToolTip.Tip="{loc:Loc Sidebar.Items.GameLink}"
                         AutomationProperties.Name="{loc:Loc Sidebar.Items.GameLink}">
-                    <Grid ColumnDefinitions="Auto,*"
-                          ColumnSpacing="12">
-                        <svg:SvgIcon Width="20"
+                    <Grid ColumnDefinitions="48,*">
+                        <svg:SvgIcon x:Name="GameLinkIcon"
+                                     Width="20"
                                      Height="20"
+                                     HorizontalAlignment="Center"
                                      VerticalAlignment="Center"
                                      Icon="lucide/network" />
                         <TextBlock x:Name="LabGameLink"
                                    Grid.Column="1"
+                                   Margin="4,0,0,0"
                                    Classes="sidebar-label"
                                    VerticalAlignment="Center"
                                    FontSize="{DynamicResource MaterialFontSizeRow}"
@@ -125,18 +177,21 @@
 
                 <Button x:Name="BtnDownload"
                         Classes="sidebar-item"
+                        Theme="{StaticResource SidebarItemTheme}"
                         Click="Nav_OnClick"
                         Tag="Download"
                         ToolTip.Tip="{loc:Loc Sidebar.Items.Download}"
                         AutomationProperties.Name="{loc:Loc Sidebar.Items.Download}">
-                    <Grid ColumnDefinitions="Auto,*"
-                          ColumnSpacing="12">
-                        <svg:SvgIcon Width="20"
+                    <Grid ColumnDefinitions="48,*">
+                        <svg:SvgIcon x:Name="DownloadIcon"
+                                     Width="20"
                                      Height="20"
+                                     HorizontalAlignment="Center"
                                      VerticalAlignment="Center"
                                      Icon="lucide/download" />
                         <TextBlock x:Name="LabDownload"
                                    Grid.Column="1"
+                                   Margin="4,0,0,0"
                                    Classes="sidebar-label"
                                    VerticalAlignment="Center"
                                    FontSize="{DynamicResource MaterialFontSizeRow}"
@@ -147,18 +202,21 @@
 
                 <Button x:Name="BtnInstances"
                         Classes="sidebar-item"
+                        Theme="{StaticResource SidebarItemTheme}"
                         Click="Nav_OnClick"
                         Tag="Instances"
                         ToolTip.Tip="{loc:Loc Sidebar.Items.Instances}"
                         AutomationProperties.Name="{loc:Loc Sidebar.Items.Instances}">
-                    <Grid ColumnDefinitions="Auto,*"
-                          ColumnSpacing="12">
-                        <svg:SvgIcon Width="20"
+                    <Grid ColumnDefinitions="48,*">
+                        <svg:SvgIcon x:Name="InstancesIcon"
+                                     Width="20"
                                      Height="20"
+                                     HorizontalAlignment="Center"
                                      VerticalAlignment="Center"
                                      Icon="lucide/boxes" />
                         <TextBlock x:Name="LabInstances"
                                    Grid.Column="1"
+                                   Margin="4,0,0,0"
                                    Classes="sidebar-label"
                                    VerticalAlignment="Center"
                                    FontSize="{DynamicResource MaterialFontSizeRow}"
@@ -169,18 +227,21 @@
 
                 <Button x:Name="BtnInstanceSettings"
                         Classes="sidebar-item"
+                        Theme="{StaticResource SidebarItemTheme}"
                         Click="Nav_OnClick"
                         Tag="InstanceSettings"
                         ToolTip.Tip="{loc:Loc Sidebar.Items.InstanceSettings}"
                         AutomationProperties.Name="{loc:Loc Sidebar.Items.InstanceSettings}">
-                    <Grid ColumnDefinitions="Auto,*"
-                          ColumnSpacing="12">
-                        <svg:SvgIcon Width="20"
+                    <Grid ColumnDefinitions="48,*">
+                        <svg:SvgIcon x:Name="InstanceSettingsIcon"
+                                     Width="20"
                                      Height="20"
+                                     HorizontalAlignment="Center"
                                      VerticalAlignment="Center"
-                                     Icon="lucide/settings-2" />
+                                     Icon="modrinth/library" />
                         <TextBlock x:Name="LabInstanceSettings"
                                    Grid.Column="1"
+                                   Margin="4,0,0,0"
                                    Classes="sidebar-label"
                                    VerticalAlignment="Center"
                                    FontSize="{DynamicResource MaterialFontSizeRow}"
@@ -193,22 +254,25 @@
             <StackPanel Grid.Row="3"
                         Spacing="2">
                 <Border Height="1"
-                        Margin="4,0,4,8"
+                        Margin="4,0,4,6"
                         Background="{DynamicResource MaterialBrushOutlineVariant}" />
                 <Button x:Name="BtnSettings"
                         Classes="sidebar-item"
+                        Theme="{StaticResource SidebarItemTheme}"
                         Click="Nav_OnClick"
                         Tag="Settings"
                         ToolTip.Tip="{loc:Loc Sidebar.Items.Settings}"
                         AutomationProperties.Name="{loc:Loc Sidebar.Items.Settings}">
-                    <Grid ColumnDefinitions="Auto,*"
-                          ColumnSpacing="12">
-                        <svg:SvgIcon Width="20"
+                    <Grid ColumnDefinitions="48,*">
+                        <svg:SvgIcon x:Name="SettingsIcon"
+                                     Width="20"
                                      Height="20"
+                                     HorizontalAlignment="Center"
                                      VerticalAlignment="Center"
                                      Icon="lucide/settings" />
                         <TextBlock x:Name="LabSettings"
                                    Grid.Column="1"
+                                   Margin="4,0,0,0"
                                    Classes="sidebar-label"
                                    VerticalAlignment="Center"
                                    FontSize="{DynamicResource MaterialFontSizeRow}"
@@ -218,18 +282,20 @@
                 </Button>
                 <Button x:Name="BtnCollapse"
                         Classes="sidebar-item"
+                        Theme="{StaticResource SidebarItemTheme}"
                         Click="Collapse_OnClick"
                         ToolTip.Tip="{loc:Loc Sidebar.Items.Collapse}"
                         AutomationProperties.Name="{loc:Loc Sidebar.Items.Collapse}">
-                    <Grid ColumnDefinitions="Auto,*"
-                          ColumnSpacing="12">
+                    <Grid ColumnDefinitions="48,*">
                         <svg:SvgIcon x:Name="CollapseIcon"
                                      Width="20"
                                      Height="20"
+                                     HorizontalAlignment="Center"
                                      VerticalAlignment="Center"
                                      Icon="lucide/chevrons-left" />
                         <TextBlock x:Name="LabCollapse"
                                    Grid.Column="1"
+                                   Margin="4,0,0,0"
                                    Classes="sidebar-label"
                                    VerticalAlignment="Center"
                                    FontSize="{DynamicResource MaterialFontSizeLabel}"
@@ -240,4 +306,21 @@
             </StackPanel>
         </Grid>
     </Border>
+    <Border x:Name="SidebarResizeGrip"
+            Width="14"
+            HorizontalAlignment="Right"
+            ZIndex="5"
+            Background="Transparent"
+            Cursor="SizeWestEast"
+            Focusable="False"
+            ToolTip.Tip="{loc:Loc Sidebar.Resize.Tip}"
+            AutomationProperties.Name="{loc:Loc Sidebar.Resize.Tip}">
+        <Border x:Name="SidebarResizeIndicator"
+                Width="3"
+                Height="56"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                CornerRadius="1.5" />
+    </Border>
+    </Grid>
 </UserControl>

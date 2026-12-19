@@ -468,9 +468,29 @@ public partial class MyRadioBox : UserControl, IMyRadio
 
     private void AnimateBackground(int time, bool animate)
     {
-        var key = _mouseDowned || IsPointerOver
-            ? InputTheme.CheckPressedKey
-            : InputTheme.CheckFillKey;
+        if(ShapeBorderElement is null)
+            return;
+
+        string? key = !IsEnabled
+            ? null
+            : _mouseDowned
+                ? InputTheme.CheckPressedKey
+                : IsPointerOver
+                    ? InputTheme.ItemHoverKey
+                    : null;
+        if (key is null)
+        {
+            // 单选框只给悬停/按下提供轻底色；默认和选中都保持透明，选中由主色圆环与圆点表示。
+            InputAnimation.ColorLiteral(
+                ShapeBorderElement,
+                Shape.FillProperty,
+                Colors.Transparent,
+                time,
+                BackgroundKey,
+                animate);
+            return;
+        }
+
         InputAnimation.Color(
             ShapeBorderElement,
             Shape.FillProperty,
@@ -478,7 +498,7 @@ public partial class MyRadioBox : UserControl, IMyRadio
             InputTheme.Brush(
                 this,
                 key,
-                _mouseDowned || IsPointerOver ? Brushes.LightBlue : Brushes.WhiteSmoke),
+                _mouseDowned ? Brushes.LightBlue : Brushes.AliceBlue),
             Math.Max(time, 1),
             BackgroundKey,
             animate);
@@ -498,12 +518,12 @@ public partial class MyRadioBox : UserControl, IMyRadio
                 ? InputTheme.CheckedKey
                 : hover
                     ? InputTheme.HoverKey
-                    : InputTheme.TextKey;
+                    : InputTheme.IdleBorderKey;
         InputAnimation.Color(
             ShapeBorderElement,
             Shape.StrokeProperty,
             borderKey,
-            InputTheme.Brush(this, borderKey, Brushes.Black),
+            InputTheme.Brush(this, borderKey, hover ? Brushes.DodgerBlue : Brushes.Gray),
             Math.Max(time, 1),
             BorderColorKey,
             animate);

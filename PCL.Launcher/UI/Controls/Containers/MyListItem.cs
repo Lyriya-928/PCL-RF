@@ -704,11 +704,16 @@ public partial class MyListItem : Grid, IMyRadio
 
     private void UpdateBackChrome()
     {
-        var radius = IsScaleAnimationEnabled || EffectiveHeight > 40d
-            ? TryFindResource("MaterialCornerControl", out var value) && value is CornerRadius corner
-                ? corner.TopLeft
-                : 8d
-            : 0d;
+        var radius = 0d;
+        if (IsScaleAnimationEnabled || EffectiveHeight > 40d)
+        {
+            if (this.TryFindResource("MaterialCornerControl", out var value)
+                && value is CornerRadius corner)
+                radius = corner.TopLeft;
+            else
+                radius = 8d;
+        }
+
         RectBackElement.CornerRadius = new CornerRadius(radius);
         RectBackElement.RenderTransformOrigin = RelativePoint.Center;
         PanBackElement.RenderTransformOrigin = RelativePoint.Center;

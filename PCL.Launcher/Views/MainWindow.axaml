@@ -30,9 +30,13 @@
                     CornerRadius="12"
                     ClipToBounds="True">
                 <Grid x:Name="PanForm"
-                      RowDefinitions="Auto,*">
+                      RowDefinitions="Auto,*"
+                      Background="{DynamicResource MaterialBrushSurface}">
+                    <!-- 标题栏与右侧工作区共用这一张主背景。背景图/视频也必须从标题栏下方一直铺到内容底部，
+                         不能只挂在 Row=1，否则标题栏会退回到纯色背景并与内容形成色差。 -->
                     <Grid x:Name="ImgBack"
-                          Grid.Row="1"
+                          Grid.Row="0"
+                          Grid.RowSpan="2"
                           ClipToBounds="True"
                           IsHitTestVisible="False">
                         <Image x:Name="ImgBackImage"
@@ -66,6 +70,9 @@
                                             Grid.Column="1" />
                         </Grid>
                     </Grid>
+                    <shell:AccountMenu x:Name="AccountMenuOverlay"
+                                       Grid.Row="1"
+                                       ZIndex="3" />
                     <Grid x:Name="PanHintAnchor"
                           Grid.RowSpan="2"
                           ZIndex="1"
@@ -77,9 +84,11 @@
                     </Grid>
                     <shell:ExtraButtonsPanel x:Name="PanExtraButtons"
                                              Grid.Row="1" />
+                    <!-- 弹窗必须位于账户/皮肤中心之上，否则从账户中心发起的披风选择、添加账户等
+                         原生弹窗会被全尺寸的账户层盖住，看起来像操作把用户弹回了主页。 -->
                     <Panel x:Name="PanDialogLayer"
                            Grid.RowSpan="2"
-                           ZIndex="2"
+                           ZIndex="4"
                            IsVisible="False"
                            Opacity="0">
                         <ui:BlurBorder x:Name="BorDialogMask"

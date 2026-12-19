@@ -21,7 +21,13 @@ public static class MicrosoftProfileUi
     private static readonly SemaphoreSlim NameGate = new(1, 1);
 
     /// <summary>更换 Microsoft 档案皮肤。</summary>
-    public static async Task ChangeSkinAsync(McProfile profile)
+    public static Task ChangeSkinAsync(McProfile profile) => ChangeSkinCoreAsync(profile, null);
+
+    /// <summary>把皮肤库中选定的本地 PNG 直接上传到当前 Microsoft 档案。</summary>
+    public static Task ApplySkinFileAsync(McProfile profile, string file) =>
+        ChangeSkinCoreAsync(profile, file);
+
+    private static async Task ChangeSkinCoreAsync(McProfile profile, string? selectedFile)
     {
         if (!await SkinGate.WaitAsync(0).ConfigureAwait(true))
         {
@@ -34,11 +40,13 @@ public static class MicrosoftProfileUi
             var current = FindCurrent(profile);
             if (current is null) return;
 
-            var file = await SystemDialogs
-                .SelectFileAsync(
-                    Lang.Text("Launch.Skin.FileDialog.Filter"),
-                    Lang.Text("Launch.Skin.FileDialog.Title"))
-                .ConfigureAwait(true);
+            var file = selectedFile;
+            if (string.IsNullOrWhiteSpace(file))
+                file = await SystemDialogs
+                    .SelectFileAsync(
+                        Lang.Text("Launch.Skin.FileDialog.Filter"),
+                        Lang.Text("Launch.Skin.FileDialog.Title"))
+                    .ConfigureAwait(true);
             if (string.IsNullOrWhiteSpace(file)) return;
 
             var skin = await ReadSkinAsync(file).ConfigureAwait(true);
@@ -137,7 +145,13 @@ public static class MicrosoftProfileUi
                 ? null
                 : options[selectedIndex].Tag?.ToString();
             await MicrosoftAccountService.SetCapeAsync(current, capeId).ConfigureAwait(true);
+            var activeCape = capes.FirstOrDefault(cape => cape.Id == capeId);
+            await CacheCapeTextureAsync(
+                    GetActiveCapeCachePath(current),
+                    activeCape?.Url)
+                .ConfigureAwait(true);
             HintService.Show(Hints.Success(Lang.Text("Launch.Skin.Cape.ChangeSuccess")));
+            ProfileChanged?.Invoke();
         }
         catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.Unauthorized)
         {
@@ -406,5 +420,61 @@ public static class MicrosoftProfileUi
         {
             LogWrapper.Warn(ex, "Launch", "刷新 Microsoft 皮肤缓存失败");
         }
+    }
+
+    /// <summary>当前档案激活披风的本地缓存；账户中心的 3D 预览直接读取这张 64×32 原图。</summary>
+    internal static string GetActiveCapeCachePath(McProfile profile)
+    {
+        return Path.Combine(
+            Paths.Temp,
+            "Cache",
+            "Capes",
+            $"active-{LauncherCommon.GetHash(profile.Uuid + profile.ProfileType)}.png");
+    }
+
+    /// <summary>
+    /// 从 Minecraft Services 读取当前激活披风并缓存原图。没有激活披风时清除本地缓存；
+    /// 网络或令牌暂时不可用时保留已有缓存，让预览仍能显示上次确认的披风。
+    /// </summary>
+    internal static async Task<string?> RefreshActiveCapeCacheAsync(McProfile profile)
+    {
+        var cachePath = GetActiveCapeCachePath(profile);
+        try
+        {
+            var capes = await MicrosoftAccountService.GetCapesAsync(profile).ConfigureAwait(true);
+            var active = capes.FirstOrDefault(cape => cape.IsActive);
+            return await CacheCapeTextureAsync(cachePath, active?.Url).ConfigureAwait(true);
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Debug(ex, "Launch", "读取当前披风失败，沿用已有披风缓存");
+            return File.Exists(cachePath) ? cachePath : null;
+        }
+    }
+
+    private static async Task<string?> CacheCapeTextureAsync(string cachePath, string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            if (File.Exists(cachePath)) File.Delete(cachePath);
+            return null;
+        }
+
+        var downloaded = await MyImage.DownloadImageAsync(url).ConfigureAwait(true);
+        if (string.IsNullOrWhiteSpace(downloaded) || !File.Exists(downloaded))
+            return File.Exists(cachePath) ? cachePath : null;
+
+        Directory.CreateDirectory(Path.GetDirectoryName(cachePath)!);
+        var temp = cachePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            File.Copy(downloaded, temp, true);
+            File.Move(temp, cachePath, true);
+        }
+        finally
+        {
+            if (File.Exists(temp)) File.Delete(temp);
+        }
+        return cachePath;
     }
 }

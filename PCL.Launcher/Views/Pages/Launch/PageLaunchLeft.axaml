@@ -2,29 +2,96 @@
                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                xmlns:vm="using:PCL"
                xmlns:ui="using:PCL.UI.Controls"
-               xmlns:media="using:Avalonia.Media"
                xmlns:loc="using:PCL.Core.UI"
+               xmlns:svg="using:PCL.UI.Controls.SvgIcon"
                x:DataType="vm:PageLaunchLeftViewModel"
                x:CompileBindings="True"
                x:Class="PCL.Views.Pages.Launch.PageLaunchLeft"
-               Width="300">
+               MinHeight="440">
+    <ui:MyPageLeft.Styles>
+        <!-- 主启动页的次级操作：文字和图标为主，仅悬停时出现很轻的底色。 -->
+        <Style Selector="Button.launch-secondary">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="11,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.launch-secondary TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource MaterialFontSizeLabel}" />
+            <Setter Property="Foreground" Value="{DynamicResource MaterialBrushOnSurfaceVariant}" />
+        </Style>
+        <Style Selector="Button.launch-secondary svg|SvgIcon">
+            <Setter Property="Width" Value="15" />
+            <Setter Property="Height" Value="15" />
+            <Setter Property="StrokeThickness" Value="1.8" />
+            <Setter Property="IconBrush" Value="{DynamicResource MaterialBrushOnSurfaceVariant}" />
+        </Style>
+        <Style Selector="Button.launch-secondary:pointerover">
+            <Setter Property="Background" Value="{DynamicResource MaterialBrushSurfaceContainerHigh}" />
+        </Style>
+        <Style Selector="Button.launch-secondary:pointerover TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MaterialBrushOnSurface}" />
+        </Style>
+        <Style Selector="Button.launch-secondary:pointerover svg|SvgIcon">
+            <Setter Property="IconBrush" Value="{DynamicResource MaterialBrushOnSurface}" />
+        </Style>
+        <Style Selector="Button.launch-secondary:pressed">
+            <Setter Property="Background" Value="{DynamicResource MaterialBrushSurfaceContainerHighest}" />
+        </Style>
+        <Style Selector="Button.launch-secondary:disabled">
+            <Setter Property="Opacity" Value="0.42" />
+        </Style>
+        <Style Selector="Button.launch-link">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.launch-link TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource MaterialFontSizeLabel}" />
+            <Setter Property="Foreground" Value="{DynamicResource MaterialBrushPrimary}" />
+        </Style>
+        <Style Selector="Button.launch-link svg|SvgIcon">
+            <Setter Property="Width" Value="13" />
+            <Setter Property="Height" Value="13" />
+            <Setter Property="StrokeThickness" Value="1.8" />
+            <Setter Property="IconBrush" Value="{DynamicResource MaterialBrushPrimary}" />
+        </Style>
+        <Style Selector="Button.launch-link:pointerover">
+            <Setter Property="Background" Value="{DynamicResource MaterialBrushSecondaryContainer}" />
+        </Style>
+        <Style Selector="ui|MyButton.hero-launch TextBlock#LabText">
+            <Setter Property="FontSize" Value="{DynamicResource MaterialFontSizeHeading}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </ui:MyPageLeft.Styles>
+
+    <!-- 主页唯一的主视觉：当前实例 → 启动 → 轻量次级操作 → 真实常用实例。 -->
     <Grid x:Name="PanInput"
-          RenderTransformOrigin="0.5,0.5"
-          RowDefinitions="Auto,*,Auto,Auto,20"
-          ColumnDefinitions="Auto,20,*,Auto,10">
+          RenderTransformOrigin="0.5,0.5">
         <Grid.RenderTransform>
             <ScaleTransform />
         </Grid.RenderTransform>
+        <Grid.RowDefinitions>
+            <!-- 主视觉默认垂直居中；显示常用实例时上方留白最多 64px，空间不足时仍会随高度收缩。 -->
+            <RowDefinition Height="1*"
+                           MaxHeight="64" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="3*" />
+        </Grid.RowDefinitions>
 
+        <!-- 兼容旧的界面桥接：账户与皮肤管理已由左上角头像的皮肤选择器承接。 -->
         <Grid x:Name="PanLogin"
-              Grid.Row="1"
-              Grid.ColumnSpan="5"
-              Margin="20,0"
-              VerticalAlignment="Center" />
+              Grid.RowSpan="4"
+              IsVisible="False" />
 
         <Grid x:Name="PanLaunch"
-              Grid.Row="2"
-              Grid.ColumnSpan="5"
+              Grid.Row="1"
               RenderTransformOrigin="0.5,0.5">
             <Grid.RenderTransform>
                 <TransformGroup>
@@ -32,65 +99,157 @@
                     <TranslateTransform />
                 </TransformGroup>
             </Grid.RenderTransform>
-            <ui:MyButton x:Name="BtnLaunch"
-                         Height="54"
-                         Margin="20,0"
-                         Padding="30,0,30,15"
-                         ColorType="Highlight"
-                         Command="{Binding LaunchCommand}"
-                         IsEnabled="{Binding IsLaunchButtonEnabled}"
-                         Text="{Binding LaunchButtonText}" />
-            <TextBlock x:Name="LabVersion"
-                       Margin="35,0,35,10"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Bottom"
-                       FontSize="11"
-                       Foreground="{DynamicResource ColorBrushGray3}"
-                       IsHitTestVisible="False"
-                       Text="{Binding VersionNameText}"
-                       TextTrimming="CharacterEllipsis" />
+            <StackPanel HorizontalAlignment="Center">
+                <Border x:Name="HeroInstanceIconTile"
+                        Width="64"
+                        Height="64"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource MaterialBrushSurfaceContainerHigh}"
+                        CornerRadius="16">
+                    <Grid>
+                        <svg:SvgIcon x:Name="HeroInstanceFallback"
+                                     Width="30"
+                                     Height="30"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     Icon="lucide/package"
+                                     IconBrush="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                     StrokeThickness="1.6" />
+                        <ui:MyImage x:Name="HeroInstanceLogo"
+                                    Width="46"
+                                    Height="46"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Stretch="Uniform"
+                                    RenderOptions.BitmapInterpolationMode="None" />
+                    </Grid>
+                </Border>
+
+                <TextBlock Margin="0,17,0,0"
+                           HorizontalAlignment="Center"
+                           FontSize="{DynamicResource MaterialFontSizeLabel}"
+                           Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                           Text="{loc:Loc Launch.Dashboard.Current.Title}" />
+                <TextBlock Margin="0,4,0,0"
+                           MaxWidth="580"
+                           HorizontalAlignment="Center"
+                           FontSize="{DynamicResource MaterialFontSizeDisplay}"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource MaterialBrushOnSurface}"
+                           Text="{Binding VersionNameText}"
+                           TextAlignment="Center"
+                           TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="LabInstanceSummary"
+                           Margin="0,5,0,0"
+                           MaxWidth="560"
+                           HorizontalAlignment="Center"
+                           FontSize="{DynamicResource MaterialFontSizeRow}"
+                           Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                           Text="{Binding InstanceSummaryText}"
+                           TextAlignment="Center"
+                           TextTrimming="CharacterEllipsis" />
+
+                <ui:MyButton x:Name="BtnLaunch"
+                             Width="244"
+                             Height="50"
+                             Margin="0,24,0,0"
+                             Padding="24,0"
+                             HorizontalAlignment="Center"
+                             Classes="hero-launch"
+                             ColorType="Highlight"
+                             Command="{Binding LaunchCommand}"
+                             IsEnabled="{Binding IsLaunchButtonEnabled}"
+                             Text="{Binding LaunchButtonText}" />
+                <!-- 旧启动按钮的版本副标题保留为隐藏控件，兼容按钮缩放跟随逻辑；版本来源改为上面的真实摘要。 -->
+                <TextBlock x:Name="LabVersion"
+                           IsVisible="False"
+                           IsHitTestVisible="False"
+                           Text="{Binding VersionNameText}" />
+
+                <StackPanel Margin="0,6,0,0"
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="2">
+                    <Button x:Name="BtnInstance"
+                            Classes="launch-secondary"
+                            Command="{Binding SelectInstanceCommand}"
+                            IsEnabled="{Binding IsInstanceButtonEnabled}"
+                            IsVisible="{Binding IsInstanceButtonVisible}">
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6">
+                            <svg:SvgIcon VerticalAlignment="Center"
+                                         Icon="lucide/arrow-right-left" />
+                            <TextBlock VerticalAlignment="Center"
+                                       Text="{loc:Loc Launch.Home.SelectInstance}" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnMore"
+                            Classes="launch-secondary"
+                            Command="{Binding OpenInstanceSettingsCommand}"
+                            IsVisible="{Binding IsMoreButtonVisible}">
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6">
+                            <svg:SvgIcon VerticalAlignment="Center"
+                                         Icon="lucide/monitor-cog" />
+                            <TextBlock VerticalAlignment="Center"
+                                       Text="{loc:Loc Launch.Home.InstanceSettings}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
         </Grid>
 
-        <ui:MyButton x:Name="BtnInstance"
-                     Grid.Row="3"
-                     Grid.Column="2"
-                     Height="35"
-                     Margin="0,10,10,0"
-                     Command="{Binding SelectInstanceCommand}"
-                     IsEnabled="{Binding IsInstanceButtonEnabled}"
-                     IsVisible="{Binding IsInstanceButtonVisible}"
-                     Text="{loc:Loc Launch.Home.SelectInstance}" />
-        <ui:MyButton x:Name="BtnMore"
-                     Grid.Row="3"
-                     Grid.Column="3"
-                     Height="35"
-                     Width="125"
-                     Margin="0,10,10,0"
-                     Command="{Binding OpenInstanceSettingsCommand}"
-                     IsVisible="{Binding IsMoreButtonVisible}"
-                     Text="{loc:Loc Launch.Home.InstanceSettings}" />
+        <!-- 没有可靠的“上次启动时间”数据，因此这里只列真实启动次数更高的其它实例，不伪装成时间排序。 -->
+        <StackPanel x:Name="PanFrequent"
+                    Grid.Row="2"
+                    Width="440"
+                    Margin="0,28,0,0"
+                    HorizontalAlignment="Center"
+                    IsVisible="False">
+            <Border Height="1"
+                    Margin="4,0,4,10"
+                    Background="{DynamicResource MaterialBrushOutlineVariant}"
+                    Opacity="0.6" />
+            <Grid Margin="7,0,4,5"
+                  ColumnDefinitions="*,Auto">
+                <TextBlock VerticalAlignment="Center"
+                           FontSize="{DynamicResource MaterialFontSizeLabel}"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                           Text="{loc:Loc Launch.Home.Frequent.Title}" />
+                <Button Grid.Column="1"
+                        Classes="launch-link"
+                        Command="{Binding SelectInstanceCommand}"
+                        ToolTip.Tip="{loc:Loc Launch.Home.Frequent.ViewAll}">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="2">
+                        <TextBlock VerticalAlignment="Center"
+                                   Text="{loc:Loc Launch.Home.Frequent.ViewAll}" />
+                        <svg:SvgIcon VerticalAlignment="Center"
+                                     Icon="lucide/chevron-right" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+            <StackPanel x:Name="PanFrequentInstances"
+                        Spacing="2" />
+        </StackPanel>
     </Grid>
 
+    <!-- 启动进度仍由原有 PageLaunchLeft 状态机驱动，只收窄为同一列宽和同一套主题令牌。 -->
     <Grid x:Name="PanLaunching"
           IsVisible="False"
           Opacity="0"
           RenderTransformOrigin="0.5,0.5"
-          RowDefinitions="*,Auto,Auto,*,Auto">
+          RowDefinitions="*,Auto,*">
         <Grid.RenderTransform>
-            <ScaleTransform ScaleX="0.8"
-                            ScaleY="0.8" />
+            <ScaleTransform ScaleX="0.94"
+                            ScaleY="0.94" />
         </Grid.RenderTransform>
 
         <StackPanel Grid.Row="1"
-                    Margin="0,-7,0,0"
+                    Width="420"
+                    HorizontalAlignment="Center"
                     RenderTransformOrigin="0.5,0.5">
-            <StackPanel.Effect>
-                <media:DropShadowDirectionEffect BlurRadius="3"
-                                                 Color="{DynamicResource ColorObjectGray2}"
-                                                 Direction="270"
-                                                 Opacity="0.15"
-                                                 ShadowDepth="1.5" />
-            </StackPanel.Effect>
             <ui:MyLoading x:Name="LoadLaunching"
                           AutoRun="False"
                           Height="50"
@@ -98,27 +257,20 @@
             <TextBlock x:Name="LabLaunchingTitle"
                        Margin="15,10,15,0"
                        HorizontalAlignment="Center"
-                       FontSize="20"
-                       Foreground="{DynamicResource ColorBrush3}"
-                       Text="{Binding LaunchingTitleText}">
-                <TextBlock.RenderTransform>
-                    <SkewTransform AngleX="-3" />
-                </TextBlock.RenderTransform>
-            </TextBlock>
+                       FontSize="{DynamicResource MaterialFontSizeTitle}"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource MaterialBrushOnSurface}"
+                       Text="{Binding LaunchingTitleText}" />
             <TextBlock x:Name="LabLaunchingName"
                        Margin="40,5,40,0"
                        HorizontalAlignment="Center"
-                       FontSize="13.5"
-                       Foreground="{DynamicResource ColorBrush3}"
-                       Text="{Binding LaunchingNameText}">
-                <TextBlock.RenderTransform>
-                    <SkewTransform AngleX="-3" />
-                </TextBlock.RenderTransform>
-            </TextBlock>
+                       FontSize="{DynamicResource MaterialFontSizeRow}"
+                       Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                       Text="{Binding LaunchingNameText}" />
 
             <Grid x:Name="GridLaunchProgress"
                   Height="4"
-                  Margin="30,12,30,27">
+                  Margin="24,16,24,24">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="0*" />
                     <ColumnDefinition Width="1*" />
@@ -126,8 +278,8 @@
                 <Rectangle x:Name="ProgressFinished"
                            Grid.Column="0" />
                 <Rectangle Grid.Column="1"
-                           Fill="{DynamicResource ColorBrush6}"
-                           Opacity="0.6" />
+                           Fill="{DynamicResource MaterialBrushSurfaceContainerHighest}"
+                           Opacity="0.8" />
             </Grid>
 
             <Grid x:Name="PanLaunchingInfo"
@@ -139,7 +291,7 @@
                            Margin="0,0,0,5"
                            HorizontalAlignment="Right"
                            FontSize="12.5"
-                           Opacity="0.5"
+                           Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
                            Text="{loc:Loc Launch.Status.CurrentStep}" />
                 <TextBlock x:Name="LabLaunchingStage"
                            Grid.Row="0"
@@ -147,13 +299,14 @@
                            Margin="0,0,0,5"
                            HorizontalAlignment="Left"
                            FontSize="12.5"
+                           Foreground="{DynamicResource MaterialBrushOnSurface}"
                            Text="{Binding LaunchingStageText}" />
                 <TextBlock Grid.Row="1"
                            Grid.Column="1"
                            Margin="0,0,0,5"
                            HorizontalAlignment="Right"
                            FontSize="12.5"
-                           Opacity="0.5"
+                           Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
                            Text="{loc:Loc Launch.Status.LoginMethod}" />
                 <TextBlock x:Name="LabLaunchingMethod"
                            Grid.Row="1"
@@ -162,6 +315,7 @@
                            HorizontalAlignment="Left"
                            MaxWidth="160"
                            FontSize="12.5"
+                           Foreground="{DynamicResource MaterialBrushOnSurface}"
                            Text="{Binding LaunchingMethodText}"
                            TextWrapping="Wrap" />
                 <TextBlock x:Name="LabLaunchingProgressLeft"
@@ -170,7 +324,7 @@
                            Margin="0,0,0,5"
                            HorizontalAlignment="Right"
                            FontSize="12.5"
-                           Opacity="0.5"
+                           Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
                            IsVisible="{Binding IsLaunchingProgressVisible}"
                            Text="{loc:Loc Launch.Status.LaunchProgress}" />
                 <TextBlock x:Name="LabLaunchingProgress"
@@ -179,6 +333,7 @@
                            Margin="0,0,0,5"
                            HorizontalAlignment="Left"
                            FontSize="12.5"
+                           Foreground="{DynamicResource MaterialBrushOnSurface}"
                            IsVisible="{Binding IsLaunchingProgressVisible}"
                            Text="{Binding LaunchingProgressText}" />
                 <TextBlock x:Name="LabLaunchingDownloadLeft"
@@ -187,6 +342,7 @@
                            Margin="0,0,0,5"
                            HorizontalAlignment="Right"
                            FontSize="12.5"
+                           Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
                            Opacity="0"
                            Text="{loc:Loc Launch.Status.DownloadSpeed}" />
                 <TextBlock x:Name="LabLaunchingDownload"
@@ -195,6 +351,7 @@
                            Margin="0,0,0,5"
                            HorizontalAlignment="Left"
                            FontSize="12.5"
+                           Foreground="{DynamicResource MaterialBrushOnSurface}"
                            Opacity="0"
                            Text="{Binding LaunchingDownloadText}" />
 
@@ -211,18 +368,18 @@
                             Margin="0,8,0,0"
                             BorderThickness="1"
                             CornerRadius="3"
-                            BorderBrush="{DynamicResource ColorBrushGray1}"
-                            Opacity="0.5" />
+                            BorderBrush="{DynamicResource MaterialBrushOutlineVariant}" />
                     <TextBlock HorizontalAlignment="Center"
                                VerticalAlignment="Top"
                                FontSize="12.5"
-                               Opacity="0.5"
+                               Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
                                Text="{loc:Loc Launch.Status.Trivia}" />
                     <TextBlock x:Name="LabLaunchingHint"
                                Margin="11,21,11,10"
                                MaxHeight="54"
                                HorizontalAlignment="Center"
                                FontSize="12.5"
+                               Foreground="{DynamicResource MaterialBrushOnSurface}"
                                Text="{Binding LaunchingHintText}"
                                TextWrapping="Wrap"
                                TextTrimming="CharacterEllipsis" />
@@ -231,10 +388,12 @@
         </StackPanel>
 
         <ui:MyButton x:Name="BtnCancel"
-                     Grid.Row="4"
-                     Height="35"
-                     Margin="20,0,20,20"
-                     VerticalAlignment="Bottom"
+                     Grid.Row="2"
+                     Width="180"
+                     Height="36"
+                     Margin="0,24,0,0"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Top"
                      Command="{Binding CancelLaunchCommand}"
                      Text="{loc:Loc Common.Action.Cancel}" />
     </Grid>

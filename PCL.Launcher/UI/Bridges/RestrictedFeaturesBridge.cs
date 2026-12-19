@@ -34,7 +34,9 @@ public sealed class RestrictedFeaturesBridge : IRestrictedFeatures
 #if DEBUG || DEBUGCI
         return new RegionAssessment(RegionClassification.Other, "debug-build");
 #else
-        return RegionPolicy.Evaluate(RegionPolicy.ReadWindowsSignals());
+        // 地区限制已按用户要求停用。保留原判定实现，恢复时取消下面一行注释并删除下一行即可。
+        // return RegionPolicy.Evaluate(RegionPolicy.ReadWindowsSignals());
+        return new RegionAssessment(RegionClassification.Other, "region-restriction-disabled");
 #endif
     }
 }

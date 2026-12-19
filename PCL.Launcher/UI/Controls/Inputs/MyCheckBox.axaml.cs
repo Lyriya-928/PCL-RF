@@ -493,17 +493,63 @@ public partial class MyCheckBox : UserControl
 
     private void AnimateBackground(int time, bool animate)
     {
-        var key = _mouseDowned || IsPointerOver
-            ? InputTheme.CheckPressedKey
-            : InputTheme.CheckFillKey;
+        if (ShapeBorderElement is null)
+            return;
+
+        var isChecked = GetFinalState(Checked, IsThreeState);
+        if (!IsEnabled && isChecked == false)
+        {
+            InputAnimation.ColorLiteral(
+                ShapeBorderElement,
+                Border.BackgroundProperty,
+                Colors.Transparent,
+                time,
+                BackgroundKey,
+                animate);
+            return;
+        }
+
+        string? key;
+        IBrush fallback;
+        if (!IsEnabled)
+        {
+            key = InputTheme.DisabledTextKey;
+            fallback = Brushes.Gray;
+        }
+        else if (isChecked != false)
+        {
+            // 勾选与半选状态使用实心主色，勾号/横线使用 OnPrimary，保证没有悬停时也一眼能辨认。
+            key = InputTheme.CheckedKey;
+            fallback = Brushes.DodgerBlue;
+        }
+        else if (_mouseDowned)
+        {
+            key = InputTheme.CheckPressedKey;
+            fallback = Brushes.LightBlue;
+        }
+        else if (IsPointerOver)
+        {
+            key = InputTheme.ItemHoverKey;
+            fallback = Brushes.AliceBlue;
+        }
+        else
+        {
+            // 未勾选且未交互时只保留轮廓，不再默认铺一层深色实心填充。
+            InputAnimation.ColorLiteral(
+                ShapeBorderElement,
+                Border.BackgroundProperty,
+                Colors.Transparent,
+                time,
+                BackgroundKey,
+                animate);
+            return;
+        }
+
         InputAnimation.Color(
             ShapeBorderElement,
             Border.BackgroundProperty,
             key,
-            InputTheme.Brush(
-                this,
-                key,
-                _mouseDowned || IsPointerOver ? Brushes.LightBlue : Brushes.WhiteSmoke),
+            InputTheme.Brush(this, key, fallback),
             time,
             BackgroundKey,
             animate);
@@ -521,17 +567,17 @@ public partial class MyCheckBox : UserControl
         string borderKey;
         if (!IsEnabled)
             borderKey = InputTheme.DisabledTextKey;
-        else if (isChecked == true)
+        else if (isChecked != false)
             borderKey = InputTheme.CheckedKey;
         else if (hover)
             borderKey = InputTheme.HoverKey;
         else
-            borderKey = InputTheme.TextKey;
+            borderKey = InputTheme.IdleBorderKey;
 
         var borderFallback = InputTheme.Brush(
             this,
             borderKey,
-            !IsEnabled ? Brushes.Gray : hover ? Brushes.DodgerBlue : Brushes.Black);
+            !IsEnabled ? Brushes.Gray : hover ? Brushes.DodgerBlue : Brushes.Gray);
         InputAnimation.Color(
             ShapeBorderElement,
             Border.BorderBrushProperty,

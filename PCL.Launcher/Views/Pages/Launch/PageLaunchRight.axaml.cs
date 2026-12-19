@@ -10,6 +10,8 @@ using Avalonia.Threading;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.Logging;
+using PCL.Core.Minecraft.Profile;
+using PCL.Core.Minecraft.Saves;
 using PCL.Core.UI.Dialogs;
 using PCL.Core.UI.Hints;
 using PCL.Navigation;
@@ -26,7 +28,7 @@ namespace PCL.Views.Pages.Launch;
 /// 主页来源分为空白、内置“你知道吗”、Minecraft 信息流与运行时 XAML 主页四类； 运行时内容支持旧 WPF XAML 与 AXAML
 /// 两种格式，统一走预设、本地文件、URL、 缓存与 CustomLive.json 实时补丁流程。
 /// </summary>
-public partial class PageLaunchRight : MyPageRight, IRefreshable
+public partial class PageLaunchRight : MyPageRight, IRefreshable, IShellShortcutTarget
 {
     private const string HomepageLivePatchFileName = "CustomLive.json";
     private const string HomepageLiveSupportFileName = "CustomLive.supported.json";
@@ -49,16 +51,34 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
     private PageHomepageNewsView? _newsView;
     private readonly MyScrollViewer _panBack;
     private readonly StackPanel _panCustom;
+    private readonly Grid _gridCalendar;
+    private readonly TextBlock _labCalendarMonth;
+    private readonly TextBlock _labCalendarStats;
+    private readonly TextBlock _labCalendarToday;
+    private readonly TextBlock _labDashboardDate;
+    private readonly TextBlock _labDashboardGreeting;
+    private readonly Grid _launchHomeRoot;
+    private readonly ContentControl _heroHost;
+    private readonly StackPanel _panDashboard;
     private readonly MyCard _panHint;
     private readonly MyCard _panLog;
+    private readonly StackPanel _panFavoriteInstances;
+    private readonly StackPanel _panFavoritesEmpty;
+    private readonly StackPanel _panRecentEmpty;
+    private readonly StackPanel _panRecentInstances;
+    private readonly StackPanel _panWorlds;
+    private readonly StackPanel _panWorldsEmpty;
+    private PageLaunchLeft? _hero;
 
     private bool _communityHintDialogOpen;
 
     private DispatcherTimer? _homepageLivePatchTimer;
     private FileSystemWatcher? _homepageLiveWatcher;
     private bool _initialContentPending;
+    private HomepageSourceKind _displayedHomepageKind = HomepageSourceKind.Blank;
     private string? _lastWpfToastSource;
     private HomepageContent? _pendingBackgroundContent;
+    private int _dashboardRefreshVersion;
     private int _refreshVersion;
 
     public PageLaunchRight()
@@ -73,9 +93,29 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
         _labHint1 = this.FindControl<TextBlock>("LabHint1")!;
         _labHint2 = this.FindControl<TextBlock>("LabHint2")!;
         _labLog = this.FindControl<TextBlock>("LabLog")!;
+        _panDashboard = this.FindControl<StackPanel>("PanDashboard")!;
+        _labDashboardDate = this.FindControl<TextBlock>("LabDashboardDate")!;
+        _labDashboardGreeting = this.FindControl<TextBlock>("LabDashboardGreeting")!;
+        _panRecentInstances = this.FindControl<StackPanel>("PanRecentInstances")!;
+        _panRecentEmpty = this.FindControl<StackPanel>("PanRecentEmpty")!;
+        _panWorlds = this.FindControl<StackPanel>("PanWorlds")!;
+        _panWorldsEmpty = this.FindControl<StackPanel>("PanWorldsEmpty")!;
+        _gridCalendar = this.FindControl<Grid>("GridCalendar")!;
+        _labCalendarMonth = this.FindControl<TextBlock>("LabCalendarMonth")!;
+        _labCalendarToday = this.FindControl<TextBlock>("LabCalendarToday")!;
+        _labCalendarStats = this.FindControl<TextBlock>("LabCalendarStats")!;
+        _panFavoriteInstances = this.FindControl<StackPanel>("PanFavoriteInstances")!;
+        _panFavoritesEmpty = this.FindControl<StackPanel>("PanFavoritesEmpty")!;
+        _launchHomeRoot = this.FindControl<Grid>("LaunchHomeRoot")!;
+        _heroHost = this.FindControl<ContentControl>("HeroHost")!;
         PanScroll = _panBack;
 
         FileDragHandler.CustomHomepageDropped += _ => ForceRefresh();
+        InstanceList.mcInstanceListLoader.LoadingStateChanged += (_, _) => PostDashboardRefresh();
+        LauncherState.InstanceSelectionChanged += _ => PostDashboardRefresh();
+        ProfileService.CurrentChanged += PostDashboardRefresh;
+        LocalizationService.LanguageChanged += PostDashboardRefresh;
+        RefreshDashboard();
 
         _panHint.IsVisible = States.Hint.CEMessage;
         _labHint1.SetLocalizedValue(TextBlock.TextProperty, "Launch.Right.CommunityHint.Message");
@@ -85,6 +125,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
         this.FindControl<MyIconButton>("BtnHintClose")!.Click += (_, _) => HideCommunityHint();
 
         _panLog.IsVisible = LauncherCommon.ModeDebug;
+        UpdateLaunchHomeLayout();
 
         Loaded += (_, _) =>
         {
@@ -92,6 +133,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
             LauncherCommon.ModeDebugChanged += OnModeDebugChanged;
             OnModeDebugChanged(LauncherCommon.ModeDebug);
             _panBack.ScrollToHome();
+            RefreshDashboard();
             EnsureHomepageLiveWatcher();
             // 首次进入不主动清缓存：有缓存时先显示缓存并在后台检查新版本。
             RefreshContent();
@@ -104,6 +146,17 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
     }
 
     public static PageLaunchRight? Current { get; private set; }
+
+    /// <summary>把原启动页主控件嵌入现代主页，使启动按钮、启动进度和快捷键仍使用同一实例与状态机。</summary>
+    internal void AttachHero(PageLaunchLeft hero)
+    {
+        _hero = hero;
+        _heroHost.Content = hero;
+    }
+
+    public bool ToggleHiddenInstances() => _hero?.ToggleHiddenInstances() ?? false;
+
+    public bool LaunchGame() => _hero?.LaunchGame() ?? false;
 
     /// <inheritdoc />
     public void Refresh()
@@ -122,9 +175,16 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
     private void OnModeDebugChanged(bool enabled)
     {
         if (Dispatcher.UIThread.CheckAccess())
+        {
             _panLog.IsVisible = enabled;
+            UpdateLaunchHomeLayout();
+        }
         else
-            Dispatcher.UIThread.Post(() => _panLog.IsVisible = enabled);
+            Dispatcher.UIThread.Post(() =>
+            {
+                _panLog.IsVisible = enabled;
+                UpdateLaunchHomeLayout();
+            });
     }
 
     public void ClearLaunchLog()
@@ -137,10 +197,14 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
 
     public override void OnNavigatedTo(PageParameter? parameter)
     {
+        _hero?.OnNavigatedTo(parameter);
+        RefreshDashboard();
+        UpdateLaunchHomeLayout();
     }
 
     public override void OnNavigatedFrom()
     {
+        _hero?.OnNavigatedFrom();
     }
 
     public void ForceRefresh()
@@ -150,6 +214,337 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
         _panBack.ScrollToHome();
         RefreshContent();
     }
+
+    /// <summary>「主页美化（Beta）」开关变化后即时显示或收起仪表盘，无需重启或重载页面。</summary>
+    public void RefreshBeautification()
+    {
+        if (!Dispatcher.UIThread.CheckAccess())
+        {
+            Dispatcher.UIThread.Post(RefreshBeautification);
+            return;
+        }
+
+        if (Config.Preference.Homepage.BeautifyEnabled)
+            RefreshDashboard();
+        _panDashboard.IsVisible = Config.Preference.Homepage.BeautifyEnabled
+                                  && _displayedHomepageKind == HomepageSourceKind.Blank;
+        UpdateLaunchHomeLayout();
+    }
+
+    /// <summary>
+    /// 默认页面只显示居中的启动主视觉；只有显式开启仪表盘或使用自定义主页时，
+    /// 才把主视觉收为上方区域，并把已有的可滚动扩展内容放到下方，功能和配置均保持不变。
+    /// </summary>
+    private void UpdateLaunchHomeLayout()
+    {
+        if (!Dispatcher.UIThread.CheckAccess())
+        {
+            Dispatcher.UIThread.Post(UpdateLaunchHomeLayout);
+            return;
+        }
+
+        var hasSupplementaryContent = _panDashboard.IsVisible
+                                      || _panCustom.Children.Count > 0
+                                      || _panHint.IsVisible
+                                      || _panLog.IsVisible;
+        _panBack.IsVisible = hasSupplementaryContent;
+        _launchHomeRoot.RowDefinitions[0].Height = hasSupplementaryContent
+            ? new GridLength(1d, GridUnitType.Auto)
+            : new GridLength(1d, GridUnitType.Star);
+        // 默认整页只保留一个居中的主视觉；存在扩展内容时主视觉保持自然高度，下方独立滚动。
+        _launchHomeRoot.RowDefinitions[1].Height = hasSupplementaryContent
+            ? new GridLength(1d, GridUnitType.Star)
+            : new GridLength(0d, GridUnitType.Pixel);
+    }
+
+    #region 启动仪表盘
+
+    private void PostDashboardRefresh()
+    {
+        if (Dispatcher.UIThread.CheckAccess())
+            RefreshDashboard();
+        else
+            Dispatcher.UIThread.Post(RefreshDashboard);
+    }
+
+    /// <summary>刷新可选主页美化的问候语、最近实例、收藏、月历与当前实例存档。</summary>
+    private void RefreshDashboard()
+    {
+        if (!Dispatcher.UIThread.CheckAccess())
+        {
+            Dispatcher.UIThread.Post(RefreshDashboard);
+            return;
+        }
+
+        var now = DateTime.Now;
+        var dashboardCulture = CultureInfo.GetCultureInfo(LocalizationService.CurrentLanguage.CultureName);
+        _labDashboardDate.Text = now.ToString("D", dashboardCulture);
+        var greeting = Lang.Text(now.Hour switch
+        {
+            < 5 => "Launch.Dashboard.Greeting.Night",
+            < 12 => "Launch.Dashboard.Greeting.Morning",
+            < 18 => "Launch.Dashboard.Greeting.Afternoon",
+            < 23 => "Launch.Dashboard.Greeting.Evening",
+            _ => "Launch.Dashboard.Greeting.Night"
+        });
+        if (ProfileService.Current is { UserName: var userName } && !string.IsNullOrWhiteSpace(userName))
+            greeting = Lang.Text("Launch.Dashboard.Greeting.Named", userName, greeting);
+        _labDashboardGreeting.Text = greeting;
+
+        RefreshRecentInstances();
+        RefreshFavoriteInstances();
+        RefreshCalendar(now, dashboardCulture);
+        if (InstanceList.Instances.Count == 0
+            && InstanceList.mcInstanceListLoader.State != LoadState.Loading)
+            PCL.PageSelectRightViewModel.RefreshInstances(false);
+
+        var version = Interlocked.Increment(ref _dashboardRefreshVersion);
+        _ = RefreshWorldsAsync(InstanceList.McMcInstanceSelected, version);
+    }
+
+    private void RefreshRecentInstances()
+    {
+        _panRecentInstances.Children.Clear();
+        var selected = InstanceList.McMcInstanceSelected;
+        var available = InstanceList.Instances
+            .Where(instance => instance.state != McInstanceState.Error)
+            .ToList();
+        if (selected is not null && !available.Contains(selected))
+            available.Add(selected);
+        var recent = available
+            .OrderByDescending(PageLaunchLeftViewModel.GetInstanceLaunchCount)
+            .ThenByDescending(instance => ReferenceEquals(instance, selected))
+            .ThenByDescending(IsFavorite)
+            .ThenBy(instance => instance.Name, StringComparer.OrdinalIgnoreCase)
+            .Take(4)
+            .ToList();
+        _panRecentEmpty.IsVisible = recent.Count == 0;
+        foreach (var instance in recent)
+            _panRecentInstances.Children.Add(CreateDashboardInstanceItem(instance, true));
+    }
+
+    private void RefreshFavoriteInstances()
+    {
+        _panFavoriteInstances.Children.Clear();
+        var favorites = InstanceList.Instances
+            .Where(instance => instance.state != McInstanceState.Error && IsFavorite(instance))
+            .Take(4)
+            .ToList();
+        _panFavoritesEmpty.IsVisible = favorites.Count == 0;
+        foreach (var instance in favorites)
+            _panFavoriteInstances.Children.Add(CreateDashboardInstanceItem(instance, false));
+    }
+
+    private static bool IsFavorite(McInstance instance)
+    {
+        try
+        {
+            return States.Instance.Starred[instance.PathInstance];
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private MyListItem CreateDashboardInstanceItem(McInstance instance, bool withPlayButton)
+    {
+        try
+        {
+            if (!instance.IsLoaded)
+                instance.Load();
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Debug(ex, "Launch", $"加载实例信息失败：{instance.Name}");
+        }
+        var item = new MyListItem
+        {
+            Title = instance.Name,
+            Info = Lang.Text(
+                "Launch.Dashboard.Recent.Info",
+                instance.Desc,
+                PageLaunchLeftViewModel.GetInstanceLaunchCount(instance)),
+            Type = MyListItem.CheckType.Clickable,
+            Margin = new Thickness(0d, 1d),
+            PaddingLeft = 4,
+            MinPaddingRight = 4
+        };
+        try
+        {
+            item.Logo = instance.Logo.EndsWith(Path.Combine("PCL", "Logo.png"))
+                ? Path.Combine(instance.PathInstance, "PCL", "Logo.png")
+                : instance.Logo;
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Debug(ex, "Launch", $"读取实例图标失败：{instance.Name}");
+        }
+        if (string.IsNullOrWhiteSpace(item.Logo))
+            item.SvgIcon = "lucide/package";
+
+        item.Click += (_, _) => SelectDashboardInstance(instance);
+        if (withPlayButton)
+        {
+            var play = new MyIconButton
+            {
+                Width = 26d,
+                Height = 26d,
+                LogoScale = 0.88d,
+                SvgIcon = "lucide/play"
+            };
+            play.SetLocalizedValue(ToolTip.TipProperty, "Launch.Dashboard.Play");
+            play.Click += (_, _) => LaunchDashboardInstance(instance);
+            item.Buttons = new List<MyIconButton> { play };
+        }
+        return item;
+    }
+
+    private void SelectDashboardInstance(McInstance instance)
+    {
+        if (GameLaunch.mcLaunchLoader.State == LoadState.Loading)
+            return;
+        try
+        {
+            InstanceList.McMcInstanceSelected = instance;
+            States.Game.SelectedInstance = instance.Name;
+            PageLaunchLeft.Current?.RefreshButtonsUI();
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Debug(ex, "Launch", $"切换实例失败：{instance.Name}");
+        }
+    }
+
+    private void LaunchDashboardInstance(McInstance instance)
+    {
+        if (GameLaunch.mcLaunchLoader.State == LoadState.Loading)
+            return;
+        SelectDashboardInstance(instance);
+        PageLaunchLeft.Current?.LaunchButtonClick();
+    }
+
+    private void RefreshCalendar(DateTime now, CultureInfo culture)
+    {
+        var first = new DateTime(now.Year, now.Month, 1);
+        _labCalendarMonth.Text = first.ToString("Y", culture);
+        _labCalendarToday.Text = now.ToString("M", culture)
+                                 + " · "
+                                 + Lang.Text("Launch.Dashboard.Calendar.NoRecord");
+        _labCalendarStats.Text = Lang.Text("Launch.Dashboard.Calendar.Total", States.System.LaunchCount);
+
+        _gridCalendar.Children.Clear();
+        DayOfWeek[] weekdays =
+        [
+            DayOfWeek.Monday,
+            DayOfWeek.Tuesday,
+            DayOfWeek.Wednesday,
+            DayOfWeek.Thursday,
+            DayOfWeek.Friday,
+            DayOfWeek.Saturday,
+            DayOfWeek.Sunday
+        ];
+        for (var column = 0; column < weekdays.Length; column++)
+        {
+            var header = new TextBlock
+            {
+                Text = culture.DateTimeFormat.GetShortestDayName(weekdays[column])
+            };
+            header.Classes.Add("dashboard-weekday");
+            Grid.SetRow(header, 0);
+            Grid.SetColumn(header, column);
+            _gridCalendar.Children.Add(header);
+        }
+
+        var offset = ((int)first.DayOfWeek + 6) % 7;
+        for (var index = 0; index < 42; index++)
+        {
+            var date = first.AddDays(index - offset);
+            var text = new TextBlock
+            {
+                Text = date.Day.ToString(culture),
+                FontSize = 11.5d,
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+            };
+            if (date.Month != now.Month)
+                text.Opacity = 0.32d;
+            var cell = new Border
+            {
+                Width = 24d,
+                Height = 24d,
+                CornerRadius = new CornerRadius(12d),
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+                Child = text
+            };
+            if (date.Date == now.Date)
+                cell.Classes.Add("dashboard-calendar-today");
+            Grid.SetRow(cell, index / 7 + 1);
+            Grid.SetColumn(cell, index % 7);
+            _gridCalendar.Children.Add(cell);
+        }
+    }
+
+    private async Task RefreshWorldsAsync(McInstance? instance, int version)
+    {
+        if (version != _dashboardRefreshVersion)
+            return;
+        _panWorlds.Children.Clear();
+        _panWorldsEmpty.IsVisible = false;
+        if (instance is null)
+        {
+            _panWorldsEmpty.IsVisible = true;
+            return;
+        }
+
+        try
+        {
+            var savesPath = Path.Combine(instance.PathIndie, "saves");
+            if (!Directory.Exists(savesPath))
+            {
+                _panWorldsEmpty.IsVisible = true;
+                return;
+            }
+            var saves = await Task.Run(
+                async () => await new SaveManager().ScanSaveFoldersAsync(savesPath))
+                .ConfigureAwait(true);
+            if (version != _dashboardRefreshVersion
+                || !ReferenceEquals(instance, InstanceList.McMcInstanceSelected))
+                return;
+
+            _panWorlds.Children.Clear();
+            var recent = saves.Take(3).ToList();
+            _panWorldsEmpty.IsVisible = recent.Count == 0;
+            foreach (var save in recent)
+            {
+                var saveItem = new MyListItem
+                {
+                    Title = save.LevelName,
+                    Info = Lang.Date(save.LastPlayedUtc.ToLocalTime(), "g")
+                           + (string.IsNullOrWhiteSpace(save.VersionName)
+                               ? ""
+                               : " · " + save.VersionName),
+                    Type = MyListItem.CheckType.Clickable,
+                    Margin = new Thickness(0d, 1d),
+                    PaddingLeft = 4,
+                    MinPaddingRight = 4,
+                    SvgIcon = "lucide/globe"
+                };
+                var folder = save.FolderPath;
+                saveItem.Click += (_, _) => Basics.OpenPath(folder);
+                _panWorlds.Children.Add(saveItem);
+            }
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Debug(ex, "Launch", $"读取实例存档失败：{instance.Name}");
+            if (version == _dashboardRefreshVersion)
+                _panWorldsEmpty.IsVisible = true;
+        }
+    }
+
+    #endregion
 
     private void RefreshContent()
     {
@@ -253,7 +648,9 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
             }
 
             AnimationService.DisposeControl(_panHint, true);
+            _panHint.IsVisible = false;
             States.Hint.CEMessage = false;
+            UpdateLaunchHomeLayout();
         }
         catch (Exception ex)
         {
@@ -296,6 +693,9 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
 
     private void LoadContent(HomepageContent content)
     {
+        _displayedHomepageKind = content.Kind;
+        _panDashboard.IsVisible = Config.Preference.Homepage.BeautifyEnabled
+                                  && content.Kind == HomepageSourceKind.Blank;
         if (content.Kind != HomepageSourceKind.CustomXaml)
             _lastWpfToastSource = null;
 
@@ -338,6 +738,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
                 LoadCustomXaml(content);
                 break;
         }
+        UpdateLaunchHomeLayout();
     }
 
     private void LoadCustomXaml(HomepageContent content)

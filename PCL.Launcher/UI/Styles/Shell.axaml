@@ -1,7 +1,60 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:svg="using:PCL.UI.Controls.SvgIcon">
-    <!-- Material 3 侧边栏导航项：低饱和度容器色、柔和选中态与统一线性图标。 -->
+    <Styles.Resources>
+        <!-- 侧栏导航项自身的模板：图标与指示背景共用一个 48px 逻辑格，指示格在格内居中。 -->
+        <ControlTheme x:Key="SidebarItemTheme"
+                      TargetType="Button">
+            <Setter Property="Background"
+                    Value="Transparent" />
+            <Setter Property="Foreground"
+                    Value="{DynamicResource MaterialBrushOnSurfaceVariant}" />
+            <Setter Property="BorderThickness"
+                    Value="0" />
+            <Setter Property="Padding"
+                    Value="0" />
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Stretch" />
+            <Setter Property="VerticalContentAlignment"
+                    Value="Center" />
+            <Setter Property="Cursor"
+                    Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <!-- 外层只负责整行点击与命中，不绘制任何背景；真正的状态背景只有指示层。 -->
+                    <Border Background="Transparent">
+                        <Grid ColumnDefinitions="48,*">
+                            <Border x:Name="PART_SidebarIndicator"
+                                    Grid.Column="0"
+                                    Width="{DynamicResource MaterialSidebarIndicatorSize}"
+                                    Height="{DynamicResource MaterialSidebarIndicatorSize}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    IsHitTestVisible="False">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <BrushTransition Property="Background"
+                                                         Duration="0:0:0.12" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
+                            <ContentPresenter x:Name="PART_ContentPresenter"
+                                              Grid.ColumnSpan="2"
+                                              Padding="{TemplateBinding Padding}"
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </Styles.Resources>
+
+    <!-- 各页导航按钮共用 SidebarItemTheme：固定 48px 图标逻辑列，背景大小随收起栏令牌变化。 -->
     <Style Selector="Button.sidebar-item">
         <Setter Property="Background"
                 Value="Transparent" />
@@ -10,11 +63,13 @@
         <Setter Property="BorderThickness"
                 Value="0" />
         <Setter Property="CornerRadius"
-                Value="{DynamicResource MaterialCornerPill}" />
+                Value="{DynamicResource MaterialCornerControl}" />
         <Setter Property="Padding"
-                Value="14,0" />
+                Value="0" />
         <Setter Property="Height"
-                Value="{DynamicResource MaterialSidebarItemHeight}" />
+                Value="52" />
+        <Setter Property="MinHeight"
+                Value="52" />
         <Setter Property="HorizontalAlignment"
                 Value="Stretch" />
         <Setter Property="HorizontalContentAlignment"
@@ -24,32 +79,78 @@
         <Setter Property="Cursor"
                 Value="Hand" />
     </Style>
+    <Style Selector="Button.sidebar-item /template/ Border#PART_SidebarIndicator">
+        <Setter Property="Background"
+                Value="Transparent" />
+        <Setter Property="BorderBrush"
+                Value="Transparent" />
+        <Setter Property="BorderThickness"
+                Value="0" />
+    </Style>
+    <!-- 未选中 Hover / Pressed。外层 Background 始终透明，避免通用 Button 主题覆盖指示格。 -->
     <Style Selector="Button.sidebar-item:pointerover">
         <Setter Property="Background"
-                Value="{DynamicResource MaterialBrushSurfaceContainerHigh}" />
+                Value="Transparent" />
         <Setter Property="Foreground"
                 Value="{DynamicResource MaterialBrushOnSurface}" />
     </Style>
+    <Style Selector="Button.sidebar-item:pointerover /template/ Border#PART_SidebarIndicator">
+        <Setter Property="Background"
+                Value="{DynamicResource MaterialBrushSurfaceContainerHigh}" />
+    </Style>
     <Style Selector="Button.sidebar-item:pressed">
+        <Setter Property="Background"
+                Value="Transparent" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource MaterialBrushOnSurface}" />
+    </Style>
+    <Style Selector="Button.sidebar-item:pressed /template/ Border#PART_SidebarIndicator">
         <Setter Property="Background"
                 Value="{DynamicResource MaterialBrushSurfaceContainerHighest}" />
     </Style>
+
+    <!-- 当前路由对应项。Selected 只改变指示层颜色，不改变图标位置；Hover 只换用更深的 selected 容器。 -->
     <Style Selector="Button.sidebar-item.selected">
         <Setter Property="Background"
-                Value="{DynamicResource MaterialBrushSecondaryContainer}" />
+                Value="Transparent" />
         <Setter Property="Foreground"
                 Value="{DynamicResource MaterialBrushOnSecondaryContainer}" />
     </Style>
+    <Style Selector="Button.sidebar-item.selected /template/ Border#PART_SidebarIndicator">
+        <Setter Property="Background"
+                Value="{DynamicResource MaterialBrushSecondaryContainer}" />
+    </Style>
     <Style Selector="Button.sidebar-item.selected:pointerover">
         <Setter Property="Background"
-                Value="{DynamicResource MaterialBrushSecondaryContainerHover}" />
+                Value="Transparent" />
         <Setter Property="Foreground"
                 Value="{DynamicResource MaterialBrushOnSecondaryContainer}" />
+    </Style>
+    <Style Selector="Button.sidebar-item.selected:pointerover /template/ Border#PART_SidebarIndicator">
+        <Setter Property="Background"
+                Value="{DynamicResource MaterialBrushSecondaryContainerHover}" />
+    </Style>
+    <Style Selector="Button.sidebar-item.selected:pressed">
+        <Setter Property="Background"
+                Value="Transparent" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource MaterialBrushOnSecondaryContainer}" />
+    </Style>
+    <Style Selector="Button.sidebar-item.selected:pressed /template/ Border#PART_SidebarIndicator">
+        <Setter Property="Background"
+                Value="{DynamicResource MaterialBrushSecondaryContainerPressed}" />
+    </Style>
+    <Style Selector="Button.sidebar-item:focus-visible /template/ Border#PART_SidebarIndicator">
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource MaterialBrushPrimary}" />
+        <Setter Property="BorderThickness"
+                Value="2" />
     </Style>
     <Style Selector="Button.sidebar-item:disabled">
         <Setter Property="Opacity"
                 Value="0.38" />
     </Style>
+
     <Style Selector="Button.sidebar-item TextBlock.sidebar-label">
         <Setter Property="Foreground"
                 Value="{DynamicResource MaterialBrushOnSurfaceVariant}" />
@@ -85,9 +186,9 @@
         <Setter Property="CornerRadius"
                 Value="{DynamicResource MaterialCornerControl}" />
         <Setter Property="Padding"
-                Value="8" />
+                Value="4" />
         <Setter Property="MinHeight"
-                Value="56" />
+                Value="44" />
         <Setter Property="HorizontalAlignment"
                 Value="Stretch" />
         <Setter Property="HorizontalContentAlignment"

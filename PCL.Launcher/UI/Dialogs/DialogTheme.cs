@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 
@@ -27,28 +28,31 @@ internal static class DialogTheme
 
     public static double GetDouble(string key, double fallback)
     {
-        return Application.Current is { } application
-               && application.TryFindResource(key, out var value)
-               && value is double number
-            ? number
-            : fallback;
+        if (Application.Current is not { } application)
+            return fallback;
+        if (!application.TryFindResource(key, out var value))
+            return fallback;
+
+        return value is double number ? number : fallback;
     }
 
     public static CornerRadius GetCornerRadius(string key, double fallback)
     {
-        return Application.Current is { } application
-               && application.TryFindResource(key, out var value)
-               && value is CornerRadius radius
-            ? radius
-            : new CornerRadius(fallback);
+        if (Application.Current is not { } application)
+            return new CornerRadius(fallback);
+        if (!application.TryFindResource(key, out var value))
+            return new CornerRadius(fallback);
+
+        return value is CornerRadius radius ? radius : new CornerRadius(fallback);
     }
 
     public static BoxShadows GetBoxShadow(string key, BoxShadows fallback)
     {
-        return Application.Current is { } application
-               && application.TryFindResource(key, out var value)
-               && value is BoxShadows shadows
-            ? shadows
-            : fallback;
+        if (Application.Current is not { } application)
+            return fallback;
+        if (!application.TryFindResource(key, out var value))
+            return fallback;
+
+        return value is BoxShadows shadows ? shadows : fallback;
     }
 }

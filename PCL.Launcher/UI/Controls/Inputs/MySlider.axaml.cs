@@ -12,7 +12,7 @@ namespace PCL.UI.Controls;
 
 /// <summary>
 ///     整数滑动条：双导轨 + 拖点 + 拖动数值提示。
-///     保留 <see cref="Value" />/<see cref="MaxValue" />/<see cref="ValueByKey" />、
+///     保留 <see cref="Value" />/<see cref="MinValue" />/<see cref="MaxValue" />/<see cref="ValueByKey" />、
 ///     <see cref="Change" />/<see cref="PreviewChange" /> 事件、<c>getHintText</c> 提示委托与
 ///     键盘左右方向键步进。进度、配色与拖点缩放经 新动画引擎 过渡。
 /// </summary>
@@ -82,12 +82,27 @@ public partial class MySlider : UserControl
         }
     } = 100;
 
+    /// <summary>
+    ///     滑动条的最小值。拖动、键盘与数值夹取都使用完整的区间，而不只是 0–MaxValue。
+    /// </summary>
+    public int MinValue
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+            field = value;
+            RefreshLayout();
+        }
+    }
+
     public int Value
     {
         get => GetValue(ValueProperty);
         set
         {
-            var clamped = (int)Math.Round(MathHelper.MathClamp(value, 0d, MaxValue));
+            var clamped = (int)Math.Round(MathHelper.MathClamp(value, MinValue, MaxValue));
             if (clamped == Value)
                 return;
             SetCurrentValue(ValueProperty, clamped);
@@ -132,7 +147,7 @@ public partial class MySlider : UserControl
 
         try
         {
-            var value = (int)Math.Round(MathHelper.MathClamp(newValue, 0d, MaxValue));
+            var value = (int)Math.Round(MathHelper.MathClamp(newValue, MinValue, MaxValue));
             if (value != newValue)
             {
                 _isUpdatingValue = true;
@@ -185,10 +200,11 @@ public partial class MySlider : UserControl
     private double GetDotPosition()
     {
         var trackWidth = PanMainElement.Bounds.Width - DotWidth;
-        if (trackWidth <= 0d || MaxValue <= 0)
+        var valueRange = MaxValue - MinValue;
+        if (trackWidth <= 0d || valueRange <= 0)
             return 0d;
 
-        var percent = MathHelper.MathClamp(Value / (double)MaxValue, 0d, 1d);
+        var percent = MathHelper.MathClamp((Value - MinValue) / (double)valueRange, 0d, 1d);
         return percent * trackWidth;
     }
 
@@ -229,15 +245,17 @@ public partial class MySlider : UserControl
             return;
 
         var width = PanMainElement.Bounds.Width;
-        if (width <= DotWidth || MaxValue <= 0 || !InputAnimation.CanAnimate(this))
+        var valueRange = MaxValue - MinValue;
+        if (width <= DotWidth || valueRange <= 0 || !InputAnimation.CanAnimate(this))
         {
             RefreshLayout();
             return;
         }
 
         var trackWidth = width - DotWidth;
-        var newWidth = Value / (double)MaxValue * trackWidth;
-        var deltaProcess = Math.Abs(LineForeElement.Width / trackWidth - Value / (double)MaxValue);
+        var percent = (Value - MinValue) / (double)valueRange;
+        var newWidth = percent * trackWidth;
+        var deltaProcess = Math.Abs(LineForeElement.Width / trackWidth - percent);
         var time = (int)Math.Round(
             (1d - Math.Pow(1d - deltaProcess, 3d)) * 300d + (_changeByKey ? 100d : 0d));
 
@@ -465,14 +483,15 @@ public partial class MySlider : UserControl
     private void UpdateValueFromPosition(Point position)
     {
         var width = PanMainElement.Bounds.Width;
-        if (width <= DotWidth || MaxValue <= 0)
+        var valueRange = MaxValue - MinValue;
+        if (width <= DotWidth || valueRange <= 0)
             return;
 
         var percent = MathHelper.MathClamp(
             (position.X - DotWidth / 2d) / (width - DotWidth),
             0d,
             1d);
-        var newValue = (int)Math.Round(percent * MaxValue);
+        var newValue = (int)Math.Round(MinValue + percent * valueRange);
         if (newValue != Value)
             Value = newValue;
     }
@@ -603,7 +622,7 @@ public partial class MySlider : UserControl
             Key.Right or Key.Up => Value + step,
             Key.PageDown => Value - step * 10,
             Key.PageUp => Value + step * 10,
-            Key.Home => 0,
+            Key.Home => MinValue,
             Key.End => MaxValue,
             _ => null
         };
@@ -613,7 +632,7 @@ public partial class MySlider : UserControl
         _changeByKey = true;
         try
         {
-            Value = Math.Clamp(target.Value, 0, MaxValue);
+            Value = Math.Clamp(target.Value, MinValue, MaxValue);
         }
         finally
         {

@@ -114,6 +114,28 @@ public partial class PageLaunchLeftViewModel : ViewModelBase
                 ? Lang.Text("Launch.Home.Instance.NotFound")
                 : InstanceList.McMcInstanceSelected.Name;
 
+    /// <summary>启动按钮上方展示的真实版本号与加载器摘要，不包含启动次数等统计信息。</summary>
+    public string InstanceSummaryText
+    {
+        get
+        {
+            if (!_isLoadFinished || InstanceList.McMcInstanceSelected is not { } instance)
+                return string.Empty;
+            try
+            {
+                if (!instance.IsLoaded)
+                    instance.Load();
+                // 使用版本类型、真实版本号和加载器组成的默认描述，不让自定义简介替代版本号；
+                // 用居中点替换逗号，便于单行阅读。
+                return instance.GetDefaultDescription().Replace(", ", " · ");
+            }
+            catch
+            {
+                return string.Empty;
+            }
+        }
+    }
+
     public bool IsFirstLoadStarted { get; private set; }
 
     /// <summary>后台实例检查完成或需要刷新登录子视图时触发，由页面转发到自身刷新逻辑。</summary>
@@ -181,6 +203,7 @@ public partial class PageLaunchLeftViewModel : ViewModelBase
         }
 
         OnPropertyChanged(nameof(VersionNameText));
+        OnPropertyChanged(nameof(InstanceSummaryText));
 
         IsInstanceButtonEnabled = currentState != 0;
         IsLaunchButtonEnabled = currentState switch
@@ -193,6 +216,18 @@ public partial class PageLaunchLeftViewModel : ViewModelBase
             !Config.Preference.Hide.FunctionSelect || HiddenFeatureState.ForceShow;
         IsInstanceButtonVisible = instanceButtonVisible;
         IsMoreButtonVisible = currentState == 3 && instanceButtonVisible;
+    }
+
+    internal static int GetInstanceLaunchCount(McInstance instance)
+    {
+        try
+        {
+            return States.Instance.LaunchCount[instance.PathInstance];
+        }
+        catch
+        {
+            return 0;
+        }
     }
 
     /// <summary>根据当前账号与目标登录类型决定登录子视图。</summary>

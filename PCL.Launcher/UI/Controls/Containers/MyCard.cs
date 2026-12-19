@@ -941,16 +941,18 @@ public class MyCard : Grid
 
     private double ResolveDouble(string key, double fallback)
     {
-        return TryFindResource(key, out var value) && value is double result
-            ? result
-            : fallback;
+        if (!this.TryFindResource(key, out var value))
+            return fallback;
+
+        return value is double result ? result : fallback;
     }
 
     private Thickness ResolveThickness(string key, Thickness fallback)
     {
-        return TryFindResource(key, out var value) && value is Thickness result
-            ? result
-            : fallback;
+        if (!this.TryFindResource(key, out var value))
+            return fallback;
+
+        return value is Thickness result ? result : fallback;
     }
 
     #endregion

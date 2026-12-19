@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using PCL.Core.App;
@@ -20,16 +20,19 @@ public sealed class MicrosoftProvider(
     Func<IAuthorizationCodeReceiver> receiverFactory,
     IMinecraftTokenExchanger exchanger) : IAuthenticateProvider
 {
+    // Microsoft 原生的公共客户端 ID 不是机密凭据。开发构建或未配置 CI Secret 的本地构建
+    // 也使用官方发布版同一个应用注册，已有正版档案的 refresh token 才能继续静默刷新。
+    private const string DefaultPublicClientId = "c14b0370-8d75-42f8-b329-5b60d39e319f";
     private const string Authority = "https://login.microsoftonline.com/consumers/oauth2/v2.0/";
     private static readonly string[] _Scopes = ["XboxLive.signin", "offline_access"];
 
-    /// <summary>使用内置 Client ID、回环回调与 Xbox 兑换链组装默认实例。</summary>
-    /// <exception cref="InvalidOperationException">未配置 MS_CLIENT_ID。</exception>
+    /// <summary>使用官方公共 Client ID（可由 MS_CLIENT_ID 覆盖）、回环回调与 Xbox 兑换链组装默认实例。</summary>
     public static MicrosoftProvider Create()
     {
-        var clientId = Secrets.MSOAuthClientId;
-        if (string.IsNullOrWhiteSpace(clientId))
-            throw new InvalidOperationException("Microsoft OAuth client id is not configured.");
+        var configuredClientId = Secrets.MSOAuthClientId;
+        var clientId = string.IsNullOrWhiteSpace(configuredClientId)
+            ? DefaultPublicClientId
+            : configuredClientId;
         return new MicrosoftProvider(
             new SimpleOAuthClient(new OAuthClientOptions
             {

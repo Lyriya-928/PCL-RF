@@ -142,7 +142,7 @@ public sealed partial class ThemeService
     private static ColorTheme _NormalizeTheme(ColorTheme theme)
     {
         return !SupportsCustomThemes && theme == ColorTheme.Custom
-            ? ColorTheme.CatBlue
+            ? ColorTheme.Windows
             : theme;
     }
 
@@ -247,7 +247,7 @@ public sealed partial class ThemeService
         bool isDarkMode)
     {
         if (!SupportsCustomThemes && theme == ColorTheme.Custom)
-            theme = ColorTheme.CatBlue;
+            theme = ColorTheme.Windows;
 
         return theme switch
         {
@@ -255,10 +255,13 @@ public sealed partial class ThemeService
             ColorTheme.CatBlue => (255, 0, -0.2, 0),
             ColorTheme.DeathBlue => (268, -0.05, -0.1, 0),
             ColorTheme.HmclBlue => (275, -0.03, -0.35, 0),
-            ColorTheme.MintGreen => (158, 0.01, -0.12, 0),
-            ColorTheme.Lavender => (292, 0.02, -0.14, 0),
-            ColorTheme.Amber => (68, 0.04, -0.05, 0),
-            ColorTheme.Rose => (12, 0, -0.1, 0),
+            ColorTheme.MintGreen => (134, 0.08, -0.69, 0),
+            ColorTheme.Lavender => (299, 0.108, -0.577, 0),
+            ColorTheme.Amber => (71, 0.089, -0.629, 0),
+            ColorTheme.Rose => (358, 0.073, -0.493, 0),
+            ColorTheme.GlacierBlue => (221, 0.202, -0.657, 0),
+            ColorTheme.SilverGray => (241, 0.108, -0.817, 0),
+            ColorTheme.Windows => (0, 0, -1, 0),
             ColorTheme.Custom => _CustomThemeArgs(GetCustomColor(isDarkMode)),
 #if DEBUG
             _ => ((int)theme, 0, 0, 0)

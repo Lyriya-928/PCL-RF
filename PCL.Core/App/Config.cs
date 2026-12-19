@@ -265,12 +265,12 @@ public static partial class Config
             /// <summary>
             /// 暗色配色主题。
             /// </summary>
-            [ConfigItem<ColorTheme>("UiDarkColor", ColorTheme.CatBlue)] public partial ColorTheme DarkColor { get; set; }
+            [ConfigItem<ColorTheme>("UiDarkColor", ColorTheme.Windows)] public partial ColorTheme DarkColor { get; set; }
 
             /// <summary>
             /// 亮色配色主题。
             /// </summary>
-            [ConfigItem<ColorTheme>("UiLightColor", ColorTheme.CatBlue)] public partial ColorTheme LightColor { get; set; }
+            [ConfigItem<ColorTheme>("UiLightColor", ColorTheme.Windows)] public partial ColorTheme LightColor { get; set; }
 
             /// <summary>
             /// 窗口透明度。
@@ -316,28 +316,36 @@ public static partial class Config
         }
 
         /// <summary>
-        ///     Material You 外观与双布局配置。配置键全部为新增项，未设置时保持原有界面行为。
+        ///     Material You 外观与双布局配置。配置键全部为新增项，新安装默认使用侧边栏与中性黑白配色。
         /// </summary>
         [ConfigGroup("Appearance")] partial class AppearanceConfigGroup
         {
-            /// <summary>主界面导航布局，默认保留原版顶部导航。</summary>
-            [ConfigItem<AppLayoutMode>("UiLayoutMode", AppLayoutMode.TopNavigation, ConfigSource.Local)]
+            /// <summary>主界面导航布局，默认使用新版侧边栏。</summary>
+            [ConfigItem<AppLayoutMode>("UiLayoutMode", AppLayoutMode.Sidebar, ConfigSource.Local)]
             public partial AppLayoutMode LayoutMode { get; set; }
 
-            /// <summary>侧边栏展开状态；切换时写回，用作侧边栏状态记忆。</summary>
+            /// <summary>侧边栏当前是否处于带文字的展开模式。</summary>
             [ConfigItem<bool>("UiSidebarExpanded", true, ConfigSource.Local)]
             public partial bool SidebarExpanded { get; set; }
 
-            /// <summary>侧边栏展开时的宽度（DIP）。</summary>
-            [ConfigItem<int>("UiSidebarWidth", 248, ConfigSource.Local)]
+            /// <summary>侧边栏当前生效宽度（DIP）；为兼容旧配置保留，始终与当前模式的独立宽度同步。</summary>
+            [ConfigItem<int>("UiSidebarWidth", 200, ConfigSource.Local)]
             public partial int SidebarWidth { get; set; }
+
+            /// <summary>展开模式独立保存的宽度（DIP），范围 180–260。</summary>
+            [ConfigItem<int>("UiSidebarExpandedWidth", 200, ConfigSource.Local)]
+            public partial int SidebarExpandedWidth { get; set; }
+
+            /// <summary>收起模式独立保存的宽度（DIP），默认/最小 56，最大 104。</summary>
+            [ConfigItem<int>("UiSidebarCollapsedWidth", 56, ConfigSource.Local)]
+            public partial int SidebarCollapsedWidth { get; set; }
 
             /// <summary>Material 3 容器与控件的基础圆角（DIP）。</summary>
             [ConfigItem<int>("UiCornerRadius", 16, ConfigSource.Local)]
             public partial int CornerRadius { get; set; }
 
             /// <summary>Material 表面容器的不透明度（百分比）。</summary>
-            [ConfigItem<int>("UiSurfaceOpacity", 92, ConfigSource.Local)]
+            [ConfigItem<int>("UiSurfaceOpacity", 100, ConfigSource.Local)]
             public partial int SurfaceOpacity { get; set; }
 
             /// <summary>轻量阴影的强度（百分比，0 为关闭）。</summary>
@@ -359,6 +367,10 @@ public static partial class Config
             /// <summary>界面字体缩放（百分比）。</summary>
             [ConfigItem<int>("UiFontScale", 100, ConfigSource.Local)]
             public partial int FontScale { get; set; }
+
+            /// <summary>外观默认值迁移版本；用于区分旧版默认配色与用户主动选择。</summary>
+            [ConfigItem<int>("UiAppearanceDefaultsVersion", 0, ConfigSource.Local)]
+            public partial int AppearanceDefaultsVersion { get; set; }
         }
 
         /// <summary>
@@ -443,6 +455,18 @@ public static partial class Config
             /// 自定义 URL。
             /// </summary>
             [ConfigItem<string>("UiCustomNet", "", ConfigSource.Local)] public partial string CustomUrl { get; set; }
+
+            /// <summary>
+            /// 启动页首页美化（仪表盘）。默认关闭，只在主页来源为空白时生效。
+            /// </summary>
+            [ConfigItem<bool>("UiHomepageBeautifyEnabled", false, ConfigSource.Local)]
+            public partial bool BeautifyEnabled { get; set; }
+
+            /// <summary>
+            /// 启动页是否在启动区下方显示真实的常用实例（按启动次数排序）。默认隐藏以保持主页简洁，可随时开启。
+            /// </summary>
+            [ConfigItem<bool>("UiHomepageShowFrequentInstances", false, ConfigSource.Local)]
+            public partial bool ShowFrequentInstances { get; set; }
         }
 
         /// <summary>

@@ -1638,6 +1638,26 @@
     <sys:String x:Key="Launch.Home.Instance.InstallingCannotSetup">The current instance is being installed and cannot be configured!</sys:String>
     <sys:String x:Key="Launch.Home.Instance.Loading">Loading, please wait</sys:String>
     <sys:String x:Key="Launch.Home.Instance.NotFound">No instance available</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Named">{0}, {1}</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Night">It's late. Wrap up the day with a quiet adventure.</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Morning">A fresh day starts in a block world you love.</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Afternoon">Take a short break and drop back into your world.</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Evening">The day is done. Settle in and relax in a familiar world.</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Recent.Title">Jump back in</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Recent.Empty">No launchable instances yet. Create one to get started.</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Recent.Info">{0} · Launched {1} times</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Play">Launch this instance</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Worlds.Title">Recent worlds</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Worlds.Empty">No readable saves in this instance yet. Head in and create a new world.</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Calendar.Title">Calendar</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Calendar.NoRecord">No play activity today</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Calendar.Total">{0} launches in total</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Favorites.Title">Favourite instances</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Favorites.Empty">No favourite instances yet. Star an instance card to pin it here.</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Current.Title">Current instance</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Current.Empty">No instance selected</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Current.Empty.Hint">Pick one from the recent projects on the right to get started.</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Current.LaunchCount">Launched {0} times</sys:String>
     <sys:String x:Key="Launch.Home.InstanceSettings">Properties</sys:String>
     <sys:String x:Key="Launch.Home.SelectInstance">Selection</sys:String>
     <sys:String x:Key="Launch.Home.VersionList.Loading">Getting version list...</sys:String>
@@ -3336,7 +3356,7 @@
     <sys:String x:Key="Sidebar.Account.SignIn">Sign in to sync your player profile</sys:String>
     <sys:String x:Key="Sidebar.Account.Manage">Manage account and game version</sys:String>
     <sys:String x:Key="Sidebar.Items.Version">Game versions</sys:String>
-    <sys:String x:Key="Sidebar.Items.GameLink">PCL-CE multiplayer</sys:String>
+    <sys:String x:Key="Sidebar.Items.GameLink">Terracotta multiplayer</sys:String>
     <sys:String x:Key="Sidebar.Items.Download">Game downloads</sys:String>
     <sys:String x:Key="Sidebar.Items.Instances">Game instances</sys:String>
     <sys:String x:Key="Sidebar.Items.InstanceSettings">Instance settings</sys:String>
@@ -3350,9 +3370,9 @@
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Mode">Navigation layout</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Top">Classic top navigation</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Sidebar">Modern sidebar</sys:String>
-    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded">Expand sidebar by default</sys:String>
-    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded.Hint">Your last expanded or collapsed state is remembered</sys:String>
-    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarWidth">Sidebar width</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded">Expanded sidebar (with labels)</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded.Hint">On shows labels and can use 180–260px. Off is a 32–64px icon rail. Each mode remembers its own width; icons and text never scale with the window.</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarWidth">Expanded sidebar width</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Reset">Restore default layout</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Reset.Success">Default layout restored</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.Title">Interface effects</sys:String>
@@ -3367,10 +3387,13 @@
     <sys:String x:Key="Setup.Ui.Appearance.Effects.Animations">Enable interface animations</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.AnimationSpeed">Animation speed</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.AcrylicHint">Window opacity and acrylic effects are configured under Basic settings below. They fall back automatically where unsupported.</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.MintGreen">Mint green</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.MintGreen">Tundra green</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.Lavender">Lavender</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.Amber">Amber</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.Rose">Rose</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Amber">Warm sand</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Rose">Cherry blossom</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.GlacierBlue">Glacier blue</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.SilverGray">Silver grey</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">Slate Mist (default)</sys:String>
 
     <!-- Setup.Update -->
 
@@ -3872,4 +3895,45 @@
     <sys:String x:Key="Setup.Ui.Background.PauseVideo.ToolTip">If enabled, the background cannot be refreshed whilst the game is running</sys:String>
     <sys:String x:Key="Setup.Ui.Background.HardwareAcceleration">Use hardware-accelerated decoding for video backgrounds</sys:String>
     <sys:String x:Key="Setup.Ui.Background.HardwareAcceleration.ToolTip">Prefer FFmpeg hardware decoding to reduce CPU usage. Falls back to software decoding when unavailable. Hardware decoding may increase VRAM usage.</sys:String>
+
+    <!-- Launch dashboard, account & skin center, sidebar resize -->
+    <sys:String x:Key="Sidebar.Resize.Tip">Drag to resize · Double-click to reset</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">Default Slate Mist: light #DDDDDD / #ECECED, dark #1D2026 / #272C33 (sidebar / canvas)</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Beautify.Title">Homepage beautification (Beta)</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Beautify.Enable">Enable launch dashboard</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Beautify.Description">When enabled, a blank homepage shows the recent instances, worlds, favourites and calendar dashboard. Leave it off for a minimal launch page. Custom homepages are unaffected. Off by default.</sys:String>
+    <sys:String x:Key="Account.Center.Title">Skin selector</sys:String>
+    <sys:String x:Key="Account.Center.Subtitle">Preview and manage your Minecraft skins, capes and accounts</sys:String>
+    <sys:String x:Key="Account.Center.CreateSkin">Import skin</sys:String>
+    <sys:String x:Key="Account.Center.NoAccount">Not signed in</sys:String>
+    <sys:String x:Key="Account.Center.DragToRotate">Drag to rotate · Double-click to reset</sys:String>
+    <sys:String x:Key="Account.Center.ApplySkin">Apply this skin</sys:String>
+    <sys:String x:Key="Account.Center.ChangeSkin">Change skin…</sys:String>
+    <sys:String x:Key="Account.Center.ChangeCape">Change cape</sys:String>
+    <sys:String x:Key="Account.Center.SaveSkin">Save current</sys:String>
+    <sys:String x:Key="Account.Center.RefreshSkin">Refresh</sys:String>
+    <sys:String x:Key="Account.Center.Tab.Saved">Saved skins</sys:String>
+    <sys:String x:Key="Account.Center.Tab.Official">Official skins</sys:String>
+    <sys:String x:Key="Account.Center.Library.Hint">Click a card to preview it, or drag the character on the left to rotate it. Imported PNG files are saved to your local skin library; applying to a Microsoft account uses the official skin upload.</sys:String>
+    <sys:String x:Key="Account.Center.PlayingAs">Playing as:</sys:String>
+    <sys:String x:Key="Account.Center.Close">Close</sys:String>
+    <sys:String x:Key="Account.Center.AllAccounts">All accounts</sys:String>
+    <sys:String x:Key="Account.Center.Count">{0} accounts</sys:String>
+    <sys:String x:Key="Account.Center.NoAccount.Hint">Select or add an account</sys:String>
+    <sys:String x:Key="Account.Center.AddMicrosoft">Add Microsoft account</sys:String>
+    <sys:String x:Key="Account.Center.AddAuth">Add third-party account</sys:String>
+    <sys:String x:Key="Account.Center.AddOffline">Add offline account</sys:String>
+    <sys:String x:Key="Account.Center.EditAccount">Edit this account</sys:String>
+    <sys:String x:Key="Account.Center.RemoveAccount">Remove this account</sys:String>
+    <sys:String x:Key="Account.Center.CurrentSkin">Current skin</sys:String>
+    <sys:String x:Key="Account.Center.ApplyNeedsMicrosoft">Only Microsoft accounts can upload and apply skins.</sys:String>
+    <sys:String x:Key="Account.Center.Library.Add">Add skin</sys:String>
+    <sys:String x:Key="Account.Center.Library.AddHint">Click to import PNG</sys:String>
+    <sys:String x:Key="Account.Center.Library.Filter">Skin image (*.png)|*.png</sys:String>
+    <sys:String x:Key="Account.Center.Library.SelectTitle">Import a local skin</sys:String>
+    <sys:String x:Key="Account.Center.Library.Imported">Added to your local skin library</sys:String>
+    <sys:String x:Key="Launch.Home.Frequent.Title">Frequently used</sys:String>
+    <sys:String x:Key="Launch.Home.Frequent.ViewAll">View all</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Frequent.Enable">Show frequently used instances</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Frequent.Description">Optional: show other instances ranked by their actual launch count below the launch area. Hidden by default; when off the section takes no space and the launch area stays vertically centered.</sys:String>
 </ResourceDictionary>

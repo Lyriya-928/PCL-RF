@@ -145,8 +145,35 @@ public partial class MainWindow : Window
     private void OnSidebarToggleRequested()
     {
         if (!ConfigService.IsInitialized) return;
-        Config.Preference.Appearance.SidebarExpanded =
-            !Config.Preference.Appearance.SidebarExpanded;
+        var appearance = Config.Preference.Appearance;
+        if (appearance.SidebarExpanded)
+        {
+            // 两种模式各存各的宽度；切换时只改当前生效宽度，不把任何一方重置成默认值。
+            appearance.SidebarExpandedWidth = (int)Math.Clamp(
+                appearance.SidebarWidth,
+                SidebarLayoutMetrics.ExpandedMinWidth,
+                SidebarLayoutMetrics.ExpandedMaxWidth);
+            var collapsedWidth = (int)Math.Clamp(
+                appearance.SidebarCollapsedWidth,
+                SidebarLayoutMetrics.CollapsedMinWidth,
+                SidebarLayoutMetrics.CollapsedMaxWidth);
+            appearance.SidebarExpanded = false;
+            appearance.SidebarWidth = collapsedWidth;
+        }
+        else
+        {
+            appearance.SidebarCollapsedWidth = (int)Math.Clamp(
+                appearance.SidebarWidth,
+                SidebarLayoutMetrics.CollapsedMinWidth,
+                SidebarLayoutMetrics.CollapsedMaxWidth);
+            var expandedWidth = (int)Math.Clamp(
+                appearance.SidebarExpandedWidth,
+                SidebarLayoutMetrics.ExpandedMinWidth,
+                SidebarLayoutMetrics.ExpandedMaxWidth);
+            appearance.SidebarExpandedWidth = expandedWidth;
+            appearance.SidebarWidth = expandedWidth;
+            appearance.SidebarExpanded = true;
+        }
     }
 
     /// <summary>按持久化配置即时切换顶部导航 / 侧边栏外壳，并让窗口最小宽度随侧边栏实际宽度变化。</summary>
@@ -323,7 +350,8 @@ public partial class MainWindow : Window
 
     private WindowEdge? GetResizeEdge(Point point)
     {
-        const double band = 8d;
+        // 窗口外缘有 10 DIP 的阴影留白，把可拖动范围向内延伸到可见边框，避免只能抓住透明区域。
+        const double band = 12d;
         var width = Bounds.Width;
         var height = Bounds.Height;
         var left = point.X <= band;

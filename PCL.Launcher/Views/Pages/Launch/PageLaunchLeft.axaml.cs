@@ -2,11 +2,14 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Threading;
+using PCL.Core.App;
 using PCL.Core.App.Localization;
+using PCL.Core.Logging;
 using PCL.Core.Minecraft.Profile;
 using PCL.Core.UI.Theme;
 using PCL.Navigation;
 using PCL.UI.Controls;
+using PCL.UI.Controls.SvgIcon;
 using PCL.Views.Shell;
 using Rectangle = Avalonia.Controls.Shapes.Rectangle;
 using LaunchPageKind = PCL.PageLaunchLeftViewModel.LaunchPageKind;
@@ -21,6 +24,8 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
 {
     private readonly MyButton _btnLaunch;
     private readonly Grid _gridProgress;
+    private readonly MyImage _heroInstanceLogo;
+    private readonly SvgIcon _heroInstanceFallback;
     private readonly TextBlock _labVersion;
     private readonly MyLoading _loadLaunching;
     private readonly List<KeyValuePair<LaunchPageKind, Control>> _loginPages = [];
@@ -29,6 +34,8 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
     private readonly Grid _panLaunching;
     private readonly Grid _panLaunchingHint;
     private readonly Grid _panLaunchingInfo;
+    private readonly StackPanel _panFrequent;
+    private readonly StackPanel _panFrequentInstances;
     private readonly Grid _panLogin;
     private readonly Rectangle _progressFinished;
     private double _actualUsedHeight = double.NaN;
@@ -53,12 +60,18 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
         _panLaunchingHint = this.FindControl<Grid>("PanLaunchingHint")!;
         _btnLaunch = this.FindControl<MyButton>("BtnLaunch")!;
         _labVersion = this.FindControl<TextBlock>("LabVersion")!;
+        _heroInstanceLogo = this.FindControl<MyImage>("HeroInstanceLogo")!;
+        _heroInstanceFallback = this.FindControl<SvgIcon>("HeroInstanceFallback")!;
+        _panFrequent = this.FindControl<StackPanel>("PanFrequent")!;
+        _panFrequentInstances = this.FindControl<StackPanel>("PanFrequentInstances")!;
         _gridProgress = this.FindControl<Grid>("GridLaunchProgress")!;
         _loadLaunching = this.FindControl<MyLoading>("LoadLaunching")!;
         _loadLaunching.Text = string.Empty;
         _loadLaunching.UseDefaultText = false;
 
         _progressFinished = this.FindControl<Rectangle>("ProgressFinished")!;
+        // 主页采用 10–14px 的克制圆角，不再把主按钮画成全胶囊。
+        _btnLaunch.PanFore.CornerRadius = new CornerRadius(12d);
         RefreshProgressGradient();
         ActualThemeVariantChanged += (_, _) => RefreshProgressGradient();
         ThemeService.ColorModeChanged += (_, _) => RefreshProgressGradient();
@@ -79,6 +92,9 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
 
         ExtraButtonsPanel.AprilGiveupResetAction = ResetAprilState;
         FileDragHandler.AuthlibServerDropped += OnAuthlibServerDropped;
+        LauncherState.InstanceSelectionChanged += OnInstanceSelectionChanged;
+        InstanceList.mcInstanceListLoader.LoadingStateChanged += OnInstanceListStateChanged;
+        LocalizationService.LanguageChanged += OnLanguageChangedForLaunchHome;
 
         Loaded += (_, _) =>
         {
@@ -89,6 +105,7 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
             ResetAprilState();
             RefreshButtonsUI();
             RefreshProgressGradient();
+            RefreshHomePresentation();
         };
     }
 
@@ -102,6 +119,7 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
     {
         InitializePage();
         RefreshButtonsUI();
+        RefreshHomePresentation();
     }
 
     public override void OnNavigatedFrom()
@@ -132,6 +150,143 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
         ViewModel.RefreshButtonState();
     }
 
+    private void OnInstanceSelectionChanged(McInstance? instance)
+    {
+        PostHomePresentationRefresh();
+    }
+
+    private void OnInstanceListStateChanged(LoadingState newState, LoadingState oldState)
+    {
+        PostHomePresentationRefresh();
+    }
+
+    private void OnLanguageChangedForLaunchHome()
+    {
+        PostHomePresentationRefresh();
+    }
+
+    private void PostHomePresentationRefresh()
+    {
+        if (Dispatcher.UIThread.CheckAccess())
+        {
+            ViewModel.RefreshButtonState();
+            RefreshHomePresentation();
+        }
+        else
+        {
+            Dispatcher.UIThread.Post(PostHomePresentationRefresh);
+        }
+    }
+
+    /// <summary>更新当前实例图标和轻量的常用实例列表；后者只读取已有的真实启动次数。</summary>
+    public void RefreshHomePresentation()
+    {
+        var selected = InstanceList.McMcInstanceSelected;
+        var logo = selected is null ? null : ResolveInstanceLogo(selected);
+        _heroInstanceLogo.Source = logo;
+        _heroInstanceLogo.IsVisible = !string.IsNullOrWhiteSpace(logo);
+        _heroInstanceFallback.IsVisible = string.IsNullOrWhiteSpace(logo);
+
+        _panFrequentInstances.Children.Clear();
+        if (!Config.Preference.Homepage.ShowFrequentInstances)
+        {
+            _panFrequent.IsVisible = false;
+            UpdateHomeVerticalPlacement(false);
+            return;
+        }
+        var frequent = InstanceList.Instances
+            .Where(instance => instance.state != McInstanceState.Error
+                               && !ReferenceEquals(instance, selected))
+            .Select(instance => (Instance: instance, Count: PageLaunchLeftViewModel.GetInstanceLaunchCount(instance)))
+            .Where(pair => pair.Count > 0)
+            .OrderByDescending(pair => pair.Count)
+            .ThenBy(pair => pair.Instance.Name, StringComparer.OrdinalIgnoreCase)
+            .Take(2)
+            .ToList();
+        _panFrequent.IsVisible = frequent.Count > 0;
+        UpdateHomeVerticalPlacement(frequent.Count > 0);
+        foreach (var (instance, count) in frequent)
+            _panFrequentInstances.Children.Add(CreateFrequentInstanceItem(instance, count));
+    }
+
+    /// <summary>
+    /// 常用实例隐藏时不保留任何占位或偏置，让启动主视觉回到整页垂直中心；
+    /// 显示常用实例时才使用上方最多 64px 的紧凑起始留白。
+    /// </summary>
+    private void UpdateHomeVerticalPlacement(bool showFrequent)
+    {
+        var rows = _panInput.RowDefinitions;
+        if (rows.Count < 4) return;
+        rows[0].Height = new GridLength(1d, GridUnitType.Star);
+        rows[0].MaxHeight = showFrequent ? 64d : double.PositiveInfinity;
+        rows[3].Height = new GridLength(showFrequent ? 3d : 1d, GridUnitType.Star);
+    }
+
+    private string? ResolveInstanceLogo(McInstance instance)
+    {
+        try
+        {
+            var logo = instance.Logo;
+            if (logo.EndsWith(Path.Combine("PCL", "Logo.png")))
+                logo = Path.Combine(instance.PathInstance, "PCL", "Logo.png");
+            return string.IsNullOrWhiteSpace(logo) ? null : logo;
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Debug(ex, "Launch", $"读取实例图标失败：{instance.Name}");
+            return null;
+        }
+    }
+
+    private MyListItem CreateFrequentInstanceItem(McInstance instance, int launchCount)
+    {
+        try
+        {
+            if (!instance.IsLoaded)
+                instance.Load();
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Debug(ex, "Launch", $"加载常用实例信息失败：{instance.Name}");
+        }
+
+        var item = new MyListItem
+        {
+            Title = instance.Name,
+            Info = Lang.Text(
+                "Launch.Dashboard.Recent.Info",
+                instance.GetDefaultDescription().Replace(", ", " · "),
+                launchCount),
+            Type = MyListItem.CheckType.Clickable,
+            Margin = new Thickness(0d, 1d),
+            PaddingLeft = 6,
+            MinPaddingRight = 6
+        };
+        var logo = ResolveInstanceLogo(instance);
+        if (!string.IsNullOrWhiteSpace(logo))
+            item.Logo = logo;
+        else
+            item.SvgIcon = "lucide/package";
+        item.Click += (_, _) => SelectFrequentInstance(instance);
+        return item;
+    }
+
+    private void SelectFrequentInstance(McInstance instance)
+    {
+        if (GameLaunch.mcLaunchLoader.State == LoadState.Loading)
+            return;
+        try
+        {
+            InstanceList.McMcInstanceSelected = instance;
+            States.Game.SelectedInstance = instance.Name;
+            RefreshButtonsUI();
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Debug(ex, "Launch", $"切换常用实例失败：{instance.Name}");
+        }
+    }
+
     /// <summary>打开已有的档案选择列表，保留当前档案，便于侧边栏头像直接进入账户切换。</summary>
     public void ShowAccountManager()
     {
@@ -160,8 +315,8 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
 
     private void RefreshProgressGradient()
     {
-        var start = ResolveColor("ColorObject4", Color.FromArgb(0xFF, 0x0, 0x0, 0x0));
-        var end = ResolveColor("ColorObject3", Color.FromArgb(0xFF, 0x0, 0x0, 0x0));
+        var start = ResolveColor("MaterialColorPrimary", ResolveColor("ColorObject4", Color.FromArgb(0xFF, 0x0, 0x0, 0x0)));
+        var end = ResolveColor("MaterialColorPrimaryHover", ResolveColor("ColorObject3", Color.FromArgb(0xFF, 0x0, 0x0, 0x0)));
         var brush = new LinearGradientBrush
         {
             StartPoint = new RelativePoint(0d, 0d, RelativeUnit.Relative),

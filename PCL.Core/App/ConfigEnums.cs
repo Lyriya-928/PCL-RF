@@ -40,17 +40,26 @@ public enum ColorTheme
     HmclBlue = 3,
     Custom = 4,
 
-    /// <summary>低饱和度的薄荷绿 Material You 预设。</summary>
+    /// <summary>低饱和度的苔原绿 Material You 预设。</summary>
     MintGreen = 5,
 
     /// <summary>柔和蓝紫色的 Material You 预设。</summary>
     Lavender = 6,
 
-    /// <summary>暖色琥珀 Material You 预设。</summary>
+    /// <summary>暖砂色 Material You 预设。</summary>
     Amber = 7,
 
-    /// <summary>低饱和度玫瑰 Material You 预设。</summary>
-    Rose = 8
+    /// <summary>樱雾粉 Material You 预设。</summary>
+    Rose = 8,
+
+    /// <summary>低饱和度的冰川蓝 Material You 预设。</summary>
+    GlacierBlue = 9,
+
+    /// <summary>低饱和度的银灰 Material You 预设。</summary>
+    SilverGray = 10,
+
+    /// <summary>Windows 风格的中性黑白配色。</summary>
+    Windows = 11
 }
 
 /// <summary>主界面导航布局。</summary>

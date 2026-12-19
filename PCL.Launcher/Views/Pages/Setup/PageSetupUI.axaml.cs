@@ -16,6 +16,7 @@ using PCL.Core.UI;
 using PCL.Core.UI.Background;
 using PCL.Core.UI.Hints;
 using PCL.Core.UI.Theme;
+using PCL.Core.UI.Theming;
 using PCL.Core.Utils.Validate;
 using PCL.Navigation;
 using PCL.UI.Controls;
@@ -34,14 +35,17 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
 {
     private static readonly (string Tag, string Key)[] ThemeColorKeys =
     [
-        (nameof(ColorTheme.SkyBlue), "Setup.Ui.Theme.Color.SkyBlue"),
-        (nameof(ColorTheme.CatBlue), "Setup.Ui.Theme.Color.CatBlue"),
-        (nameof(ColorTheme.DeathBlue), "Setup.Ui.Theme.Color.CrashBlue"),
-        (nameof(ColorTheme.HmclBlue), "Setup.Ui.Theme.Color.Hmcl"),
+        (nameof(ColorTheme.GlacierBlue), "Setup.Ui.Theme.Color.GlacierBlue"),
+        (nameof(ColorTheme.Rose), "Setup.Ui.Theme.Color.Rose"),
         (nameof(ColorTheme.MintGreen), "Setup.Ui.Theme.Color.MintGreen"),
         (nameof(ColorTheme.Lavender), "Setup.Ui.Theme.Color.Lavender"),
         (nameof(ColorTheme.Amber), "Setup.Ui.Theme.Color.Amber"),
-        (nameof(ColorTheme.Rose), "Setup.Ui.Theme.Color.Rose")
+        (nameof(ColorTheme.SilverGray), "Setup.Ui.Theme.Color.SilverGray"),
+        (nameof(ColorTheme.Windows), "Setup.Ui.Theme.Color.Windows"),
+        (nameof(ColorTheme.SkyBlue), "Setup.Ui.Theme.Color.SkyBlue"),
+        (nameof(ColorTheme.CatBlue), "Setup.Ui.Theme.Color.CatBlue"),
+        (nameof(ColorTheme.DeathBlue), "Setup.Ui.Theme.Color.CrashBlue"),
+        (nameof(ColorTheme.HmclBlue), "Setup.Ui.Theme.Color.Hmcl")
     ];
 
     private readonly BackgroundFfmpegSettings _FfmpegSettings;
@@ -89,8 +93,6 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         SliderAppearanceSurfaceOpacity.getHintText =
             new Func<object, object>(PageSetupUIViewModel.FormatPercentHint);
         SliderAppearanceShadowStrength.getHintText =
-            new Func<object, object>(PageSetupUIViewModel.FormatPercentHint);
-        SliderAppearanceFontScale.getHintText =
             new Func<object, object>(PageSetupUIViewModel.FormatPercentHint);
         SliderAppearanceAnimationSpeed.getHintText =
             new Func<object, object>(PageSetupUIViewModel.FormatPercentHint);
@@ -155,6 +157,16 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
             Config.Preference.LockWindowSize = CheckLockWindowSize.Checked == true);
         CheckShowLaunchingHint.Change += (_, _) => WriteIfReady(() =>
             Config.Preference.ShowLaunchingHint = CheckShowLaunchingHint.Checked == true);
+        CheckHomepageBeautify.Change += (_, _) => WriteIfReady(() =>
+        {
+            Config.Preference.Homepage.BeautifyEnabled = CheckHomepageBeautify.Checked == true;
+            PageLaunchRight.Current?.RefreshBeautification();
+        });
+        CheckShowFrequentInstances.Change += (_, _) => WriteIfReady(() =>
+        {
+            Config.Preference.Homepage.ShowFrequentInstances = CheckShowFrequentInstances.Checked == true;
+            PageLaunchLeft.Current?.RefreshHomePresentation();
+        });
         CheckBackgroundColorful.Change += (_, _) => WriteIfReady(() =>
             Config.Preference.Background.BackgroundColorful =
                 CheckBackgroundColorful.Checked == true);
@@ -364,6 +376,8 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
                 .SetChecked(true, false);
             CheckLockWindowSize.Checked = Config.Preference.LockWindowSize;
             CheckShowLaunchingHint.Checked = Config.Preference.ShowLaunchingHint;
+            CheckHomepageBeautify.Checked = Config.Preference.Homepage.BeautifyEnabled;
+            CheckShowFrequentInstances.Checked = Config.Preference.Homepage.ShowFrequentInstances;
 
             CheckBlur.Checked = Config.Preference.Blur.IsEnabled;
             PanBlurValue.IsVisible = Config.Preference.Blur.IsEnabled;
@@ -442,8 +456,12 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
             combo.Items.Clear();
             foreach (var option in available)
             {
-                var item = new MyComboBoxItem();
-                item.SetLocalizedValue(ContentControl.ContentProperty, option.Key);
+                var item = new MyComboBoxItem
+                {
+                    Content = BuildThemeColorOption(
+                        option.Key,
+                        Enum.Parse<ColorTheme>(option.Tag))
+                };
                 combo.Items.Add(item);
             }
 
@@ -456,6 +474,34 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
                 combo.Items.Add(item);
             }
         }
+    }
+
+    private static Control BuildThemeColorOption(string key, ColorTheme theme)
+    {
+        var palette = ThemePaletteBuilder.Build(ThemeService.IsDarkMode, theme).Ladder;
+        var swatch = new Border
+        {
+            Width = 16d,
+            Height = 16d,
+            CornerRadius = new CornerRadius(8d),
+            Background = palette[2],
+            BorderBrush = palette[0],
+            BorderThickness = new Thickness(1d),
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        var label = new TextBlock
+        {
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        label.SetLocalizedValue(TextBlock.TextProperty, key);
+        var content = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = 8d
+        };
+        content.Children.Add(swatch);
+        content.Children.Add(label);
+        return content;
     }
 
     #endregion

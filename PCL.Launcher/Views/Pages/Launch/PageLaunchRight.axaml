@@ -1,14 +1,173 @@
 <ui:MyPageRight xmlns="https://github.com/avaloniaui"
                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                 xmlns:ui="using:PCL.UI.Controls"
+                xmlns:svg="using:PCL.UI.Controls.SvgIcon"
                 xmlns:loc="using:PCL.Core.UI"
                 x:Class="PCL.Views.Pages.Launch.PageLaunchRight">
-    <ui:MyScrollViewer x:Name="PanBack"
-                       VerticalScrollBarVisibility="Auto"
-                       HorizontalScrollBarVisibility="Disabled">
+    <ui:MyPageRight.Styles>
+        <Style Selector="Border.dashboard-calendar-today">
+            <Setter Property="BorderBrush"
+                    Value="{DynamicResource MaterialBrushPrimary}" />
+            <Setter Property="BorderThickness"
+                    Value="1.5" />
+        </Style>
+        <Style Selector="Border.dashboard-calendar-today TextBlock">
+            <Setter Property="Foreground"
+                    Value="{DynamicResource MaterialBrushPrimary}" />
+            <Setter Property="FontWeight"
+                    Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.dashboard-empty">
+            <Setter Property="FontSize"
+                    Value="{DynamicResource MaterialFontSizeLabel}" />
+            <Setter Property="Foreground"
+                    Value="{DynamicResource MaterialBrushOnSurfaceVariant}" />
+            <Setter Property="TextAlignment"
+                    Value="Center" />
+            <Setter Property="TextWrapping"
+                    Value="Wrap" />
+        </Style>
+        <Style Selector="TextBlock.dashboard-weekday">
+            <Setter Property="FontSize"
+                    Value="11" />
+            <Setter Property="Foreground"
+                    Value="{DynamicResource MaterialBrushOnSurfaceVariant}" />
+            <Setter Property="HorizontalAlignment"
+                    Value="Center" />
+            <Setter Property="VerticalAlignment"
+                    Value="Center" />
+        </Style>
+    </ui:MyPageRight.Styles>
+    <Grid x:Name="LaunchHomeRoot"
+          RowDefinitions="*,Auto">
+        <!-- 模式 B：启动页只保留一个主页面，原左栏控件作为主视觉嵌入这里。 -->
+        <ContentControl x:Name="HeroHost"
+                        Grid.Row="0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch" />
+
+        <!-- 可选扩展内容：仅在用户主动启用「主页美化（Beta）」或配置了自定义主页时显示。 -->
+        <ui:MyScrollViewer x:Name="PanBack"
+                           Grid.Row="1"
+                           IsVisible="False"
+                           VerticalScrollBarVisibility="Auto"
+                           HorizontalScrollBarVisibility="Disabled">
         <StackPanel x:Name="PanMain"
-                    Margin="25,25,25,10"
+                    Margin="22,18,22,10"
                     Grid.IsSharedSizeScope="True">
+            <!-- 仅在设置中启用「主页美化（Beta）」且主页为空白时显示启动仪表盘。 -->
+            <StackPanel x:Name="PanDashboard"
+                        IsVisible="False"
+                        Spacing="12">
+                <StackPanel Margin="4,2,4,2"
+                            Spacing="2">
+                    <TextBlock x:Name="LabDashboardDate"
+                               FontSize="{DynamicResource MaterialFontSizeLabel}"
+                               Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}" />
+                    <TextBlock x:Name="LabDashboardGreeting"
+                               FontSize="23"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource MaterialBrushOnSurface}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Grid ColumnDefinitions="1.1*,0.9*"
+                      ColumnSpacing="12">
+                    <StackPanel Grid.Column="0"
+                                Spacing="12">
+                        <ui:MyCard x:Name="CardRecentInstances"
+                                   Title="{loc:Loc Launch.Dashboard.Recent.Title}">
+                            <StackPanel Margin="12,36,12,10"
+                                        Spacing="2">
+                                <StackPanel x:Name="PanRecentInstances" />
+                                <StackPanel x:Name="PanRecentEmpty"
+                                            IsVisible="False"
+                                            Margin="8,12,8,8"
+                                            Spacing="7">
+                                    <svg:SvgIcon Width="24"
+                                                 Height="24"
+                                                 HorizontalAlignment="Center"
+                                                 Icon="lucide/package"
+                                                 IconBrush="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                                 StrokeThickness="1.6" />
+                                    <TextBlock Classes="dashboard-empty"
+                                               Text="{loc:Loc Launch.Dashboard.Recent.Empty}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </ui:MyCard>
+                        <ui:MyCard x:Name="CardDashboardWorlds"
+                                   Title="{loc:Loc Launch.Dashboard.Worlds.Title}">
+                            <StackPanel Margin="12,36,12,10"
+                                        Spacing="2">
+                                <StackPanel x:Name="PanWorlds" />
+                                <StackPanel x:Name="PanWorldsEmpty"
+                                            IsVisible="False"
+                                            Margin="8,12,8,8"
+                                            Spacing="7">
+                                    <svg:SvgIcon Width="24"
+                                                 Height="24"
+                                                 HorizontalAlignment="Center"
+                                                 Icon="lucide/globe"
+                                                 IconBrush="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                                 StrokeThickness="1.6" />
+                                    <TextBlock Classes="dashboard-empty"
+                                               Text="{loc:Loc Launch.Dashboard.Worlds.Empty}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </ui:MyCard>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Spacing="12">
+                        <ui:MyCard x:Name="CardCalendar"
+                                   Title="{loc:Loc Launch.Dashboard.Calendar.Title}">
+                            <StackPanel Margin="12,36,12,12"
+                                        Spacing="8">
+                                <TextBlock x:Name="LabCalendarMonth"
+                                           HorizontalAlignment="Center"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource MaterialBrushOnSurface}" />
+                                <Grid x:Name="GridCalendar"
+                                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                                      ColumnDefinitions="*,*,*,*,*,*,*"
+                                      RowSpacing="4"
+                                      ColumnSpacing="1" />
+                                <Border Height="1"
+                                        Margin="1,2"
+                                        Background="{DynamicResource MaterialBrushOutlineVariant}" />
+                                <TextBlock x:Name="LabCalendarToday"
+                                           FontSize="{DynamicResource MaterialFontSizeLabel}"
+                                           Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                           TextWrapping="Wrap" />
+                                <TextBlock x:Name="LabCalendarStats"
+                                           FontSize="{DynamicResource MaterialFontSizeLabel}"
+                                           Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}" />
+                            </StackPanel>
+                        </ui:MyCard>
+                        <ui:MyCard x:Name="CardDashboardFavorites"
+                                   Title="{loc:Loc Launch.Dashboard.Favorites.Title}">
+                            <StackPanel Margin="12,36,12,10"
+                                        Spacing="2">
+                                <StackPanel x:Name="PanFavoriteInstances" />
+                                <StackPanel x:Name="PanFavoritesEmpty"
+                                            IsVisible="False"
+                                            Margin="8,12,8,8"
+                                            Spacing="7">
+                                    <svg:SvgIcon Width="24"
+                                                 Height="24"
+                                                 HorizontalAlignment="Center"
+                                                 Icon="lucide/heart"
+                                                 IconBrush="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                                 StrokeThickness="1.6" />
+                                    <TextBlock Classes="dashboard-empty"
+                                               Text="{loc:Loc Launch.Dashboard.Favorites.Empty}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </ui:MyCard>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+
             <StackPanel x:Name="PanCustom" />
 
             <ui:MyCard x:Name="PanHint"
@@ -43,5 +202,6 @@
                            TextWrapping="Wrap" />
             </ui:MyCard>
         </StackPanel>
-    </ui:MyScrollViewer>
+        </ui:MyScrollViewer>
+    </Grid>
 </ui:MyPageRight>

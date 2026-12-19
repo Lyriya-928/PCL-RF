@@ -1,0 +1,371 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:PCL.UI.Controls"
+             xmlns:svg="using:PCL.UI.Controls.SvgIcon"
+             xmlns:loc="using:PCL.Core.UI"
+             xmlns:shell="using:PCL.Views.Shell"
+             x:Class="PCL.Views.Shell.AccountMenu"
+             Background="{DynamicResource MaterialBrushSurface}"
+             Focusable="True"
+             IsVisible="False">
+    <UserControl.Styles>
+        <Style Selector="Button.account-tab">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="15,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="17" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.account-tab TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource MaterialBrushOnSurfaceVariant}" />
+        </Style>
+        <Style Selector="Button.account-tab:pointerover">
+            <Setter Property="Background" Value="{DynamicResource MaterialBrushSurfaceContainerHigh}" />
+        </Style>
+        <Style Selector="Button.account-tab.selected">
+            <Setter Property="Background" Value="{DynamicResource MaterialBrushSecondaryContainer}" />
+        </Style>
+        <Style Selector="Button.account-tab.selected TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MaterialBrushOnSecondaryContainer}" />
+        </Style>
+        <Style Selector="Button.skin-card">
+            <Setter Property="Width" Value="112" />
+            <Setter Property="Height" Value="146" />
+            <Setter Property="Margin" Value="0,0,10,10" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="{DynamicResource MaterialCornerControl}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Border.skin-card-frame">
+            <Setter Property="Width" Value="112" />
+            <Setter Property="Height" Value="146" />
+            <Setter Property="Background" Value="{DynamicResource MaterialBrushSurfaceContainerLow}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MaterialBrushOutlineVariant}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource MaterialCornerControl}" />
+        </Style>
+        <Style Selector="Button.skin-card:pointerover Border.skin-card-frame">
+            <Setter Property="Background" Value="{DynamicResource MaterialBrushSurfaceContainerHigh}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MaterialBrushOutline}" />
+        </Style>
+        <Style Selector="Button.skin-card.selected Border.skin-card-frame">
+            <Setter Property="BorderBrush" Value="{DynamicResource MaterialBrushPrimary}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="Background" Value="{DynamicResource MaterialBrushSurfaceContainerHigh}" />
+        </Style>
+        <Style Selector="Button.account-row">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="7,5" />
+            <Setter Property="CornerRadius" Value="{DynamicResource MaterialCornerControl}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.account-row:pointerover">
+            <Setter Property="Background" Value="{DynamicResource MaterialBrushSurfaceContainerHigh}" />
+        </Style>
+        <Style Selector="Button.account-row:disabled">
+            <Setter Property="Opacity" Value="0.48" />
+        </Style>
+        <Style Selector="Border.account-list-row.selected">
+            <Setter Property="Background" Value="{DynamicResource MaterialBrushSecondaryContainer}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MaterialBrushOutlineVariant}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid ColumnDefinitions="*,320">
+        <!-- 左侧主区域：预览、皮肤库与登录流程 -->
+        <Grid Grid.Column="0"
+              RowDefinitions="Auto,*">
+            <Grid Margin="28,21,26,12"
+                  ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="3">
+                    <TextBlock FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource MaterialBrushOnSurface}"
+                               Text="{loc:Loc Account.Center.Title}" />
+                    <TextBlock FontSize="12"
+                               Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                               Text="{loc:Loc Account.Center.Subtitle}" />
+                </StackPanel>
+                <ui:MyButton x:Name="BtnCreateSkin"
+                             Grid.Column="1"
+                             Height="36"
+                             Padding="16,0"
+                             VerticalAlignment="Center"
+                             Text="{loc:Loc Account.Center.CreateSkin}" />
+            </Grid>
+
+            <Grid Grid.Row="1"
+                  Margin="24,4,18,14"
+                  ColumnDefinitions="330,*">
+                <!-- 可拖动旋转的全身 3D 皮肤预览 -->
+                <Grid Grid.Column="0"
+                      Margin="0,2,8,0"
+                      RowDefinitions="Auto,*,Auto">
+                    <Border HorizontalAlignment="Center"
+                            Padding="16,5"
+                            Background="{DynamicResource MaterialBrushSurfaceContainerHigh}"
+                            CornerRadius="15">
+                        <TextBlock x:Name="LabPreviewName"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource MaterialBrushOnSurface}"
+                                   Text="{loc:Loc Account.Center.NoAccount}" />
+                    </Border>
+                    <shell:SkinPreview3D x:Name="SkinPreview"
+                                          Grid.Row="1"
+                                          MinHeight="235"
+                                          Margin="0,2,0,0"
+                                          InitialYaw="0.38" />
+                    <StackPanel Grid.Row="2"
+                                Spacing="9">
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    Spacing="6">
+                            <svg:SvgIcon Width="14"
+                                         Height="14"
+                                         VerticalAlignment="Center"
+                                         Icon="lucide/rotate-ccw"
+                                         IconBrush="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                         StrokeThickness="1.8" />
+                            <TextBlock FontSize="12"
+                                       Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                       Text="{loc:Loc Account.Center.DragToRotate}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    Spacing="8">
+                            <ui:MyButton x:Name="BtnApplySkin"
+                                         Height="38"
+                                         MinWidth="126"
+                                         Padding="18,0"
+                                         ColorType="Highlight"
+                                         Text="{loc:Loc Account.Center.ApplySkin}" />
+                            <ui:MyButton x:Name="BtnChangeSkin"
+                                         Height="38"
+                                         MinWidth="120"
+                                         Padding="16,0"
+                                         Text="{loc:Loc Account.Center.ChangeSkin}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    Spacing="6">
+                            <ui:MyButton x:Name="BtnChangeCape"
+                                         Height="31"
+                                         Padding="12,0"
+                                         Text="{loc:Loc Account.Center.ChangeCape}" />
+                            <ui:MyButton x:Name="BtnSaveSkin"
+                                         Height="31"
+                                         Padding="12,0"
+                                         Text="{loc:Loc Account.Center.SaveSkin}" />
+                            <ui:MyButton x:Name="BtnRefreshSkin"
+                                         Height="31"
+                                         Padding="12,0"
+                                         Text="{loc:Loc Account.Center.RefreshSkin}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <!-- 我的皮肤 / 官方皮肤 -->
+                <Grid Grid.Column="1"
+                      Margin="8,0,0,0"
+                      RowDefinitions="Auto,*">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="4">
+                        <Button x:Name="BtnTabSaved"
+                                Classes="account-tab selected">
+                            <TextBlock Text="{loc:Loc Account.Center.Tab.Saved}" />
+                        </Button>
+                        <Button x:Name="BtnTabOfficial"
+                                Classes="account-tab">
+                            <TextBlock Text="{loc:Loc Account.Center.Tab.Official}" />
+                        </Button>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1"
+                                  Margin="0,12,0,0"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="3,0,0,4">
+                            <TextBlock x:Name="LabLibraryHint"
+                                       Margin="0,0,0,12"
+                                       MaxWidth="470"
+                                       HorizontalAlignment="Left"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                       TextWrapping="Wrap"
+                                       Text="{loc:Loc Account.Center.Library.Hint}" />
+                            <WrapPanel x:Name="PanSkins" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+
+            <!-- 添加/切换账户时在左侧复用现有的原生登录和创建档案页面 -->
+            <Panel x:Name="PanLoginHost"
+                   Grid.RowSpan="2"
+                   IsVisible="False"
+                   Background="{DynamicResource MaterialBrushSurface}">
+                <StackPanel Width="380"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="14">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="10">
+                        <ui:MyIconButton x:Name="BtnLoginBack"
+                                         Width="30"
+                                         Height="30"
+                                         SvgIcon="lucide/arrow-left"
+                                         ToolTip.Tip="{loc:Loc Launch.Account.Auth.Back}" />
+                        <TextBlock x:Name="LabLoginTitle"
+                                   VerticalAlignment="Center"
+                                   FontSize="22"
+                                   FontWeight="Bold" />
+                    </StackPanel>
+                    <Border Padding="26,24"
+                            Background="{DynamicResource MaterialBrushSurfaceContainer}"
+                            BorderBrush="{DynamicResource MaterialBrushOutlineVariant}"
+                            BorderThickness="1"
+                            CornerRadius="{DynamicResource MaterialCornerDialog}">
+                        <Panel x:Name="PanLoginPage"
+                               MinHeight="250" />
+                    </Border>
+                </StackPanel>
+            </Panel>
+        </Grid>
+
+        <!-- 右侧原生账户管理：复用 ProfileService、登录页、档案修改/删除与头像缓存 -->
+        <Border Grid.Column="1"
+                Background="{DynamicResource MaterialBrushSidebar}"
+                BorderBrush="{DynamicResource MaterialBrushOutlineVariant}"
+                BorderThickness="1,0,0,0">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <Grid Margin="20,21,14,12"
+                      ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="3">
+                        <TextBlock FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                   Text="{loc:Loc Account.Center.PlayingAs}" />
+                        <TextBlock x:Name="LabAccountCount"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}" />
+                    </StackPanel>
+                    <ui:MyIconButton x:Name="BtnCloseAccount"
+                                     Grid.Column="1"
+                                     Width="32"
+                                     Height="32"
+                                     VerticalAlignment="Top"
+                                     SvgIcon="lucide/x"
+                                     ToolTip.Tip="{loc:Loc Account.Center.Close}" />
+                </Grid>
+
+                <ScrollViewer Grid.Row="1"
+                              Padding="16,2,16,8"
+                              HorizontalScrollBarVisibility="Disabled"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="10">
+                        <!-- 当前选中的档案，外观参考 Modrinth 的 Minecraft 账户卡片 -->
+                        <Border Padding="12"
+                                Background="{DynamicResource MaterialBrushSurfaceContainer}"
+                                BorderBrush="{DynamicResource MaterialBrushOutlineVariant}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource MaterialCornerControl}">
+                            <Grid ColumnDefinitions="40,*,Auto"
+                                  ColumnSpacing="10">
+                                <Border Width="36"
+                                        Height="36"
+                                        VerticalAlignment="Center"
+                                        ClipToBounds="True"
+                                        CornerRadius="6">
+                                    <Grid>
+                                        <svg:SvgIcon x:Name="IconSelectedFallback"
+                                                     Width="21"
+                                                     Height="21"
+                                                     HorizontalAlignment="Center"
+                                                     VerticalAlignment="Center"
+                                                     Icon="lucide/user-round"
+                                                     IconBrush="{DynamicResource MaterialBrushOnSurfaceVariant}" />
+                                        <Image x:Name="ImgSelectedAvatar"
+                                               Width="36"
+                                               Height="36"
+                                               Stretch="Uniform"
+                                               RenderOptions.BitmapInterpolationMode="None"
+                                               IsVisible="False" />
+                                    </Grid>
+                                </Border>
+                                <StackPanel Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            Spacing="1">
+                                    <TextBlock x:Name="LabSelectedName"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource MaterialBrushOnSurface}"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock x:Name="LabSelectedType"
+                                               FontSize="11"
+                                               Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <svg:SvgIcon Grid.Column="2"
+                                             Width="16"
+                                             Height="16"
+                                             VerticalAlignment="Center"
+                                             Icon="lucide/arrow-up-down"
+                                             IconBrush="{DynamicResource MaterialBrushOnSurfaceVariant}" />
+                            </Grid>
+                        </Border>
+
+                        <Border Height="1"
+                                Margin="2,2"
+                                Background="{DynamicResource MaterialBrushOutlineVariant}" />
+                        <TextBlock Margin="4,0,0,0"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                   Text="{loc:Loc Account.Center.AllAccounts}" />
+                        <StackPanel x:Name="PanAccounts"
+                                    Spacing="2" />
+                        <StackPanel x:Name="PanNoAccounts"
+                                    IsVisible="False"
+                                    Margin="4,12,4,4"
+                                    Spacing="6">
+                            <TextBlock HorizontalAlignment="Center"
+                                       Text="{loc:Loc Account.Center.NoAccount}" />
+                            <TextBlock HorizontalAlignment="Center"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource MaterialBrushOnSurfaceVariant}"
+                                       Text="{loc:Loc Account.Center.NoAccount.Hint}" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <StackPanel Grid.Row="2"
+                            Margin="16,8,16,18"
+                            Spacing="8">
+                    <ui:MyButton x:Name="BtnAddMicrosoft"
+                                 Height="38"
+                                 Padding="12,0"
+                                 Text="{loc:Loc Account.Center.AddMicrosoft}" />
+                    <ui:MyButton x:Name="BtnAddAuth"
+                                 Height="38"
+                                 Padding="12,0"
+                                 Text="{loc:Loc Account.Center.AddAuth}" />
+                    <ui:MyButton x:Name="BtnAddOffline"
+                                 Height="38"
+                                 Padding="12,0"
+                                 Text="{loc:Loc Account.Center.AddOffline}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

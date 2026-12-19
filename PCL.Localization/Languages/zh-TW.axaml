@@ -1638,6 +1638,26 @@
     <sys:String x:Key="Launch.Home.Instance.InstallingCannotSetup">目前實例正在安裝，暫無法進行實例設定！</sys:String>
     <sys:String x:Key="Launch.Home.Instance.Loading">正在載入中，請稍候</sys:String>
     <sys:String x:Key="Launch.Home.Instance.NotFound">未找到可用的遊戲實例</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Named">{0}，{1}</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Night">夜深了，來一局輕鬆的冒險收尾吧。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Morning">新的一天，從喜歡的方塊世界開始。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Afternoon">忙裡偷閒，回世界裡看看吧。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Greeting.Evening">忙完一天了，回到熟悉的世界放鬆一下。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Recent.Title">從最近的項目開始</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Recent.Empty">還沒有可啟動的實例，先去建立一個吧。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Recent.Info">{0} · 已啟動 {1} 次</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Play">啟動這個實例</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Worlds.Title">最近的世界</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Worlds.Empty">目前實例還沒有可讀取的存檔，先進去找個新世界吧。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Calendar.Title">日曆</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Calendar.NoRecord">今天還沒有遊玩記錄</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Calendar.Total">累計啟動 {0} 次</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Favorites.Title">收藏的實例</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Favorites.Empty">還沒有收藏實例，在實例卡片上點星標即可固定到這裡。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Current.Title">目前實例</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Current.Empty">還沒有選擇實例</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Current.Empty.Hint">從右側的最近項目裡選一個開始吧。</sys:String>
+    <sys:String x:Key="Launch.Dashboard.Current.LaunchCount">已啟動 {0} 次</sys:String>
     <sys:String x:Key="Launch.Home.InstanceSettings">實例設定</sys:String>
     <sys:String x:Key="Launch.Home.SelectInstance">實例選擇</sys:String>
     <sys:String x:Key="Launch.Home.VersionList.Loading">正在載入版本清單，請稍候</sys:String>
@@ -3336,7 +3356,7 @@
     <sys:String x:Key="Sidebar.Account.SignIn">登入以同步玩家檔案</sys:String>
     <sys:String x:Key="Sidebar.Account.Manage">管理帳號與遊戲版本</sys:String>
     <sys:String x:Key="Sidebar.Items.Version">遊戲版本</sys:String>
-    <sys:String x:Key="Sidebar.Items.GameLink">PCL-CE 聯機</sys:String>
+    <sys:String x:Key="Sidebar.Items.GameLink">陶瓦聯機</sys:String>
     <sys:String x:Key="Sidebar.Items.Download">遊戲下載</sys:String>
     <sys:String x:Key="Sidebar.Items.Instances">遊戲實例</sys:String>
     <sys:String x:Key="Sidebar.Items.InstanceSettings">實例設定</sys:String>
@@ -3350,9 +3370,9 @@
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Mode">導覽版面</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Top">原版頂部導覽</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Sidebar">新版側邊欄</sys:String>
-    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded">預設展開側邊欄</sys:String>
-    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded.Hint">收合或展開後會記住你的選擇</sys:String>
-    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarWidth">側邊欄寬度</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded">展開側邊欄（含文字）</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarExpanded.Hint">展開時顯示文字並可使用 180–260px 寬度；收起時為 32–64px 圖示欄。兩種模式各自記住寬度，圖示與文字不隨視窗縮放</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Layout.SidebarWidth">展開側邊欄寬度</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Reset">恢復預設版面</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Layout.Reset.Success">已恢復預設版面</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.Title">介面效果</sys:String>
@@ -3363,14 +3383,17 @@
     <sys:String x:Key="Setup.Ui.Appearance.Effects.Density.Compact">緊湊</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.Density.Comfortable">舒適</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.Density.Spacious">寬鬆</sys:String>
-    <sys:String x:Key="Setup.Ui.Appearance.Effects.FontScale">字體大小</sys:String>
+    <sys:String x:Key="Setup.Ui.Appearance.Effects.FontScale">字體縮放</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.Animations">啟用介面動畫</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.AnimationSpeed">動畫速度</sys:String>
     <sys:String x:Key="Setup.Ui.Appearance.Effects.AcrylicHint">視窗透明度與壓克力效果可在下方「基礎」設定調整；平台不支援時會自動退回。</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.MintGreen">薄荷綠</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.MintGreen">苔原綠</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.Lavender">薰衣草</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.Amber">琥珀</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.Rose">玫瑰</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Amber">暖砂色</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Rose">櫻霧粉</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.GlacierBlue">冰川藍</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.SilverGray">銀灰</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">霧藍灰（預設）</sys:String>
 
     <!-- Setup.Update -->
 
@@ -3872,4 +3895,45 @@
     <sys:String x:Key="Setup.Ui.Background.PauseVideo.ToolTip">若啟用此項設定，遊戲時將無法重新整理背景</sys:String>
     <sys:String x:Key="Setup.Ui.Background.HardwareAcceleration">影片背景使用硬體加速解碼</sys:String>
     <sys:String x:Key="Setup.Ui.Background.HardwareAcceleration.ToolTip">優先使用 FFmpeg 硬體解碼以降低 CPU 使用率；硬體不可用時自動回退到軟體解碼。硬體解碼可能增加顯示記憶體使用量。</sys:String>
+
+    <!-- Launch dashboard, account & skin center, sidebar resize -->
+    <sys:String x:Key="Sidebar.Resize.Tip">拖曳調整目前模式的寬度，雙擊恢復目前模式的預設寬度</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">預設霧藍灰：淺色 #DDDDDD / #ECECED，深色 #1D2026 / #272C33（側邊欄 / 畫布）</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Beautify.Title">主頁美化（Beta）</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Beautify.Enable">啟用啟動頁儀表板</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Beautify.Description">開啟後，空白主頁會顯示最近實例、最近世界、收藏和日曆儀表板；關閉時啟動頁保持極簡。預設關閉，自訂主頁不受影響。</sys:String>
+    <sys:String x:Key="Account.Center.Title">皮膚選擇器</sys:String>
+    <sys:String x:Key="Account.Center.Subtitle">預覽並管理你的 Minecraft 皮膚、披風與帳戶</sys:String>
+    <sys:String x:Key="Account.Center.CreateSkin">匯入皮膚</sys:String>
+    <sys:String x:Key="Account.Center.NoAccount">尚未登入</sys:String>
+    <sys:String x:Key="Account.Center.DragToRotate">按住拖曳旋轉 · 雙擊重設</sys:String>
+    <sys:String x:Key="Account.Center.ApplySkin">套用此皮膚</sys:String>
+    <sys:String x:Key="Account.Center.ChangeSkin">更換皮膚…</sys:String>
+    <sys:String x:Key="Account.Center.ChangeCape">更換披風</sys:String>
+    <sys:String x:Key="Account.Center.SaveSkin">儲存目前</sys:String>
+    <sys:String x:Key="Account.Center.RefreshSkin">重新整理</sys:String>
+    <sys:String x:Key="Account.Center.Tab.Saved">已儲存皮膚</sys:String>
+    <sys:String x:Key="Account.Center.Tab.Official">官方皮膚</sys:String>
+    <sys:String x:Key="Account.Center.Library.Hint">點擊卡片即可預覽，拖曳左側角色可以旋轉。匯入的 PNG 會儲存在本機皮膚庫；套用到正版帳戶會透過官方皮膚上傳完成。</sys:String>
+    <sys:String x:Key="Account.Center.PlayingAs">目前遊玩帳號：</sys:String>
+    <sys:String x:Key="Account.Center.Close">關閉</sys:String>
+    <sys:String x:Key="Account.Center.AllAccounts">全部帳戶</sys:String>
+    <sys:String x:Key="Account.Center.Count">{0} 個帳戶</sys:String>
+    <sys:String x:Key="Account.Center.NoAccount.Hint">選擇或新增一個帳戶</sys:String>
+    <sys:String x:Key="Account.Center.AddMicrosoft">新增 Microsoft 帳戶</sys:String>
+    <sys:String x:Key="Account.Center.AddAuth">新增第三方帳號</sys:String>
+    <sys:String x:Key="Account.Center.AddOffline">新增離線帳戶</sys:String>
+    <sys:String x:Key="Account.Center.EditAccount">編輯此帳戶</sys:String>
+    <sys:String x:Key="Account.Center.RemoveAccount">刪除此帳戶</sys:String>
+    <sys:String x:Key="Account.Center.CurrentSkin">目前皮膚</sys:String>
+    <sys:String x:Key="Account.Center.ApplyNeedsMicrosoft">只有 Microsoft 正版帳戶可以上傳並套用皮膚。</sys:String>
+    <sys:String x:Key="Account.Center.Library.Add">新增皮膚</sys:String>
+    <sys:String x:Key="Account.Center.Library.AddHint">點擊匯入 PNG</sys:String>
+    <sys:String x:Key="Account.Center.Library.Filter">皮膚圖片 (*.png)|*.png</sys:String>
+    <sys:String x:Key="Account.Center.Library.SelectTitle">匯入本機皮膚</sys:String>
+    <sys:String x:Key="Account.Center.Library.Imported">已新增到本機皮膚庫</sys:String>
+    <sys:String x:Key="Launch.Home.Frequent.Title">常用實例</sys:String>
+    <sys:String x:Key="Launch.Home.Frequent.ViewAll">查看全部</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Frequent.Enable">顯示常用實例</sys:String>
+    <sys:String x:Key="Setup.Ui.Homepage.Frequent.Description">可選：在啟動區下方顯示依真實啟動次數排序的其他實例。預設隱藏；關閉後該區域不佔空間，啟動區保持垂直置中。</sys:String>
 </ResourceDictionary>
