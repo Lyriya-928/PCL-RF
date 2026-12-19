@@ -13,7 +13,7 @@ public static class ThemePaletteBuilder
     {
         if (theme == ColorTheme.Windows)
         {
-            // 默认雾蓝灰的预览色阶与 AppearanceCoordinator 中的实际令牌保持一致。
+            // 雾蓝灰（中性主题）的预览色阶与 AppearanceCoordinator 中的实际令牌保持一致。
             string[] colors = isDarkMode
                 ? ["#1D2026", "#272C33", "#85B7DF", "#243E52", "#2D4052", "#8C9AA8", "#BEC9D4", "#F2F5F8"]
                 : ["#DDDDDD", "#ECECED", "#3F78A8", "#DCEAF5", "#DDE8F0", "#75838E", "#4F5D68", "#1B232B"];

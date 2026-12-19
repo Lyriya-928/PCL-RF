@@ -1514,11 +1514,6 @@
     <sys:String x:Key="Launch.Error.ExportScriptTitle">导出启动脚本失败</sys:String>
     <sys:String x:Key="Launch.Error.OperationFailed">启动页操作失败。请查看错误详情。</sys:String>
     <sys:String x:Key="Launch.Error.Title">启动失败</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.HidePrompt">若要永久隐藏此提示，请输入正确的 PCL CE 开发组织名称。</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.InputTitle">输入 PCL CE 开发组织名称</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.Message">你正在使用 PCL CE（Plain Craft Launcher Community Edition）！此版本为独立开发和维护，与原版维护路线不同，体验有所出入。&#xA;&#xA;如果你是意外下载到了 PCL CE ，我们十分建议您下载原版 PCL 长期使用，此发行版本对新手用户体验可能不友好。&#xA;此外， PCL CE 的问题请向 PCL CE 的仓库提交 Issue，不要向官方仓库反馈 PCL CE 的问题哦！</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.Title">PCL CE 提示</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.WrongInput">不太对哦……</sys:String>
     <sys:String x:Key="Launch.Right.Log.Title">启动日志</sys:String>
 
     <!-- Launch.Account -->
@@ -3383,7 +3378,7 @@
 
     <!-- Setup.Ui.Theme -->
 
-    <sys:String x:Key="Setup.Ui.Theme.Color.CatBlue">龙猫蓝</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.CatBlue">龙猫蓝（默认）</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.CrashBlue">死机蓝</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.Hmcl">HMCL</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.Custom">自定义</sys:String>
@@ -3453,7 +3448,7 @@
     <sys:String x:Key="Setup.Ui.Theme.Color.Rose">樱雾粉</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.GlacierBlue">冰川蓝</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.SilverGray">银灰</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">雾蓝灰（默认）</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">雾蓝灰</sys:String>
 
     <!-- Setup.Update -->
 
@@ -3907,7 +3902,7 @@
 
     <!-- Launch dashboard, account & skin center, sidebar resize -->
     <sys:String x:Key="Sidebar.Resize.Tip">拖动调整当前模式宽度，双击恢复当前模式的默认宽度</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">默认雾蓝灰：浅色 #DDDDDD / #ECECED，深色 #1D2026 / #272C33（侧边栏 / 画布）</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">默认主题：龙猫蓝（浅色 / 深色随外观模式自动切换）</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Title">主页美化（Beta）</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Enable">启用启动页仪表盘</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Description">开启后，空白主页会显示最近实例、最近世界、收藏和日历仪表盘；关闭时启动页保持极简。默认关闭，自定义主页不受影响。</sys:String>

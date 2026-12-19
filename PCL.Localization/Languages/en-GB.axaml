@@ -1479,11 +1479,6 @@
     <sys:String x:Key="Launch.Error.ExportScriptTitle">Failed to export launch script</sys:String>
     <sys:String x:Key="Launch.Error.OperationFailed">A launch page operation failed. See the details below.</sys:String>
     <sys:String x:Key="Launch.Error.Title">Launch failed</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.HidePrompt">To permanently hide this notice, enter the correct PCL CE development organisation name.</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.InputTitle">Enter the PCL CE development organisation name</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.Message">You are using PCL CE (Plain Craft Launcher Community Edition)! This version is independently developed and maintained, and differs from the original version in its development path and user experience.&#xA;&#xA;If you downloaded the PCL CE by accident, we strongly recommend downloading the original PCL version for long-term use, as this distribution may not be user-friendly for newcomers.&#xA;Additionally, please submit PCL CE issues to the PCL CE repository, and do not report PCL CE issues to the original repository!</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.Title">PCL CE notice</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.WrongInput">Not quite right...</sys:String>
     <sys:String x:Key="Launch.Right.Log.Title">Launch log</sys:String>
 
     <!-- Launch.Account -->
@@ -3323,7 +3318,7 @@
 
     <!-- Setup.Ui.Theme -->
 
-    <sys:String x:Key="Setup.Ui.Theme.Color.CatBlue">LTCat Blue</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.CatBlue">LTCat Blue (default)</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.CrashBlue">Crash Blue</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.Hmcl">HMCL</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.Custom">Custom</sys:String>
@@ -3393,7 +3388,7 @@
     <sys:String x:Key="Setup.Ui.Theme.Color.Rose">Cherry blossom</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.GlacierBlue">Glacier blue</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.SilverGray">Silver grey</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">Slate Mist (default)</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">Slate Mist</sys:String>
 
     <!-- Setup.Update -->
 
@@ -3898,7 +3893,7 @@
 
     <!-- Launch dashboard, account & skin center, sidebar resize -->
     <sys:String x:Key="Sidebar.Resize.Tip">Drag to resize · Double-click to reset</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">Default Slate Mist: light #DDDDDD / #ECECED, dark #1D2026 / #272C33 (sidebar / canvas)</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">Default theme: LTCat Blue (light / dark follows the appearance mode automatically)</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Title">Homepage beautification (Beta)</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Enable">Enable launch dashboard</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Description">When enabled, a blank homepage shows the recent instances, worlds, favourites and calendar dashboard. Leave it off for a minimal launch page. Custom homepages are unaffected. Off by default.</sys:String>

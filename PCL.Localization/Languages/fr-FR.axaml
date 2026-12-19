@@ -463,7 +463,7 @@
     <sys:String x:Key="Setup.Ui.Theme.Color.Rose">Rose cerisier</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.GlacierBlue">Bleu glacier</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.SilverGray">Gris argent</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">Bleu ardoise (par défaut)</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">Bleu ardoise</sys:String>
     <sys:String x:Key="Launch.Dashboard.Greeting.Named">{0}, {1}</sys:String>
     <sys:String x:Key="Launch.Dashboard.Greeting.Night">La nuit est avancée. Terminez la journée par une aventure tranquille.</sys:String>
     <sys:String x:Key="Launch.Dashboard.Greeting.Morning">Une nouvelle journée commence dans votre monde de blocs préféré.</sys:String>
@@ -488,7 +488,7 @@
 
     <!-- Launch dashboard, account & skin center, sidebar resize -->
     <sys:String x:Key="Sidebar.Resize.Tip">Faites glisser pour redimensionner · double-cliquez pour réinitialiser</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">Bleu ardoise par défaut : clair #DDDDDD / #ECECED, sombre #1D2026 / #272C33 (barre latérale / canevas)</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">Thème par défaut : LTCat Blue (les modes clair et sombre suivent automatiquement le mode d’apparence)</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Title">Embellissement de l’accueil (Bêta)</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Enable">Activer le tableau de bord de lancement</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Description">Lorsqu’il est activé, un accueil vide affiche les instances récentes, les mondes, les favoris et un calendrier. Désactivez-le pour une page de lancement épurée. Les accueils personnalisés ne sont pas concernés. Désactivé par défaut.</sys:String>

@@ -81,8 +81,7 @@ public static class AppearanceCoordinator
     }
 
     /// <summary>
-    ///     旧版本会把默认的龙猫蓝明确写入共享配置。升级到中性默认配色时只迁移一次，
-    ///     后续用户主动选择蓝/其它配色不再被覆盖。版本 2 恢复过被旧实现错误折叠的侧栏。
+    ///     默认主题为龙猫蓝；用户已明确保存的配色不会被覆盖。
     ///     版本 5 将旧的单一/固定宽度迁移为两档独立配置：展开 180–260px、收起 32–64px；
     ///     旧 UiSidebarWidth 作为当前生效宽度迁移到对应模式，另一模式缺失时使用各自设计默认值。
     /// </summary>
@@ -91,14 +90,6 @@ public static class AppearanceCoordinator
         var appearance = Config.Preference.Appearance;
         var version = appearance.AppearanceDefaultsVersion;
         if (version >= CurrentAppearanceDefaultsVersion) return;
-        if (version < 1)
-        {
-            var theme = Config.Preference.Theme;
-            if (theme.LightColor == ColorTheme.CatBlue)
-                theme.LightColor = ColorTheme.Windows;
-            if (theme.DarkColor == ColorTheme.CatBlue)
-                theme.DarkColor = ColorTheme.Windows;
-        }
         if (version < 5)
         {
             var wasExpanded = version < 3 || appearance.SidebarExpanded;
@@ -171,7 +162,7 @@ public static class AppearanceCoordinator
         Color outlineVariant;
         if (neutral)
         {
-            // 默认雾蓝灰：侧边栏与画布是两级明确的底色，卡片再在画布上抬升一级；主色为低饱和度蓝。
+            // 雾蓝灰（中性主题）：侧边栏与画布是两级明确的底色，卡片再在画布上抬升一级；主色为低饱和度蓝。
             // 深色侧栏 #1D2026 / 画布 #272C33；浅色侧栏 #DDDDDD / 画布 #ECECED。
             primary = Color.Parse(isDark ? "#85B7DF" : "#3F78A8");
             primaryContainer = Color.Parse(isDark ? "#243E52" : "#DCEAF5");
@@ -295,7 +286,7 @@ public static class AppearanceCoordinator
 
         if (neutral)
         {
-            // 旧业务页仍有一部分使用 ColorBrushBackground / Bg1 等旧令牌。默认雾蓝灰主题
+            // 旧业务页仍有一部分使用 ColorBrushBackground / Bg1 等旧令牌。雾蓝灰主题
             // 也把它们切到同一套蓝灰底色，避免新版页面与旧页面的灰色完全脱节。
             SetBrush(application, "ColorBrushBackground", surface);
             SetBrush(application, "ColorBrushTransparentBackground", WithAlpha(surface, 0xEF));

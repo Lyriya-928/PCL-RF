@@ -1479,11 +1479,6 @@
     <sys:String x:Key="Launch.Error.ExportScriptTitle">匯出啟動指令碼失敗</sys:String>
     <sys:String x:Key="Launch.Error.OperationFailed">啟動頁操作失敗。請檢視錯誤詳情。</sys:String>
     <sys:String x:Key="Launch.Error.Title">啟動失敗</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.HidePrompt">若要永久隱藏此提示，請輸入正確的 PCL CE 開發組織名稱。</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.InputTitle">輸入 PCL CE 開發組織名稱</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.Message">你正在使用 PCL CE（Plain Craft Launcher Community Edition）！此版本為獨立開發和維護，與原版維護路線不同，體驗有所出入。&#xA;&#xA;如果你是意外下載到了 PCL CE ，我們十分建議您下載原版 PCL 長期使用，此發行版本對新手使用者體驗可能不友好。&#xA;此外， PCL CE 的問題請向 PCL CE 的儲存庫提交 Issue，不要向官方儲存庫回饋 PCL CE 的問題哦！</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.Title">PCL CE 提示</sys:String>
-    <sys:String x:Key="Launch.Right.CommunityHint.WrongInput">不太對哦……</sys:String>
     <sys:String x:Key="Launch.Right.Log.Title">啟動日誌</sys:String>
 
     <!-- Launch.Account -->
@@ -3323,7 +3318,7 @@
 
     <!-- Setup.Ui.Theme -->
 
-    <sys:String x:Key="Setup.Ui.Theme.Color.CatBlue">龍貓藍</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.CatBlue">龍貓藍（預設）</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.CrashBlue">當機藍</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.Hmcl">HMCL</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.Custom">自訂</sys:String>
@@ -3393,7 +3388,7 @@
     <sys:String x:Key="Setup.Ui.Theme.Color.Rose">櫻霧粉</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.GlacierBlue">冰川藍</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.SilverGray">銀灰</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">霧藍灰（預設）</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">霧藍灰</sys:String>
 
     <!-- Setup.Update -->
 
@@ -3898,7 +3893,7 @@
 
     <!-- Launch dashboard, account & skin center, sidebar resize -->
     <sys:String x:Key="Sidebar.Resize.Tip">拖曳調整目前模式的寬度，雙擊恢復目前模式的預設寬度</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">預設霧藍灰：淺色 #DDDDDD / #ECECED，深色 #1D2026 / #272C33（側邊欄 / 畫布）</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">預設主題：龍貓藍（淺色 / 深色隨外觀模式自動切換）</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Title">主頁美化（Beta）</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Enable">啟用啟動頁儀表板</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Description">開啟後，空白主頁會顯示最近實例、最近世界、收藏和日曆儀表板；關閉時啟動頁保持極簡。預設關閉，自訂主頁不受影響。</sys:String>

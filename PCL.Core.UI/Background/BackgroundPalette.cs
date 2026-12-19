@@ -16,7 +16,7 @@ public static class BackgroundPalette
         try
         {
             if (ThemeService.CurrentTheme == ColorTheme.Windows)
-                // 默认雾蓝灰的纯色画布：旧版 ColorBrushBackground 仍由主题服务按旧公式写入，
+                // 雾蓝灰（中性主题）的纯色画布：旧版 ColorBrushBackground 仍由主题服务按旧公式写入，
                 // 旧版默认的灰阶渐变也不属于这套强调色；直接采用 AppearanceCoordinator 提供的同一语义令牌，
                 // 确保默认值与设置页说明一致。
                 formPan.Background = FindThemeBrush("MaterialBrushSurface")

@@ -265,12 +265,12 @@ public static partial class Config
             /// <summary>
             /// 暗色配色主题。
             /// </summary>
-            [ConfigItem<ColorTheme>("UiDarkColor", ColorTheme.Windows)] public partial ColorTheme DarkColor { get; set; }
+            [ConfigItem<ColorTheme>("UiDarkColor", ColorTheme.CatBlue)] public partial ColorTheme DarkColor { get; set; }
 
             /// <summary>
             /// 亮色配色主题。
             /// </summary>
-            [ConfigItem<ColorTheme>("UiLightColor", ColorTheme.Windows)] public partial ColorTheme LightColor { get; set; }
+            [ConfigItem<ColorTheme>("UiLightColor", ColorTheme.CatBlue)] public partial ColorTheme LightColor { get; set; }
 
             /// <summary>
             /// 窗口透明度。
@@ -316,7 +316,7 @@ public static partial class Config
         }
 
         /// <summary>
-        ///     Material You 外观与双布局配置。配置键全部为新增项，新安装默认使用侧边栏与中性黑白配色。
+        ///     Material You 外观与双布局配置。配置键全部为新增项，新安装默认使用侧边栏、龙猫蓝与彩色背景。
         /// </summary>
         [ConfigGroup("Appearance")] partial class AppearanceConfigGroup
         {

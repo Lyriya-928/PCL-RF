@@ -50,7 +50,7 @@
     <sys:String x:Key="Setup.Ui.Theme.Color.Rose">Rosa cerezo</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.GlacierBlue">Azul glaciar</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.SilverGray">Gris plateado</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">Azul pizarra (predeterminado)</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">Azul pizarra</sys:String>
     <sys:String x:Key="Launch.Dashboard.Greeting.Named">{0}, {1}</sys:String>
     <sys:String x:Key="Launch.Dashboard.Greeting.Night">Se hizo tarde. Cierra el día con una aventura tranquila.</sys:String>
     <sys:String x:Key="Launch.Dashboard.Greeting.Morning">Un nuevo día empieza en el mundo de bloques que te gusta.</sys:String>
@@ -75,7 +75,7 @@
 
     <!-- Launch dashboard, account & skin center, sidebar resize -->
     <sys:String x:Key="Sidebar.Resize.Tip">Arrastra para cambiar el ancho · doble clic para restablecer</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">Azul pizarra predeterminado: claro #DDDDDD / #ECECED, oscuro #1D2026 / #272C33 (barra lateral / lienzo)</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">Tema predeterminado: LTCat Blue (claro / oscuro sigue automáticamente el modo de apariencia)</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Title">Embellecimiento de inicio (Beta)</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Enable">Activar el panel de inicio</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Description">Al activarlo, una página de inicio vacía muestra las instancias y mundos recientes, favoritos y un calendario. Déjalo desactivado para una pantalla de inicio minimalista. Las páginas personalizadas no se ven afectadas. Desactivado de forma predeterminada.</sys:String>

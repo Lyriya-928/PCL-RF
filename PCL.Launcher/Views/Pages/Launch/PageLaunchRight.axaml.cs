@@ -45,8 +45,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IShellShortcut
             ["opacity"] = "Opacity"
         };
 
-    private readonly TextBlock _labHint1;
-    private readonly TextBlock _labHint2;
     private readonly TextBlock _labLog;
     private PageHomepageNewsView? _newsView;
     private readonly MyScrollViewer _panBack;
@@ -60,7 +58,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IShellShortcut
     private readonly Grid _launchHomeRoot;
     private readonly ContentControl _heroHost;
     private readonly StackPanel _panDashboard;
-    private readonly MyCard _panHint;
     private readonly MyCard _panLog;
     private readonly StackPanel _panFavoriteInstances;
     private readonly StackPanel _panFavoritesEmpty;
@@ -69,8 +66,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IShellShortcut
     private readonly StackPanel _panWorlds;
     private readonly StackPanel _panWorldsEmpty;
     private PageLaunchLeft? _hero;
-
-    private bool _communityHintDialogOpen;
 
     private DispatcherTimer? _homepageLivePatchTimer;
     private FileSystemWatcher? _homepageLiveWatcher;
@@ -88,10 +83,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IShellShortcut
 
         _panBack = this.FindControl<MyScrollViewer>("PanBack")!;
         _panCustom = this.FindControl<StackPanel>("PanCustom")!;
-        _panHint = this.FindControl<MyCard>("PanHint")!;
         _panLog = this.FindControl<MyCard>("PanLog")!;
-        _labHint1 = this.FindControl<TextBlock>("LabHint1")!;
-        _labHint2 = this.FindControl<TextBlock>("LabHint2")!;
         _labLog = this.FindControl<TextBlock>("LabLog")!;
         _panDashboard = this.FindControl<StackPanel>("PanDashboard")!;
         _labDashboardDate = this.FindControl<TextBlock>("LabDashboardDate")!;
@@ -116,13 +108,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IShellShortcut
         ProfileService.CurrentChanged += PostDashboardRefresh;
         LocalizationService.LanguageChanged += PostDashboardRefresh;
         RefreshDashboard();
-
-        _panHint.IsVisible = States.Hint.CEMessage;
-        _labHint1.SetLocalizedValue(TextBlock.TextProperty, "Launch.Right.CommunityHint.Message");
-        _labHint2.SetLocalizedValue(
-            TextBlock.TextProperty,
-            "Launch.Right.CommunityHint.HidePrompt");
-        this.FindControl<MyIconButton>("BtnHintClose")!.Click += (_, _) => HideCommunityHint();
 
         _panLog.IsVisible = LauncherCommon.ModeDebug;
         UpdateLaunchHomeLayout();
@@ -245,7 +230,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IShellShortcut
 
         var hasSupplementaryContent = _panDashboard.IsVisible
                                       || _panCustom.Children.Count > 0
-                                      || _panHint.IsVisible
                                       || _panLog.IsVisible;
         _panBack.IsVisible = hasSupplementaryContent;
         _launchHomeRoot.RowDefinitions[0].Height = hasSupplementaryContent
@@ -594,7 +578,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IShellShortcut
                     {
                         // 新下载没有可复用的缓存：按 WPF 行为先清空旧页。
                         _panCustom.Children.Clear();
-                        _panHint.Margin = new Thickness(0d, 0d, 0d, 15d);
                         return;
                     }
 
@@ -617,50 +600,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IShellShortcut
     private static void ShowHomepageLoadingHint()
     {
         HintService.Show(Hints.Info(Lang.Text("Launch.Homepage.Loading")));
-    }
-
-    private async void HideCommunityHint()
-    {
-        if (_communityHintDialogOpen)
-            return;
-
-        _communityHintDialogOpen = true;
-        var closeButton = this.FindControl<MyIconButton>("BtnHintClose");
-        closeButton?.IsEnabled = false;
-        try
-        {
-            var result = await DialogService.Instance.ShowAsync(
-                new InputDialogRequest
-                {
-                    Title = Lang.Text("Launch.Right.CommunityHint.InputTitle"),
-                    Buttons = DialogButtons.OkCancel,
-                    HighLight = false
-                });
-            var input = result.InputText ?? "";
-            if (string.IsNullOrWhiteSpace(input))
-                return;
-
-            input = new string(input.Where(char.IsAsciiLetter).ToArray()).ToLowerInvariant();
-            if (!input.Contains("pclcommunity"))
-            {
-                HintService.Show(Hints.Info(Lang.Text("Launch.Right.CommunityHint.WrongInput")));
-                return;
-            }
-
-            AnimationService.DisposeControl(_panHint, true);
-            _panHint.IsVisible = false;
-            States.Hint.CEMessage = false;
-            UpdateLaunchHomeLayout();
-        }
-        catch (Exception ex)
-        {
-            LogWrapper.Error(ex, "UI", "隐藏社区提示失败");
-        }
-        finally
-        {
-            _communityHintDialogOpen = false;
-            closeButton?.IsEnabled = true;
-        }
     }
 
     #region 主页内容
@@ -704,7 +643,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable, IShellShortcut
             case HomepageSourceKind.Blank:
                 LogWrapper.Info("Launch", "[Page] 实例化：清空主页 UI，来源为空");
                 _panCustom.Children.Clear();
-                _panHint.Margin = new Thickness(0d, 0d, 0d, 15d);
                 break;
 
             case HomepageSourceKind.Removed:

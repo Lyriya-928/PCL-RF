@@ -63,7 +63,7 @@
     <sys:String x:Key="Setup.Ui.Theme.Color.Rose">チェリーブロッサム</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.GlacierBlue">グレイシアブルー</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Color.SilverGray">シルバーグレー</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">スレートグレー（既定）</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.Color.Windows">スレートグレー</sys:String>
     <sys:String x:Key="Launch.Dashboard.Greeting.Named">{0}、{1}</sys:String>
     <sys:String x:Key="Launch.Dashboard.Greeting.Night">夜も更けました。穏やかな冒険で一日を締めくくりましょう。</sys:String>
     <sys:String x:Key="Launch.Dashboard.Greeting.Morning">お気に入りのブロックの世界から、新しい一日を始めましょう。</sys:String>
@@ -88,7 +88,7 @@
 
     <!-- Launch dashboard, account & skin center, sidebar resize -->
     <sys:String x:Key="Sidebar.Resize.Tip">ドラッグで幅を調整・ダブルクリックでリセット</sys:String>
-    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">既定のスレートグレー：ライト #DDDDDD / #ECECED、ダーク #1D2026 / #272C33（サイドバー / キャンバス）</sys:String>
+    <sys:String x:Key="Setup.Ui.Theme.DefaultPalette">既定のテーマ：LTCat Blue（ライト / ダークは外観モードに自動追従）</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Title">ホームページ美化（ベータ）</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Enable">起動ページのダッシュボードを有効にする</sys:String>
     <sys:String x:Key="Setup.Ui.Homepage.Beautify.Description">有効にすると、空白のホームページに最近のインスタンス、ワールド、お気に入り、カレンダーのダッシュボードが表示されます。オフのままなら起動ページは最小限です。カスタムホームページには影響しません。既定ではオフです。</sys:String>
